@@ -20,6 +20,9 @@
     <link rel="apple-touch-icon" href="{{ asset('apple-touch-icon.png') }}">
     <link rel="manifest" href="{{ asset('site.webmanifest') }}">
     <meta name="theme-color" content="#12171C">
+    @if (filled(config('jpos.seo.search_console_verification')))
+        <meta name="google-site-verification" content="{{ config('jpos.seo.search_console_verification') }}">
+    @endif
 
     <link rel="preload" href="{{ asset('fonts/fraunces-latin-500-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="{{ asset('fonts/inter-latin-400-normal.woff2') }}" as="font" type="font/woff2" crossorigin>

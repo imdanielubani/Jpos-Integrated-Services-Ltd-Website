@@ -18,6 +18,9 @@ return [
     'short_name' => 'Jpos Integrated',
     'tagline' => 'Your comfort, our priority.',
 
+    // Footer copyright line after the year. Empty uses the company name.
+    'copyright' => null,
+
     'description' => 'Jpos Integrated Services LTD brings serviced apartments, premium spirits trade supply and real estate together under one trusted Nigerian brand.',
 
     'contact' => [
@@ -35,6 +38,9 @@ return [
         // International format without "+" or spaces, as required by wa.me links.
         'number' => env('JPOS_WHATSAPP', '2347078865198'),
         'greeting' => 'Hello Jpos Integrated, I am contacting you from the :page page.',
+        // Booking request sent from an apartment page. {apartment} is required;
+        // {stay}, {guests}, {estimate} and {question} are filled in when known.
+        'booking_message' => 'Hello Jpos, I would like to book the {apartment}{stay} for {guests}.{estimate}{question}',
     ],
 
     'social' => [
@@ -74,6 +80,24 @@ return [
     | the server environment, never a guessable path such as /admin. When it
     | is not set, no administration or sign in routes are registered.
     */
+    'seo' => [
+        'google_analytics_id' => env('JPOS_GA_ID'),
+        'search_console_verification' => env('JPOS_SEARCH_CONSOLE'),
+    ],
+
+    /*
+    | Email delivery. The mail server and its password live only in the
+    | server environment; these are the addresses the dashboard can change.
+    */
+    'mail' => [
+        'from_name' => env('MAIL_FROM_NAME', 'Jpos Integrated'),
+        'reply_to' => null,
+        'notify_apartments' => null,
+        'notify_spirits' => null,
+        'notify_real_estate' => null,
+        'notify_general' => null,
+    ],
+
     'admin' => [
         'path' => trim((string) env('JPOS_ADMIN_PATH'), '/'),
     ],

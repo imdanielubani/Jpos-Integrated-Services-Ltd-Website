@@ -103,7 +103,7 @@
                 <p class="mt-2 text-xs text-cream/70">{{ config('jpos.spirits.regulatory_notice') }}</p>
             @endif
             <div class="mt-5 flex flex-col gap-3 text-[0.6875rem] font-semibold tracking-[0.14em] text-cream/60 uppercase lg:flex-row lg:items-center lg:justify-between">
-                <p>&copy; {{ now()->year }} {{ config('jpos.name') }}</p>
+                <p>&copy; {{ now()->year }} {{ config('jpos.copyright') ?: config('jpos.name') }}</p>
                 <ul class="flex flex-wrap gap-x-6">
                     <li><a href="{{ route('privacy') }}" class="inline-flex min-h-10 items-center hover:text-cream">Privacy Policy</a></li>
                     <li><a href="{{ route('terms') }}" class="inline-flex min-h-10 items-center hover:text-cream">Terms &amp; Conditions</a></li>
