@@ -8,7 +8,7 @@
 <div x-data="photoList(@js(['photos' => $current, 'library' => $library, 'max' => $max]))" {{ $attributes }}>
     <div class="flex flex-wrap items-center justify-between gap-2">
         <p class="field-label mb-0">{{ $label }} <span class="font-normal text-ink/60" x-text="`(${photos.length})`"></span></p>
-        <button type="button" class="btn-light" x-on:click="picking = true"><x-ui.icon name="plus" :size="16" /> Add from the media library</button>
+        <button type="button" class="btn-light" x-on:click="picking = true">@if ($max == 1)<x-ui.icon name="image" :size="16" /> <span x-text="photos.length ? 'Change picture' : 'Choose a picture'">Choose a picture</span>@else<x-ui.icon name="plus" :size="16" /> Add from the media library @endif</button>
     </div>
     <p class="field-help">{{ $help }}</p>
     @error($name) <p class="field-error">{{ $message }}</p> @enderror
@@ -25,8 +25,10 @@
                 <input :id="`{{ $name }}-alt-${index}`" type="text" :name="`{{ $name }}[${index}][alt]`" x-model="photo.alt" maxlength="300" required
                        placeholder="Describe the photo" class="input min-h-10 flex-1 py-2">
                 <div class="flex shrink-0">
+                    @if ($max > 1)
                     <button type="button" class="btn-ghost min-h-10 px-2" x-on:click="up(index)" :disabled="index === 0" title="Move up"><x-ui.icon name="arrow-up" :size="16" /><span class="sr-only">Move up</span></button>
                     <button type="button" class="btn-ghost min-h-10 px-2" x-on:click="down(index)" :disabled="index === photos.length - 1" title="Move down"><x-ui.icon name="arrow-down" :size="16" /><span class="sr-only">Move down</span></button>
+                    @endif
                     <button type="button" class="btn-ghost min-h-10 px-2 text-danger" x-on:click="remove(index)" title="Remove"><x-ui.icon name="close" :size="16" /><span class="sr-only">Remove</span></button>
                 </div>
             </li>

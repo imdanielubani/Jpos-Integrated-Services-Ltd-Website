@@ -11,7 +11,7 @@
 
     <a href="{{ route('admin.pages.index') }}" class="mb-4 inline-flex items-center gap-1.5 text-sm text-ink/70 hover:text-ink"><x-ui.icon name="arrow-left" :size="14" /> All pages</a>
 
-    <x-admin.page-head :title="$definition['label']" :description="($definition['note'] ?? '').' Leave a field empty to use the standard wording shown in grey.'">
+    <x-admin.page-head :title="$definition['label']" :description="trim(($definition['note'] ?? '').' Leave a field empty to use the standard wording shown in grey.')">
         <x-slot:actions>
             <a href="{{ route('admin.pages.preview', $page) }}" target="_blank" rel="noopener" class="btn-light"><x-ui.icon name="eye" :size="16" /> Preview with drafts</a>
             <form method="POST" action="{{ route('admin.pages.publish', $page) }}">@csrf
