@@ -1,5 +1,5 @@
 /**
- * Stay search and booking form behaviour.
+ * Date helpers for the apartment stay panel.
  * Dates use ISO strings (YYYY-MM-DD) so they compare correctly as text.
  */
 const DAY_MS = 86_400_000;
@@ -30,37 +30,4 @@ export function dateErrors(checkin, checkout, today) {
     if (checkout && !checkin) errors.checkin = 'Choose an arrival date.';
     if (checkin && checkout && checkout <= checkin) errors.checkout = 'Departure must be after arrival.';
     return errors;
-}
-
-export function staySearch({ location = '', checkin = '', checkout = '', guests = 2, max = 10 } = {}) {
-    return {
-        location,
-        checkin,
-        checkout,
-        guests: Number(guests) || 2,
-        max,
-        today: isoDate(new Date()),
-        errors: {},
-
-        get minCheckout() {
-            return this.checkin ? addDays(this.checkin, 1) : addDays(this.today, 1);
-        },
-
-        // Keep the stay valid when the check-in date moves past check-out.
-        onCheckin() {
-            this.errors = {};
-            if (this.checkin && (!this.checkout || this.checkout <= this.checkin)) {
-                this.checkout = addDays(this.checkin, 1);
-            }
-        },
-
-        validate(event) {
-            this.errors = dateErrors(this.checkin, this.checkout, this.today);
-            if (this.guests < 1 || this.guests > this.max) this.errors.guests = `Choose between 1 and ${this.max} guests.`;
-            if (Object.keys(this.errors).length) {
-                event.preventDefault();
-                this.$nextTick(() => this.$el.querySelector('[aria-invalid="true"]')?.focus());
-            }
-        },
-    };
 }

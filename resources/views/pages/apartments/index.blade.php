@@ -8,27 +8,8 @@
 
     <section class="bg-cream pb-24 lg:pb-32" aria-labelledby="results-title">
         <div class="container-site">
-            {{-- Search --}}
-            <div class="relative z-10 -mt-8 lg:-mt-10">
-                <x-forms.stay-search :search="$search" />
-            </div>
-
-            @if ($search->errors->isNotEmpty())
-                <div class="mt-6 flex items-start gap-3 rounded-sm border-l-2 border-brass-dark bg-white px-5 py-4 text-sm text-ink" role="alert">
-                    <x-ui.icon name="alert" :size="18" class="mt-0.5 shrink-0 text-brass-dark" />
-                    <div>
-                        <p class="font-semibold">Some of your search could not be used.</p>
-                        <ul class="mt-1 text-ink/80">
-                            @foreach ($search->errors->all() as $message)
-                                <li>{{ $message }}</li>
-                            @endforeach
-                        </ul>
-                    </div>
-                </div>
-            @endif
-
             {{-- Quick filters --}}
-            <div class="mt-10 flex flex-col gap-6 border-b border-border pb-6 lg:flex-row lg:items-end lg:justify-between">
+            <div class="flex flex-col gap-6 border-b border-border pt-12 pb-6 lg:pt-16 lg:flex-row lg:items-end lg:justify-between">
                 <div class="flex flex-col gap-4">
                     <nav aria-label="Filter by location">
                         <ul class="flex flex-wrap gap-2">

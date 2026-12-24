@@ -51,5 +51,5 @@ out of search engine listing data.
 
 ## Going live
 
-- [ ] Decide when booking and enquiry forms should start sending (phase 2 backend)
+- [ ] Decide when the enquiry forms should start sending (phase 2 backend). Apartment bookings are made on WhatsApp
 - [ ] Turn off preview mode (`JPOS_PREVIEW_MODE=false`) only when forms really send

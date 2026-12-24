@@ -7,7 +7,7 @@
         ]],
         'apartments' => ['Serviced apartment bookings', [
             [
-                'A booking request sent through this website or by message is not a confirmed booking. A stay is confirmed only when our team confirms it to you directly and any payment we ask for has been received.',
+                'A booking request sent by WhatsApp, phone or message is not a confirmed booking. A stay is confirmed only when our team confirms it to you directly and any payment we ask for has been received.',
                 'Prices shown on the website are estimates. The final rate, any caution deposit and payment details are confirmed by our team before you pay.',
                 'No payment is taken on this website.',
                 'Guests must follow the house rules shown for each apartment. Valid identification may be required on arrival.',

@@ -10,7 +10,7 @@
         'collect' => ['What we collect', [
             'We only collect what you choose to give us, and a small amount of technical information needed to run the website:',
             [
-                '<strong>Enquiry and request details</strong>: your name, email, phone number and anything you write in a booking request, trade enquiry, property enquiry, property listing or contact form.',
+                '<strong>Enquiry details</strong>: your name, email, phone number and anything you write in a trade enquiry, property enquiry, property listing or contact form.',
                 '<strong>Business details</strong> for trade forms: business name, type, city, registration number and order details.',
                 '<strong>Technical data</strong>: server logs such as IP address, browser type and pages requested, kept for security and troubleshooting.',
             ],

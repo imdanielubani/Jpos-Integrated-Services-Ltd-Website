@@ -63,11 +63,10 @@ final class ApartmentListingTest extends TestCase
     }
 
     #[Test]
-    public function it_reports_invalid_search_values_without_failing(): void
+    public function it_ignores_invalid_dates_in_old_links_without_failing(): void
     {
         $this->get(route('apartments.index', ['checkin' => '2000-01-01']))
             ->assertOk()
-            ->assertSee('Arrival cannot be in the past.')
             ->assertSee('3 apartments');
     }
 }

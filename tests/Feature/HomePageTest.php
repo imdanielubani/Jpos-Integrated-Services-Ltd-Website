@@ -11,15 +11,14 @@ use Tests\TestCase;
 final class HomePageTest extends TestCase
 {
     #[Test]
-    public function it_shows_the_hero_search_and_divisions(): void
+    public function it_shows_the_hero_booking_links_and_divisions(): void
     {
         $this->get('/')
             ->assertOk()
             ->assertSeeInOrder(['Serviced apartments,', 'curated for the way you stay.'])
-            ->assertSee('action="'.route('apartments.index').'"', false)
-            ->assertSee('name="checkin"', false)
             ->assertSee('videos/jpos-apartment-walkthrough.mp4', false)
-            ->assertSee('name="guests"', false)
+            ->assertSee('View apartments')
+            ->assertSee('Book on WhatsApp')
             ->assertSee(route('spirits.index'))
             ->assertSee(route('real-estate.index'));
     }

@@ -1,4 +1,4 @@
-{{-- Dates, guests and a live estimate. Expects $apartment, $search, $blocked. --}}
+{{-- Dates, guests, a live estimate and a WhatsApp booking button. Expects $apartment, $search, $blocked. --}}
 @php
     $rates = $apartment->rates ?? [];
     $initial = [
@@ -8,11 +8,13 @@
         'checkout' => $search->checkout?->format('Y-m-d') ?? '',
         'guests' => min($search->guests ?? 2, $apartment->max_guests ?? config('jpos.apartments.max_guests')),
         'max' => $apartment->max_guests ?? config('jpos.apartments.max_guests'),
+        'apartment' => $apartment->name,
+        'whatsapp' => preg_replace('/\D+/', '', (string) config('jpos.whatsapp.number')),
     ];
+    $fallback = \App\Support\WhatsApp::link($apartment->name, "Hello Jpos, I would like to book the {$apartment->name}. Which dates are available?");
 @endphp
 
-<form method="GET" action="{{ route('apartments.book', $apartment->slug) }}"
-      x-data="stayQuote(@js($initial))" x-on:submit="validate($event)" novalidate
+<div x-data="stayQuote(@js($initial))"
       class="rounded-md bg-white p-6 shadow-lift ring-1 ring-border sm:p-7" aria-labelledby="stay-panel-title">
     <div class="flex items-baseline justify-between gap-4">
         <h2 id="stay-panel-title" class="font-display text-2xl">
@@ -30,13 +32,13 @@
     <div class="mt-6 grid grid-cols-2 overflow-hidden rounded-sm border border-border">
         <div class="border-r border-border p-3">
             <label for="stay-checkin" class="field-label">Arrival</label>
-            <input id="stay-checkin" type="date" name="checkin" x-model="checkin" x-on:change="onCheckin()" :min="today"
+            <input id="stay-checkin" type="date" x-model="checkin" x-on:change="onCheckin()" :min="today"
                    value="{{ $initial['checkin'] }}" :aria-invalid="errors.checkin ? 'true' : 'false'" aria-describedby="stay-checkin-error"
                    class="field min-h-11 border-0 px-0 shadow-none focus:shadow-none">
         </div>
         <div class="p-3">
             <label for="stay-checkout" class="field-label">Departure</label>
-            <input id="stay-checkout" type="date" name="checkout" x-model="checkout" :min="minCheckout"
+            <input id="stay-checkout" type="date" x-model="checkout" :min="minCheckout"
                    value="{{ $initial['checkout'] }}" :aria-invalid="errors.checkout ? 'true' : 'false'" aria-describedby="stay-checkout-error"
                    class="field min-h-11 border-0 px-0 shadow-none focus:shadow-none">
         </div>
@@ -52,7 +54,6 @@
                         x-on:click="guests = Math.min(max, guests + 1)" :disabled="guests >= max" aria-label="More guests">
                     <x-ui.icon name="plus" :size="18" />
                 </button>
-                <input type="hidden" name="guests" :value="guests" value="{{ $initial['guests'] }}">
             </div>
         </div>
     </div>
@@ -80,8 +81,9 @@
         </dl>
     </template>
 
-    <button type="submit" class="btn-ink mt-6 w-full">Check availability <x-ui.icon name="arrow-right" :size="18" /></button>
-    <p class="mt-3 text-center text-xs text-ink/70">You will review everything before anything is sent.</p>
+    <a href="{{ $fallback }}" :href="whatsappHref" x-on:click="book($event)" target="_blank" rel="noopener"
+       class="btn-whatsapp mt-6 w-full"><x-ui.icon name="whatsapp" :size="18" /> Book on WhatsApp<span class="sr-only"> (opens in a new tab)</span></a>
+    <p class="mt-3 text-center text-xs text-ink/70">Your dates and guests are added to the message. Our team confirms availability and the final price on WhatsApp.</p>
 
     @if ($blocked)
         <div class="mt-6 border-t border-border pt-5">
@@ -95,8 +97,8 @@
         </div>
     @endif
 
-    <a href="{{ \App\Support\WhatsApp::link($apartment->name) }}" target="_blank" rel="noopener"
+    <a href="tel:{{ preg_replace('/[^\d+]/', '', (string) config('jpos.contact.phone_primary')) }}"
        class="mt-5 flex min-h-11 items-center justify-center gap-2 text-sm font-semibold text-ink hover:text-brass-dark">
-        <x-ui.icon name="whatsapp" :size="18" /> Ask the host on WhatsApp<span class="sr-only"> (opens in a new tab)</span>
+        <x-ui.icon name="phone" :size="18" /> Or call {{ config('jpos.contact.phone_primary') }}
     </a>
-</form>
+</div>

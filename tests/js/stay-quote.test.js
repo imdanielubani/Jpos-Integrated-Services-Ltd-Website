@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { overlapsBlocked, quote } from '../../resources/js/stay-quote.js';
+import { bookingMessage, overlapsBlocked, quote } from '../../resources/js/stay-quote.js';
 
 const rates = { nightly: 100000, weekly: 630000, monthly: 2400000, cleaning_fee: 15000, caution_deposit: 50000 };
 
@@ -26,5 +26,21 @@ describe('overlapsBlocked', () => {
     it('allows leaving on the first booked night and arriving after the last', () => {
         expect(overlapsBlocked('2027-03-07', '2027-03-10', blocked)).toBe(false);
         expect(overlapsBlocked('2027-03-13', '2027-03-15', blocked)).toBe(false);
+    });
+});
+
+describe('bookingMessage', () => {
+    const base = { apartment: 'Two Bedroom Duplex', guests: 2 };
+
+    it('includes the dates, nights, guests and estimate when dates are chosen', () => {
+        const text = bookingMessage({ ...base, checkin: '2027-02-10', checkout: '2027-02-13', nights: 3, estimate: { total: 495000 } });
+        expect(text).toContain('book the Two Bedroom Duplex from 10 February 2027 to 13 February 2027 (3 nights) for 2 guests.');
+        expect(text).toMatch(/estimate is .*495,000/);
+        expect(text).toMatch(/Is it available\?$/);
+    });
+
+    it('asks which dates are free when none are chosen', () => {
+        const text = bookingMessage({ ...base, guests: 1, checkin: '', checkout: '', nights: 0, estimate: null });
+        expect(text).toBe('Hello Jpos, I would like to book the Two Bedroom Duplex for 1 guest. Which dates are available?');
     });
 });

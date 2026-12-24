@@ -14,7 +14,7 @@
 return [
     // Apartments
     ['topic' => 'Serviced apartments', 'question' => 'How do I book an apartment?',
-        'answer' => 'Choose an apartment, pick your arrival and departure dates and send a booking request. Our hosting team confirms availability and the final rate before you pay anything. You can also book directly on WhatsApp or by phone.'],
+        'answer' => 'All bookings are made on WhatsApp. Choose an apartment, pick your dates and guests, then tap Book on WhatsApp: your details are added to the message for you. Our hosting team confirms availability and the final rate before you pay anything. You can also book by phone.'],
     ['topic' => 'Serviced apartments', 'question' => 'Can I pay online?',
         'answer' => 'No payment is taken on this website. Once your stay is confirmed, our team shares payment details with you directly.'],
     ['topic' => 'Serviced apartments', 'question' => 'What is included in every stay?',

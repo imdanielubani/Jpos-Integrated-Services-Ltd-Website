@@ -44,19 +44,12 @@
                         Fully furnished homes with 24/7 power, fast WiFi and a hosting team that answers. Stay for a weekend, a month or longer.
                     </p>
                     <div class="mt-7 flex flex-wrap gap-3" data-hero-item>
-                        <a href="#stay-search" class="btn-brass">Find your stay <x-ui.icon name="arrow-right" :size="16" /></a>
-                        <a href="#divisions" class="btn-outline-light">Explore Jpos Integrated</a>
+                        <a href="{{ route('apartments.index') }}" class="btn-brass">View apartments <x-ui.icon name="arrow-right" :size="16" /></a>
+                        <a href="{{ \App\Support\WhatsApp::link('Home', 'Hello Jpos, I would like to book an apartment.') }}" target="_blank" rel="noopener" class="btn-outline-light"><x-ui.icon name="whatsapp" :size="16" /> Book on WhatsApp<span class="sr-only"> (opens in a new tab)</span></a>
                     </div>
                 </div>
             </div>
         </div>
     </div>
 
-
-    {{-- Search panel overlaps the bottom edge of the hero on large screens --}}
-    <div id="stay-search" class="relative z-10 scroll-mt-28 pt-6 pb-4 lg:-mt-16 lg:pt-0">
-        <div class="container-site" data-hero-item>
-            <x-forms.stay-search />
-        </div>
-    </div>
 </section>

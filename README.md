@@ -34,8 +34,8 @@ Phase 1, the complete public frontend, is built:
 
 | Area | Pages |
 |------|-------|
-| Home | Hero with video and stay search, divisions, apartments, spirits, real estate, about |
-| Apartments | Listing with filters and sorting, detail with gallery, booking request, review and status |
+| Home | Hero with video, divisions, apartments, spirits, real estate, about |
+| Apartments | Listing with filters and sorting, detail with gallery and a WhatsApp booking panel with a live estimate |
 | Spirits | Age check, landing, catalogue, brand pages, quote, distributor and trade account forms |
 | Real estate | Landing, listings, property detail with enquiry, list your property |
 | Company | About, contact, FAQ, insights and articles, privacy policy, terms, error pages |

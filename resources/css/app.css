@@ -206,6 +206,13 @@
     &:hover::before { transform: scaleX(1); transform-origin: left; }
 }
 
+/* WhatsApp booking: brand green with ink text, which keeps AA contrast */
+@utility btn-whatsapp {
+    @apply btn bg-[#25D366] text-ink;
+
+    &:hover { @apply bg-[#1ebe5b]; }
+}
+
 /* Outline variants */
 @utility btn-outline {
     @apply btn border border-ink/25 bg-transparent text-ink;

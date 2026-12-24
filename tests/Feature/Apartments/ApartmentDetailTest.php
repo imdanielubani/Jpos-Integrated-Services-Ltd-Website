@@ -22,8 +22,32 @@ final class ApartmentDetailTest extends TestCase
             ->assertSee('House rules')
             ->assertSee('₦165,000')
             ->assertSee('Nights already booked')
-            ->assertSee(route('apartments.book', 'two-bedroom-duplex-abuja'), false)
+            ->assertSee('Book on WhatsApp')
+            ->assertSee('https://wa.me/', false)
+            ->assertDontSee('Check availability')
             ->assertSee('You may also like');
+    }
+
+    #[Test]
+    public function old_booking_links_lead_back_to_the_apartment(): void
+    {
+        foreach (['book', 'book/review', 'book/status'] as $step) {
+            $this->get("/apartments/two-bedroom-duplex-abuja/{$step}")
+                ->assertStatus(301)
+                ->assertRedirect(route('apartments.show', 'two-bedroom-duplex-abuja'));
+        }
+    }
+
+    #[Test]
+    public function the_home_and_apartments_pages_have_no_date_search(): void
+    {
+        foreach (['/', '/apartments'] as $url) {
+            $this->get($url)->assertOk()
+                ->assertDontSee('name="checkin"', false)
+                ->assertDontSee('name="checkout"', false);
+        }
+
+        $this->get('/')->assertSee('Book on WhatsApp');
     }
 
     #[Test]

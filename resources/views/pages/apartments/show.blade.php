@@ -101,6 +101,6 @@
                 Rates on request
             @endif
         </p>
-        <a href="#stay-panel" class="btn-ink min-h-11 shrink-0 px-4 sm:px-5">Choose dates</a>
+        <a href="#stay-panel" class="btn-ink min-h-11 shrink-0 px-4 sm:px-5">Book now</a>
     </div>
 </x-layouts.app>

@@ -73,7 +73,7 @@ LOG_LEVEL=warning
 JPOS_PREVIEW_MODE=true
 ```
 
-Keep `JPOS_PREVIEW_MODE=true` until the booking and enquiry backend is live.
+Keep `JPOS_PREVIEW_MODE=true` until the enquiry backend is live.
 While it is on, every form tells visitors that nothing was sent and offers
 WhatsApp and phone instead, and `robots.txt` keeps the site out of search
 results. Never commit `.env` or share it.
