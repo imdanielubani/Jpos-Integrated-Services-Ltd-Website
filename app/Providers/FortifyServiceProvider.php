@@ -5,10 +5,13 @@ namespace App\Providers;
 use App\Actions\Fortify\ResetUserPassword;
 use App\Actions\Fortify\UpdateUserPassword;
 use App\Actions\Fortify\UpdateUserProfileInformation;
+use App\Models\User;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
+use Illuminate\Validation\Rules\Password;
 use Laravel\Fortify\Actions\RedirectIfTwoFactorAuthenticatable;
 use Laravel\Fortify\Fortify;
 use Laravel\Fortify\LoginRateLimiter;
@@ -35,6 +38,30 @@ class FortifyServiceProvider extends ServiceProvider
         Fortify::updateUserPasswordsUsing(UpdateUserPassword::class);
         Fortify::resetUserPasswordsUsing(ResetUserPassword::class);
         Fortify::redirectUserForTwoFactorAuthenticationUsing(RedirectIfTwoFactorAuthenticatable::class);
+
+        Fortify::loginView(fn () => view('admin.auth.login'));
+        Fortify::twoFactorChallengeView(fn () => view('admin.auth.two-factor-challenge'));
+        Fortify::requestPasswordResetLinkView(fn () => view('admin.auth.forgot-password'));
+        Fortify::resetPasswordView(fn (Request $request) => view('admin.auth.reset-password', ['request' => $request]));
+        Fortify::verifyEmailView(fn () => view('admin.auth.verify-email'));
+        Fortify::confirmPasswordView(fn () => view('admin.auth.confirm-password'));
+
+        // Only active accounts may sign in. The same message is shown for
+        // every failure so the form does not reveal which emails exist.
+        Fortify::authenticateUsing(function (Request $request): ?User {
+            $user = User::where('email', $request->string('email')->lower()->toString())->first();
+
+            return $user && $user->is_active && Hash::check($request->string('password')->toString(), $user->password)
+                ? $user
+                : null;
+        });
+
+        // Administrator passwords: at least 12 characters with mixed case,
+        // numbers and symbols. Production also refuses passwords found in
+        // known data breaches.
+        Password::defaults(fn () => app()->isProduction()
+            ? Password::min(12)->mixedCase()->numbers()->symbols()->uncompromised()
+            : Password::min(12)->mixedCase()->numbers()->symbols());
 
         RateLimiter::for('login', function (Request $request) {
             return Limit::perMinute(5)->by(app(LoginRateLimiter::class)->throttleKeyFor($request));
