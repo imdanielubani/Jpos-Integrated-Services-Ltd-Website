@@ -1,0 +1,139 @@
+@props([
+    'title',
+    'section' => 'overview',   // the active module tab
+    'heading' => null,         // banner heading; defaults to the greeting
+    'subheading' => null,
+    'banner' => 'apartments/band-green-lounge-wide',
+])
+
+@php
+    $user = auth()->user();
+    $now = now(config('jpos.admin.timezone', 'Africa/Lagos'));
+    $greeting = match (true) {
+        $now->hour < 12 => 'Good morning',
+        $now->hour < 17 => 'Good afternoon',
+        default => 'Good evening',
+    };
+    $firstName = \Illuminate\Support\Str::before(trim($user->name), ' ') ?: $user->name;
+    $tabs = \App\Admin\AdminNavigation::for($user);
+    $unread = $user->unreadNotifications()->count();
+@endphp
+
+<!DOCTYPE html>
+<html lang="en-NG">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="referrer" content="same-origin">
+    <title>{{ $title }} · {{ config('jpos.short_name') }} dashboard</title>
+    <link rel="icon" href="{{ asset('favicon.svg') }}" type="image/svg+xml">
+    <link rel="preload" href="{{ asset('fonts/inter-latin-400-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
+    @vite(['resources/css/admin.css', 'resources/js/admin.js'])
+    @stack('head')
+</head>
+<body class="min-h-dvh">
+<a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-cream">Skip to content</a>
+
+<div class="mx-auto max-w-[90rem] p-2 sm:p-4 lg:p-6">
+    <div class="overflow-hidden rounded-panel bg-cream shadow-[0_30px_80px_-50px_rgb(18_23_28/0.5)]">
+        {{-- Photo banner header --}}
+        <header class="relative isolate overflow-hidden bg-ink text-cream">
+            <x-ui.picture :src="$banner" alt="" sizes="(min-width: 90rem) 1440px, 100vw" loading="eager" class="absolute inset-0 -z-10 size-full object-cover opacity-80" />
+            <div class="absolute inset-0 -z-10 bg-gradient-to-r from-ink/90 via-ink/60 to-ink/25"></div>
+
+            <div class="flex items-start justify-between gap-4 px-4 pt-4 sm:px-8 sm:pt-6">
+                <a href="{{ route('admin.dashboard') }}" class="inline-flex items-center text-brass" aria-label="Dashboard home">
+                    <x-brand.logo variant="mark" class="w-12 sm:w-14" />
+                </a>
+
+                <div class="flex items-center gap-2">
+                    <a href="{{ route('home') }}" target="_blank" rel="noopener" class="grid size-10 place-items-center rounded-full bg-cream/12 backdrop-blur-md transition-colors hover:bg-cream/22" title="View website">
+                        <x-ui.icon name="globe" :size="18" />
+                        <span class="sr-only">View website (opens in a new tab)</span>
+                    </a>
+                    @if (Route::has('admin.notifications.index'))
+                        <a href="{{ route('admin.notifications.index') }}" class="relative grid size-10 place-items-center rounded-full bg-cream/12 backdrop-blur-md transition-colors hover:bg-cream/22" title="Notifications">
+                            <x-ui.icon name="bell" :size="18" />
+                            @if ($unread > 0)
+                                <span class="absolute -top-0.5 -right-0.5 grid min-w-5 place-items-center rounded-full bg-brass px-1 text-[0.6875rem] font-semibold text-ink">{{ $unread > 99 ? '99+' : $unread }}</span>
+                            @endif
+                            <span class="sr-only">Notifications, {{ $unread }} unread</span>
+                        </a>
+                    @endif
+
+                    <div class="relative" x-data="{ open: false }" x-on:keydown.escape.window="open = false" x-on:click.outside="open = false">
+                        <button type="button" class="grid size-10 place-items-center rounded-full bg-brass text-sm font-semibold text-ink"
+                                x-on:click="open = ! open" x-bind:aria-expanded="open" aria-haspopup="true">
+                            {{ $user->initials() }}<span class="sr-only">Account menu for {{ $user->name }}</span>
+                        </button>
+                        <div x-show="open" x-cloak x-transition.origin.top.right
+                             class="absolute right-0 z-30 mt-2 w-64 rounded-2xl bg-white p-2 text-ink shadow-[0_20px_50px_-20px_rgb(18_23_28/0.45)]">
+                            <div class="px-3 py-2.5">
+                                <p class="font-medium">{{ $user->name }}</p>
+                                <p class="truncate text-sm text-ink/65">{{ $user->email }}</p>
+                                <p class="mt-1 text-xs text-brass-dark">{{ $user->getRoleNames()->implode(', ') }}</p>
+                            </div>
+                            <hr class="my-1 border-mist">
+                            @if (Route::has('admin.account.edit'))
+                                <a href="{{ route('admin.account.edit') }}" class="flex min-h-10 items-center gap-2.5 rounded-xl px-3 text-sm hover:bg-cream">
+                                    <x-ui.icon name="lock" :size="16" /> Account and security
+                                </a>
+                            @endif
+                            <form method="POST" action="{{ route('logout') }}">
+                                @csrf
+                                <button type="submit" class="flex min-h-10 w-full items-center gap-2.5 rounded-xl px-3 text-left text-sm hover:bg-cream">
+                                    <x-ui.icon name="logout" :size="16" /> Sign out
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="px-4 pt-6 pb-5 sm:px-8 sm:pt-10 sm:pb-7">
+                <p class="text-sm text-cream/75">{{ $now->format('l, j F Y') }}</p>
+                <h1 class="mt-1 text-[1.875rem] leading-tight sm:text-[2.75rem]">
+                    @if ($heading)
+                        {{ $heading }}
+                    @else
+                        {{ $greeting }},<br class="sm:hidden"> <em class="font-display italic">{{ $firstName }}</em>
+                    @endif
+                </h1>
+                @if ($subheading)
+                    <p class="mt-2 max-w-2xl text-cream/80">{{ $subheading }}</p>
+                @endif
+                @isset($bannerActions)
+                    <div class="mt-4 flex flex-wrap items-center gap-2">{{ $bannerActions }}</div>
+                @endisset
+            </div>
+
+            <nav aria-label="Dashboard sections" class="scrollbar-none overflow-x-auto px-2 sm:px-5">
+                <ul class="flex min-w-max">
+                    @foreach ($tabs as $tab)
+                        <li>
+                            <a href="{{ $tab['url'] }}" class="tab-link" @if ($tab['key'] === $section) aria-current="page" @endif>{{ $tab['label'] }}</a>
+                        </li>
+                    @endforeach
+                </ul>
+            </nav>
+        </header>
+
+        @isset($subnav)
+            <nav aria-label="{{ $title }} pages" class="scrollbar-none overflow-x-auto border-b border-mist bg-mist/50 px-3 py-2.5 sm:px-7">
+                <ul class="flex min-w-max gap-1">{{ $subnav }}</ul>
+            </nav>
+        @endisset
+
+        <main id="main" class="px-3 py-5 sm:px-7 sm:py-8">
+            <x-admin.flash />
+            {{ $slot }}
+        </main>
+    </div>
+
+    <p class="px-2 py-4 text-center text-xs text-ink/55">&copy; {{ now()->year }} {{ config('jpos.name') }}</p>
+</div>
+
+@stack('scripts')
+</body>
+</html>

@@ -1,0 +1,147 @@
+/*
+ * Administration dashboard styles. Same palette and type as the public
+ * website, laid out as one rounded frame with a photo header, module tabs
+ * along the top (no sidebar) and white cards on cream.
+ */
+@import 'tailwindcss';
+@import './design-tokens.css';
+@import './fonts.css';
+
+@source '../views/admin';
+@source '../views/components/admin';
+@source '../views/components/ui';
+@source '../views/components/brand';
+@source '../js/admin';
+
+@custom-variant hover (&:hover);
+
+@theme {
+    --color-mist: #ebe7de;
+    --color-success: #2f6b46;
+    --color-danger: #a33a2c;
+    --color-warning: #8a5a12;
+    --color-info: #2c5a7a;
+    --radius-panel: 22px;
+    --radius-card: 16px;
+}
+
+@layer base {
+    body {
+        @apply bg-mist font-sans text-ink antialiased;
+        font-size: 0.9375rem;
+        line-height: 1.6;
+        font-feature-settings: 'cv11', 'ss01';
+    }
+
+    h1, h2, h3 {
+        @apply font-display text-balance;
+        font-weight: 500;
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--color-brass-dark);
+        outline-offset: 2px;
+    }
+
+    [x-cloak] {
+        display: none !important;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+            animation-duration: 0.01ms !important;
+            transition-duration: 0.01ms !important;
+        }
+    }
+}
+
+@utility card {
+    @apply rounded-card bg-white p-5 shadow-[0_1px_2px_rgb(18_23_28/0.04),0_10px_30px_-18px_rgb(18_23_28/0.18)] sm:p-6;
+}
+
+@utility field-label {
+    @apply mb-1.5 block text-sm font-medium text-ink;
+}
+
+@utility field-help {
+    @apply mt-1.5 text-xs text-ink/65;
+}
+
+@utility field-error {
+    @apply mt-1.5 text-sm text-danger;
+}
+
+@utility input {
+    @apply block min-h-11 w-full rounded-xl border border-border bg-white px-3.5 py-2.5 text-[0.9375rem] text-ink placeholder:text-ink/45 transition-colors;
+    &:focus {
+        @apply border-brass-dark outline-none ring-3 ring-brass/25;
+    }
+    &[aria-invalid='true'] {
+        @apply border-danger;
+    }
+}
+
+@utility btn {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 text-sm font-semibold whitespace-nowrap transition-[background-color,color,box-shadow] disabled:cursor-not-allowed disabled:opacity-55;
+}
+
+@utility btn-primary {
+    @apply btn bg-ink text-cream hover:bg-cask;
+}
+
+@utility btn-brass {
+    @apply btn bg-brass text-ink hover:bg-[#d6b36f];
+}
+
+@utility btn-light {
+    @apply btn border border-border bg-white text-ink hover:border-ink/40;
+}
+
+@utility btn-danger {
+    @apply btn bg-danger text-white hover:bg-[#8a2f23];
+}
+
+@utility btn-ghost {
+    @apply btn px-3 text-ink/75 hover:bg-ink/5 hover:text-ink;
+}
+
+@utility chip {
+    @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium whitespace-nowrap;
+}
+
+@utility data-table {
+    @apply w-full text-left text-sm;
+    & th {
+        @apply bg-cream px-4 py-3 text-xs font-medium tracking-wide text-ink/65 first:rounded-l-xl last:rounded-r-xl;
+    }
+    & td {
+        @apply border-b border-mist px-4 py-3.5 align-middle;
+    }
+    & tbody tr:last-child td {
+        @apply border-b-0;
+    }
+    & tbody tr:hover td {
+        @apply bg-cream/50;
+    }
+}
+
+@utility tab-link {
+    @apply relative inline-flex min-h-11 items-center px-3.5 text-sm font-medium whitespace-nowrap text-cream/75 transition-colors hover:text-cream sm:px-4;
+    &[aria-current='page'] {
+        @apply text-cream after:absolute after:inset-x-3 after:bottom-0 after:h-0.5 after:rounded-full after:bg-brass;
+    }
+}
+
+@utility subtab-link {
+    @apply inline-flex min-h-10 items-center rounded-full px-4 text-sm font-medium whitespace-nowrap text-ink/70 transition-colors hover:bg-white hover:text-ink;
+    &[aria-current='page'] {
+        @apply bg-ink text-cream hover:bg-ink hover:text-cream;
+    }
+}
+
+@utility scrollbar-none {
+    scrollbar-width: none;
+    &::-webkit-scrollbar {
+        display: none;
+    }
+}

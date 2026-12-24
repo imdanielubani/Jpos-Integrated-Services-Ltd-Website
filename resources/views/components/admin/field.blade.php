@@ -1,0 +1,53 @@
+@props([
+    'name',
+    'label',
+    'type' => 'text',
+    'value' => null,
+    'help' => null,
+    'required' => false,
+    'options' => null,   // for selects: [value => label]
+    'rows' => 4,
+])
+
+@php
+    $id = 'f-'.str_replace(['.', '[', ']'], '-', $name);
+    $dotted = str_replace(['[', ']'], ['.', ''], $name);
+    $error = $errors->first($dotted);
+    $current = old($dotted, $value);
+    $describedBy = trim(($help ? "{$id}-help " : '').($error ? "{$id}-error" : ''));
+@endphp
+
+<div {{ $attributes->only('class') }}>
+    <label for="{{ $id }}" class="field-label">
+        {{ $label }}@if ($required)<span class="text-danger" aria-hidden="true"> *</span>@endif
+    </label>
+
+    @if ($type === 'textarea')
+        <textarea id="{{ $id }}" name="{{ $name }}" rows="{{ $rows }}" class="input"
+                  @required($required) @if ($error) aria-invalid="true" @endif
+                  @if ($describedBy) aria-describedby="{{ $describedBy }}" @endif
+                  {{ $attributes->except('class') }}>{{ $current }}</textarea>
+    @elseif ($type === 'select')
+        <select id="{{ $id }}" name="{{ $name }}" class="input"
+                @required($required) @if ($error) aria-invalid="true" @endif
+                @if ($describedBy) aria-describedby="{{ $describedBy }}" @endif
+                {{ $attributes->except('class') }}>
+            @foreach ($options ?? [] as $optionValue => $optionLabel)
+                <option value="{{ $optionValue }}" @selected((string) $current === (string) $optionValue)>{{ $optionLabel }}</option>
+            @endforeach
+        </select>
+    @else
+        <input id="{{ $id }}" name="{{ $name }}" type="{{ $type }}" class="input"
+               @if ($type !== 'password') value="{{ $current }}" @endif
+               @required($required) @if ($error) aria-invalid="true" @endif
+               @if ($describedBy) aria-describedby="{{ $describedBy }}" @endif
+               {{ $attributes->except('class') }}>
+    @endif
+
+    @if ($help)
+        <p id="{{ $id }}-help" class="field-help">{{ $help }}</p>
+    @endif
+    @if ($error)
+        <p id="{{ $id }}-error" class="field-error">{{ $error }}</p>
+    @endif
+</div>
