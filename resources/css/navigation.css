@@ -160,3 +160,10 @@
     -webkit-mask-image: linear-gradient(to bottom, #000 30%, transparent 92%);
     mask-image: linear-gradient(to bottom, #000 30%, transparent 92%);
 }
+
+/* Lift the WhatsApp button above the phone booking bar. */
+@media (max-width: 1023.98px) {
+    body:has(.mobile-book-bar) .whatsapp-float {
+        bottom: 5.25rem;
+    }
+}

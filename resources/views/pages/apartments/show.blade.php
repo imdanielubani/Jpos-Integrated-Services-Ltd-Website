@@ -69,7 +69,7 @@
                     </section>
                 </div>
 
-                <aside class="lg:col-span-5 lg:col-start-8" aria-label="Book this apartment">
+                <aside id="stay-panel" class="scroll-mt-24 lg:col-span-5 lg:col-start-8" aria-label="Book this apartment">
                     <div class="lg:sticky lg:top-28">
                         @include('pages.apartments.partials.stay-panel')
                     </div>
@@ -93,4 +93,19 @@
             </section>
         @endif
     </article>
+
+    {{-- Phones: keep booking one tap away until the stay panel is on screen. --}}
+    <div x-data="{ hidden: false }"
+         x-init="new IntersectionObserver(([e]) => hidden = e.isIntersecting, { rootMargin: '0px 0px -30% 0px' }).observe(document.getElementById('stay-panel'))"
+         :class="hidden && 'translate-y-full opacity-0 pointer-events-none'"
+         class="mobile-book-bar fixed inset-x-0 bottom-0 z-30 flex items-center justify-between gap-4 border-t border-border bg-white/95 px-5 py-3 backdrop-blur transition-all duration-300 lg:hidden">
+        <p class="font-display text-lg leading-tight">
+            @if (! empty($apartment->rates['nightly']))
+                {{ \App\Support\Money::naira($apartment->rates['nightly']) }} <span class="font-sans text-xs text-ink/70">/ night</span>
+            @else
+                Rates on request
+            @endif
+        </p>
+        <a href="#stay-panel" class="btn-ink min-h-11 shrink-0 px-5">Choose dates</a>
+    </div>
 </x-layouts.app>
