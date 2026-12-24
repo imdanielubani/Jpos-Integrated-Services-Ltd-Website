@@ -6,52 +6,114 @@ panel labels are not reproduced here: where a step says "in the control
 panel", use the matching HostBeak option, and confirm the items in section 1
 with HostBeak support before starting.
 
-## 1. Confirm with the host
+## 1. Confirm with HostBeak
 
 | Item | Needed |
 |------|--------|
-| PHP | The version required in `composer.json`, selectable per domain |
+| SSH | SSH access switched on, plus the SSH host, port and username (in the HostBeak control panel, or ask support) |
+| PHP | The version required in `composer.json`, for the website **and** for `php` on the command line |
 | PHP extensions | ctype, curl, fileinfo, gd, mbstring, openssl, pdo_mysql, tokenizer, xml, zip |
+| Composer | Available over SSH, or installable in your home folder |
+| Git | Available over SSH |
 | Database | One MySQL or MariaDB database and user |
-| SSH | Shell access, with `composer` available or installable |
 | Cron | A cron job that can run every minute |
-| Email | A mailbox on the company domain and its password (see section 5) |
+| Email | The `noreply@` mailbox and its password (see section 5) |
 | SSL | A certificate for the domain, with HTTPS forced |
 | Document root | The ability to point the domain at a folder, or to replace `public_html` with a link |
 
 Note each answer before going on. If cron cannot run every minute, emails are
 still saved and logged but are sent only when the scheduler runs.
 
-## 2. Build the front end on your computer
+## 2. Connect over SSH
 
-Hosting plans rarely include Node.js, and `public/build` is not stored in Git.
+On your computer (PowerShell on Windows, Terminal on a Mac), create a key once
+if you do not have one, and add the **public** key (`.pub`) to SSH access in
+the HostBeak control panel:
+
+```bash
+ssh-keygen -t ed25519 -C "jpos deploy"
+```
+
+Then connect, replacing the values with the ones HostBeak gives you:
+
+```bash
+ssh -p PORT USERNAME@SSH-HOST
+```
+
+Once connected, check the server's tools:
+
+```bash
+php -v            # must match the version in composer.json
+composer -V
+git --version
+```
+
+If `php -v` shows an older version than the website uses, ask HostBeak for the
+path of the matching PHP binary and use that path wherever this guide says
+`php`, including the cron job. If `composer` is missing, install it in your
+home folder from getcomposer.org and run it as `php ~/composer.phar`.
+
+## 3. Get the code onto the server
+
+Clone the repository next to the web root, never inside it, so application
+files cannot be reached from the web.
+
+If the GitHub repository is private, give the server read only access with a
+deploy key. On the server:
+
+```bash
+ssh-keygen -t ed25519 -C "jpos server" -f ~/.ssh/jpos_deploy -N ""
+cat ~/.ssh/jpos_deploy.pub
+```
+
+Add that key in GitHub under the repository's **Settings → Deploy keys**,
+leaving write access off. Then tell SSH to use it for GitHub:
+
+```bash
+cat >> ~/.ssh/config <<'CONF'
+Host github.com
+    IdentityFile ~/.ssh/jpos_deploy
+    IdentitiesOnly yes
+CONF
+chmod 600 ~/.ssh/config
+```
+
+Clone and install:
+
+```bash
+cd ~                      # or the folder that holds public_html
+git clone git@github.com:OWNER/REPOSITORY.git jpos
+cd jpos
+composer install --no-dev --optimize-autoloader
+```
+
+## 4. Build the front end and upload it
+
+Hosting plans rarely include Node.js, and `public/build` is not stored in Git,
+so build it on your computer, in the project folder:
 
 ```bash
 npm ci
 npm run build
 ```
 
-## 3. Put the code on the server
-
-Clone the repository next to the web root, never inside it, so application
-files cannot be reached from the web:
+Then copy it to the server over SSH:
 
 ```bash
-cd ~                      # or the folder that holds public_html
-git clone <repository url> jpos
-cd jpos
-composer install --no-dev --optimize-autoloader
+scp -P PORT -r public/build USERNAME@SSH-HOST:~/jpos/public/
 ```
 
-Upload the `public/build` folder from step 2 to `jpos/public/build` with SFTP.
+(`-P` is a capital P for `scp`.) Repeat this whenever the design or scripts
+change.
 
-## 4. Serve the `public` folder only
+### Serve the `public` folder only
 
 The web server must serve `jpos/public`, never the project root. Either set
 the domain's document root to that folder in the control panel, or keep a
 copy of `public_html` and replace it with a link:
 
 ```bash
+cd ~
 mv public_html public_html_backup
 ln -s ~/jpos/public public_html
 ```
@@ -64,7 +126,8 @@ cp .env.example .env
 php artisan key:generate
 ```
 
-Edit `.env` on the server. It must never be committed or shared.
+Edit `.env` on the server (for example with `nano .env`), then lock it so
+only your account can read it. It must never be committed or shared.
 
 ```dotenv
 APP_ENV=production
@@ -97,6 +160,18 @@ MAIL_TEAM_INBOX="support@jposintegrated.com"
 JPOS_ADMIN_PATH=...          # long and unguessable, see below
 JPOS_REQUIRE_TWO_FACTOR=false
 JPOS_PREVIEW_MODE=true
+JPOS_QUEUE_FROM_SCHEDULER=true
+
+APP_NAME="Jpos Integrated Services"
+# Copy the confirmed JPOS_ contact, address, hours and notice lines from your
+# local .env as well.
+
+LIVE_ADMIN_EMAIL=...         # see section 8; delete the password afterwards
+LIVE_ADMIN_PASSWORD=...
+```
+
+```bash
+chmod 600 .env
 ```
 
 Create the private dashboard address with:
@@ -197,17 +272,20 @@ Then in a browser:
 
 ## 10. Updating the site
 
+1. On your computer, push the changes to GitHub. If the design or scripts
+   changed, run `npm run build` and upload `public/build` as in section 4.
+2. On the server, over SSH:
+
 ```bash
 cd ~/jpos
-php artisan down
-git pull
-composer install --no-dev --optimize-autoloader
-# upload the new public/build folder from a local npm run build
-php artisan migrate --force
-php artisan db:seed --force
-php artisan optimize
-php artisan up
+bash scripts/deploy.sh
 ```
+
+The script puts the site into maintenance mode, pulls the latest code,
+installs packages, runs any database changes, rebuilds the caches, restarts
+the email sender and brings the site back. If any step fails it stops there
+and the site is brought back up, so check the message it prints. It ends with
+`php artisan jpos:check`.
 
 ## 11. Backups and restoring
 
