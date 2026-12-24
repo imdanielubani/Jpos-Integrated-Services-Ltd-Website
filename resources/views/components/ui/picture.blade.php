@@ -6,8 +6,20 @@
     'fetchpriority' => null,
 ])
 
-@php($image = \App\Support\ResponsiveImage::make($src))
+@php
+    // A media library image that has since been removed is skipped rather than breaking the page.
+    try {
+        $image = \App\Support\ResponsiveImage::make($src);
+    } catch (\InvalidArgumentException $e) {
+        if (! str_starts_with($src, 'media/')) {
+            throw $e;
+        }
+        report($e);
+        $image = null;
+    }
+@endphp
 
+@if ($image)
 <img src="{{ $image->url() }}"
      srcset="{{ $image->srcset() }}"
      sizes="{{ $sizes }}"
@@ -18,3 +30,4 @@
      decoding="{{ $loading === 'eager' ? 'sync' : 'async' }}"
      @if ($fetchpriority) fetchpriority="{{ $fetchpriority }}" @endif
      {{ $attributes }}>
+@endif

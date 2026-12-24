@@ -2,8 +2,10 @@
 
 declare(strict_types=1);
 
+use App\Http\Controllers\Admin\ContentController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\LeadController;
+use App\Http\Controllers\Admin\MediaController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -20,4 +22,10 @@ Route::middleware('permission:leads.view')->prefix('leads')->name('leads.')->gro
     Route::get('{lead}', [LeadController::class, 'show'])->name('show');
     Route::put('{lead}', [LeadController::class, 'update'])->middleware('permission:leads.manage')->name('update');
     Route::post('{lead}/notes', [LeadController::class, 'storeNote'])->middleware('permission:leads.manage')->name('notes.store');
+});
+
+Route::get('content', ContentController::class)->name('content.index');
+
+Route::middleware('permission:media.manage')->group(function (): void {
+    Route::resource('media', MediaController::class)->only(['index', 'store', 'edit', 'update', 'destroy'])->parameters(['media' => 'medium']);
 });
