@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Models;
 
+use App\Models\Concerns\FlushesContentCache;
 use App\Models\Concerns\HasPublication;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -12,9 +13,15 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 
 final class Property extends Model
 {
+    use FlushesContentCache;
     use HasFactory;
     use HasPublication;
     use SoftDeletes;
+
+    public static function contentSources(): array
+    {
+        return ['properties'];
+    }
 
     protected $fillable = [
         'slug', 'title', 'type', 'status', 'featured', 'verified', 'city_key', 'city', 'area', 'summary',

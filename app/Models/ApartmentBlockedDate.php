@@ -4,11 +4,19 @@ declare(strict_types=1);
 
 namespace App\Models;
 
+use App\Models\Concerns\FlushesContentCache;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 final class ApartmentBlockedDate extends Model
 {
+    use FlushesContentCache;
+
+    public static function contentSources(): array
+    {
+        return ['apartments'];
+    }
+
     protected $fillable = ['apartment_id', 'starts_on', 'ends_on', 'note'];
 
     protected function casts(): array

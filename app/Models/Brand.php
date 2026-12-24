@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Models;
 
+use App\Models\Concerns\FlushesContentCache;
 use App\Models\Concerns\HasPublication;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -11,9 +12,15 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 
 final class Brand extends Model
 {
+    use FlushesContentCache;
     use HasFactory;
     use HasPublication;
     use SoftDeletes;
+
+    public static function contentSources(): array
+    {
+        return ['brands'];
+    }
 
     protected $fillable = [
         'slug', 'name', 'status', 'featured', 'house', 'category', 'style', 'abv', 'sizes', 'origin', 'story',

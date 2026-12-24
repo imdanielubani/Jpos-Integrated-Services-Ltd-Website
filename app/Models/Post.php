@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Models;
 
+use App\Models\Concerns\FlushesContentCache;
 use App\Models\Concerns\HasPublication;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -12,9 +13,15 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 
 final class Post extends Model
 {
+    use FlushesContentCache;
     use HasFactory;
     use HasPublication;
     use SoftDeletes;
+
+    public static function contentSources(): array
+    {
+        return ['posts'];
+    }
 
     protected $fillable = [
         'slug', 'title', 'excerpt', 'category', 'status', 'published_at', 'reading_minutes', 'image', 'image_alt', 'body',

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Content;
 
+use App\Models\Apartment;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Fluent;
@@ -15,11 +16,21 @@ final class ApartmentRepository extends ContentRepository
         return 'apartments';
     }
 
+    protected function fetch(): array
+    {
+        return Apartment::published()
+            ->with(['images', 'blockedDates'])
+            ->orderBy('sort_order')->orderBy('id')
+            ->get()
+            ->map(fn (Apartment $apartment): array => $apartment->toContent())
+            ->all();
+    }
+
     /**
      * Filter apartments by location, guest count and bedroom count.
      *
-     * Availability for the requested dates is confirmed by the booking
-     * engine in the backend phase; the frontend only filters on capacity.
+     * Dates from older links also filter out apartments with booked nights.
+     * Availability is always confirmed by the team on WhatsApp.
      *
      * @return Collection<int, Fluent>
      */
@@ -47,8 +58,8 @@ final class ApartmentRepository extends ContentRepository
     }
 
     /**
-     * Blocked date ranges as absolute dates. The data file may store them
-     * relative to today ("+12 days") while the booking backend is built.
+     * Blocked date ranges as dates. Ranges are stored as calendar dates;
+     * relative values such as "+12 days" are also understood, for previews.
      *
      * @return list<array{from: CarbonImmutable, to: CarbonImmutable}>
      */

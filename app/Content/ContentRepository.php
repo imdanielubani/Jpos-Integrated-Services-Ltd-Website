@@ -6,23 +6,28 @@ namespace App\Content;
 
 use Illuminate\Support\Collection;
 use Illuminate\Support\Fluent;
-use RuntimeException;
 
 /**
- * Read-only access to structured website content.
+ * Read-only access to published website content.
  *
- * During the frontend phase records are loaded from PHP data files in
- * resources/data. In the backend phase each repository is reimplemented
- * against the database while keeping the same public methods, so views
- * and controllers do not change.
+ * Each repository reads its published records from the database and hands
+ * them to views as plain records, cached until an administrator changes
+ * them (see ContentCache). Unpublished records never leave the database.
  */
 abstract class ContentRepository
 {
     /** @var Collection<int, Fluent>|null */
     private ?Collection $records = null;
 
-    /** Name of the data file in resources/data, without extension. */
+    /** Cache name for this content, also used by FlushesContentCache. */
     abstract protected function source(): string;
+
+    /**
+     * The published records, already shaped for the public views.
+     *
+     * @return list<array<string, mixed>>
+     */
+    abstract protected function fetch(): array;
 
     /**
      * @return Collection<int, Fluent>
@@ -33,8 +38,8 @@ abstract class ContentRepository
     }
 
     /**
-     * A copy of this repository serving the given rows instead of the data
-     * file. Used by tests and previews; the original is left unchanged.
+     * A copy of this repository serving the given rows instead of the
+     * database. Used by tests and previews; the original is left unchanged.
      *
      * @param  list<array<string, mixed>>  $rows
      */
@@ -96,19 +101,7 @@ abstract class ContentRepository
      */
     private function load(): Collection
     {
-        $path = resource_path('data/'.$this->source().'.php');
-
-        if (! is_file($path)) {
-            throw new RuntimeException("Content source [{$this->source()}] was not found.");
-        }
-
-        $rows = require $path;
-
-        if (! is_array($rows)) {
-            throw new RuntimeException("Content source [{$this->source()}] must return an array.");
-        }
-
-        return collect($rows)
+        return collect(ContentCache::remember($this->source(), fn (): array => $this->fetch()))
             ->map(fn (array $row): Fluent => new Fluent($row))
             ->values();
     }

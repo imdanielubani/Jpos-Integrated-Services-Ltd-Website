@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Content;
 
+use App\Models\Property;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Fluent;
 
@@ -21,6 +22,16 @@ final class PropertyRepository extends ContentRepository
     protected function source(): string
     {
         return 'properties';
+    }
+
+    protected function fetch(): array
+    {
+        return Property::published()
+            ->with('images')
+            ->orderBy('sort_order')->orderByDesc('listed_at')
+            ->get()
+            ->map(fn (Property $property): array => $property->toContent())
+            ->all();
     }
 
     /**
