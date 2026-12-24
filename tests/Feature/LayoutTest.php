@@ -21,4 +21,17 @@ final class LayoutTest extends TestCase
             ->assertSee('"@type":"Organization"', false)
             ->assertSee('Skip to content');
     }
+
+    #[Test]
+    public function the_footer_carries_contact_details_and_the_responsible_drinking_notice(): void
+    {
+        $this->get('/')
+            ->assertOk()
+            ->assertSee(config('jpos.contact.phone_primary'))
+            ->assertSee('mailto:'.config('jpos.contact.email'), false)
+            ->assertSee('https://wa.me/'.config('jpos.whatsapp.number'), false)
+            ->assertSee(config('jpos.spirits.responsible_drinking'))
+            ->assertSee(route('privacy'))
+            ->assertSee(route('terms'));
+    }
 }
