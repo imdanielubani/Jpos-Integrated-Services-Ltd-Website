@@ -19,6 +19,7 @@ use App\Http\Controllers\Admin\PostController;
 use App\Http\Controllers\Admin\PropertyController;
 use App\Http\Controllers\Admin\PropertySubmissionController;
 use App\Http\Controllers\Admin\QuoteRequestController;
+use App\Http\Controllers\Admin\SettingsController;
 use App\Http\Controllers\Admin\TestimonialController;
 use App\Http\Controllers\Admin\TradeAccountController;
 use Illuminate\Support\Facades\Route;
@@ -189,3 +190,11 @@ Route::middleware('permission:branding.manage')->prefix('content/branding')->nam
 
 // Ending a preview only clears a session flag, so it needs no permission.
 Route::post('content/branding/preview/end', [BrandingController::class, 'stopPreview'])->name('branding.preview.stop');
+
+// Each settings group checks its own permission (see SettingsRegistry).
+Route::prefix('settings')->name('settings.')->group(function (): void {
+    Route::get('/', [SettingsController::class, 'index'])->name('index');
+    Route::get('{group}', [SettingsController::class, 'edit'])->name('edit');
+    Route::put('{group}', [SettingsController::class, 'update'])->name('update');
+    Route::post('{group}/restore/{revision}', [SettingsController::class, 'restore'])->name('restore');
+});
