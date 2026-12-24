@@ -88,9 +88,11 @@ MAIL_MAILER=smtp
 MAIL_SCHEME=smtps
 MAIL_HOST=smtp.stackmail.com
 MAIL_PORT=465
-MAIL_USERNAME=info@jposintegrated.com
+MAIL_USERNAME=noreply@jposintegrated.com
 MAIL_PASSWORD=...            # the mailbox password
-MAIL_FROM_ADDRESS="info@jposintegrated.com"
+MAIL_FROM_ADDRESS="noreply@jposintegrated.com"
+MAIL_REPLY_TO_ADDRESS="support@jposintegrated.com"
+MAIL_TEAM_INBOX="support@jposintegrated.com"
 
 JPOS_ADMIN_PATH=...          # long and unguessable, see below
 JPOS_REQUIRE_TWO_FACTOR=false
@@ -110,8 +112,13 @@ The company's email at HostBeak runs on StackMail (the domain's MX record is
 `mx.stackmail.com`). Its outgoing server is `smtp.stackmail.com`, port 465
 with SSL, or port 587 with `MAIL_SCHEME=smtp` for STARTTLS. The username is the
 full mailbox address, and `MAIL_FROM_ADDRESS` must be that same mailbox:
-StackMail only sends as the mailbox that signed in. Use the dashboard's reply
-to address if replies should go to another inbox. A mailbox can send up to
+StackMail only sends as the mailbox that signed in.
+
+Customers therefore see `noreply@` as the sender, but pressing Reply goes to
+`MAIL_REPLY_TO_ADDRESS` (support). Website enquiries arrive in
+`MAIL_TEAM_INBOX`, and replying to one of those answers the customer directly.
+A division inbox set in **Settings → Email delivery** takes priority; a field
+left blank there keeps the value from `.env`. A mailbox can send up to
 8,000 emails a day. The domain's SPF record already allows StackMail; turn on
 DKIM for the domain in the HostBeak control panel as well, so emails are less
 likely to land in spam.

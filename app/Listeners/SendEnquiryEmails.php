@@ -71,10 +71,10 @@ final class SendEnquiryEmails
         ]);
     }
 
-    /** The division's own address, or the main company email. */
+    /** The division's own inbox, then the shared team inbox, then the main company email. */
     public static function teamInbox(string $division): ?string
     {
-        return config("jpos.mail.notify_{$division}") ?: config('jpos.contact.email');
+        return config("jpos.mail.notify_{$division}") ?: config('jpos.mail.team_inbox') ?: config('jpos.contact.email');
     }
 
     /** @return array<string, string|null> */

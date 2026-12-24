@@ -91,7 +91,10 @@ return [
     */
     'mail' => [
         'from_name' => env('MAIL_FROM_NAME', 'Jpos Integrated'),
-        'reply_to' => null,
+        // Where customers' replies go when the sender is a no reply mailbox.
+        'reply_to' => env('MAIL_REPLY_TO_ADDRESS'),
+        // Inbox for website enquiries when no division inbox is set in the dashboard.
+        'team_inbox' => env('MAIL_TEAM_INBOX'),
         'notify_apartments' => null,
         'notify_spirits' => null,
         'notify_real_estate' => null,

@@ -36,13 +36,27 @@ final class TemplatedMail extends Mailable implements ShouldQueue
 
     public function envelope(): Envelope
     {
-        $replyTo = config('jpos.mail.reply_to') ?: config('jpos.contact.email');
+        $replyTo = $this->replyAddress();
 
         return new Envelope(
             from: new Address((string) config('mail.from.address'), (string) (config('jpos.mail.from_name') ?: config('mail.from.name'))),
             replyTo: $replyTo ? [new Address($replyTo)] : [],
             subject: $this->rendered()->subject(),
         );
+    }
+
+    /**
+     * Team emails about an enquiry reply straight to the customer. Every other
+     * email replies to the support inbox, so a no reply sender is never a dead end.
+     */
+    private function replyAddress(): ?string
+    {
+        $customer = (string) ($this->values['email'] ?? '');
+        if ($this->rendered()->template->audience === 'team' && filter_var($customer, FILTER_VALIDATE_EMAIL)) {
+            return $customer;
+        }
+
+        return config('jpos.mail.reply_to') ?: config('jpos.contact.email');
     }
 
     public function headers(): Headers

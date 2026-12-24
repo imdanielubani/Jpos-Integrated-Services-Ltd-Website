@@ -42,7 +42,8 @@ final class Settings
         }
 
         foreach ($saved as $key => $value) {
-            if (SettingsRegistry::isAllowed($key)) {
+            // A field left blank in the dashboard keeps the value from .env.
+            if (SettingsRegistry::isAllowed($key) && $value !== null && $value !== '') {
                 config(["jpos.{$key}" => $value]);
             }
         }
@@ -76,9 +77,8 @@ final class Settings
 
         $this->flush();
 
-        foreach ($values as $key => $value) {
-            config(["jpos.{$key}" => $value === '' ? null : $value]);
-        }
+        // Reload so blank fields fall back to .env, exactly as on the next request.
+        $this->apply();
     }
 
     public function flush(): void
