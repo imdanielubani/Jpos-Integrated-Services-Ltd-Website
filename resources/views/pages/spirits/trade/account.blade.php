@@ -1,5 +1,5 @@
 <x-layouts.app :seo="$seo" page="Spirits trade account">
-    <x-sections.form-page eyebrow="Premium Spirits · Trade account" title="Open a trade account."
+    <x-sections.form-page image="spirits/band-neft-pour" eyebrow="Premium Spirits · Trade account" title="Open a trade account."
         intro="For hotels, restaurants, bars and retailers who order regularly. Once approved, your account makes repeat orders simpler."
         :breadcrumbs="[['label' => 'Spirits', 'url' => route('spirits.index')], ['label' => 'Trade account', 'url' => null]]"
         :action="route('spirits.trade.store')" :outcome="$outcome" outcome-title="Trade account application" page="Spirits trade account" submit="Send application">

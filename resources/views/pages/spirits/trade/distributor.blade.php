@@ -1,5 +1,5 @@
 <x-layouts.app :seo="$seo" page="Spirits distributor">
-    <x-sections.form-page eyebrow="Premium Spirits · Distribution" title="Distribute the portfolio in your region."
+    <x-sections.form-page image="spirits/band-teeling-bar" eyebrow="Premium Spirits · Distribution" title="Distribute the portfolio in your region."
         intro="For established distributors and wholesalers in Nigeria. Tell us about your company, your reach and the brands you already carry."
         :breadcrumbs="[['label' => 'Spirits', 'url' => route('spirits.index')], ['label' => 'Become a distributor', 'url' => null]]"
         :action="route('spirits.distributor.store')" :outcome="$outcome" outcome-title="Distributor application" page="Spirits distributor" submit="Send application">

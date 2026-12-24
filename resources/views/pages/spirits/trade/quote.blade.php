@@ -1,5 +1,5 @@
 <x-layouts.app :seo="$seo" page="Spirits quote">
-    <x-sections.form-page eyebrow="Premium Spirits · Trade quote" title="Request a trade quote."
+    <x-sections.form-page image="spirits/band-neft-pour" eyebrow="Premium Spirits · Trade quote" title="Request a trade quote."
         intro="Choose the brands you are interested in and tell us about your venue. We reply with pricing and supply terms."
         :breadcrumbs="[['label' => 'Spirits', 'url' => route('spirits.index')], ['label' => 'Request a quote', 'url' => null]]"
         :action="route('spirits.quote.store')" :outcome="$outcome" outcome-title="Quote request" page="Spirits quote" submit="Send quote request">

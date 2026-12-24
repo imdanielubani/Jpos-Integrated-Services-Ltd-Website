@@ -5,7 +5,7 @@
 @endphp
 
 <x-layouts.app :seo="$seo" page="Contact">
-    <x-sections.form-page eyebrow="Contact us" title="Talk to the Jpos team."
+    <x-sections.form-page image="apartments/living-room-media-wall" eyebrow="Contact us" title="Talk to the Jpos team."
         intro="WhatsApp and phone are the quickest ways to reach us. You can also write to us below."
         :breadcrumbs="[['label' => 'Contact us', 'url' => null]]"
         :action="route('contact.store')" :outcome="$outcome" outcome-title="Message" page="Contact" submit="Send message">
