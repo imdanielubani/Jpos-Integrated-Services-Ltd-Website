@@ -1,0 +1,45 @@
+@props([
+    'title',
+    'eyebrow' => null,
+    'intro' => null,
+    'breadcrumbs' => [],
+    'tone' => 'dark',    // dark (ink) or light (cream)
+    'image' => null,     // optional background image stem from public/images
+])
+
+<section @class([
+    'relative overflow-hidden',
+    'bg-ink text-cream grain' => $tone === 'dark',
+    'bg-cream text-ink' => $tone === 'light',
+]) @if ($tone === 'dark') data-surface="dark" @endif aria-labelledby="page-title">
+    @if ($image)
+        <div class="absolute inset-0" aria-hidden="true">
+            <x-ui.picture :src="$image" alt="" sizes="100vw" class="h-full w-full object-cover opacity-35" loading="eager" fetchpriority="high" />
+            <div class="absolute inset-0 bg-linear-to-t from-ink via-ink/70 to-ink/30"></div>
+        </div>
+    @endif
+
+    <div class="container-site relative pt-12 pb-16 lg:pt-16 lg:pb-24">
+        @if ($breadcrumbs)
+            <x-ui.breadcrumbs :items="$breadcrumbs" :tone="$tone" class="mb-10 lg:mb-14" data-reveal />
+        @endif
+
+        <div class="grid-site">
+            <div class="col-span-full lg:col-span-8">
+                @if ($eyebrow)
+                    <p @class(['eyebrow mb-5', 'text-brass' => $tone === 'dark', 'text-brass-dark' => $tone === 'light']) data-reveal>{{ $eyebrow }}</p>
+                @endif
+                <h1 id="page-title" class="text-display" data-reveal="lines">{{ $title }}</h1>
+            </div>
+            @if ($intro)
+                <p @class([
+                    'col-span-full mt-6 text-lead lg:col-span-5 lg:col-start-8 lg:mt-0 lg:self-end',
+                    'text-cream/75' => $tone === 'dark',
+                    'text-ink/75' => $tone === 'light',
+                ]) data-reveal>{{ $intro }}</p>
+            @endif
+        </div>
+
+        {{ $slot }}
+    </div>
+</section>
