@@ -52,7 +52,8 @@ final class LiveAdminCommand extends Command
 
         $created = ! $user->exists;
         $user->forceFill([
-            'name' => $user->name ?: 'Super Admin',
+            // The name from .env, else the name already chosen, else the role.
+            'name' => trim((string) config('jpos.admin.live_name')) ?: ($user->name ?: 'Super Admin'),
             'password' => Hash::make($password),
             'is_active' => true,
             'email_verified_at' => $user->email_verified_at ?? now(),

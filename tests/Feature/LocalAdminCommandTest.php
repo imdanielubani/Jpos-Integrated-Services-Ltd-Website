@@ -34,4 +34,18 @@ final class LocalAdminCommandTest extends TestCase
         $this->artisan('jpos:local-admin')->assertFailed();
         $this->assertFalse(User::where('email', 'tester@example.test')->exists());
     }
+
+    #[Test]
+    public function it_uses_the_name_from_env_or_falls_back_to_the_role(): void
+    {
+        app()->detectEnvironment(fn () => 'local');
+        config(['jpos.admin.local_email' => 'tester@example.test', 'jpos.admin.local_password' => 'Local-Pass-123!']);
+
+        $this->artisan('jpos:local-admin')->assertSuccessful();
+        $this->assertSame('Super Admin', User::where('email', 'tester@example.test')->value('name'));
+
+        config(['jpos.admin.local_name' => 'Ada Obi']);
+        $this->artisan('jpos:local-admin')->assertSuccessful();
+        $this->assertSame('Ada Obi', User::where('email', 'tester@example.test')->value('name'));
+    }
 }

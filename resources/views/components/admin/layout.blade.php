@@ -14,7 +14,9 @@
         $now->hour < 17 => 'Good afternoon',
         default => 'Good evening',
     };
-    $firstName = \Illuminate\Support\Str::before(trim($user->name), ' ') ?: $user->name;
+    $roleName = $user->getRoleNames()->first();
+    // A name that is just the role (such as "Super Admin") is shown whole.
+    $firstName = $user->name === $roleName ? $user->name : (\Illuminate\Support\Str::before(trim($user->name), ' ') ?: $user->name);
     $tabs = \App\Admin\AdminNavigation::for($user);
     $unread = $user->unreadNotifications()->count();
 @endphp
@@ -92,7 +94,12 @@
             </div>
 
             <div class="mx-auto max-w-[90rem] px-4 pt-6 pb-5 sm:px-8 sm:pt-10 sm:pb-7">
-                <p class="text-sm text-cream/75">{{ $now->format('l, j F Y') }}</p>
+                <p class="flex flex-wrap items-center gap-2 text-sm text-cream/75">
+                    {{ $now->format('l, j F Y') }}
+                    @if ($roleName)
+                        <span class="rounded-full bg-brass/90 px-2.5 py-0.5 text-xs font-semibold text-ink">{{ $roleName }}</span>
+                    @endif
+                </p>
                 <h1 class="mt-1 text-[1.875rem] leading-tight sm:text-[2.75rem]">
                     @if ($heading)
                         {{ $heading }}

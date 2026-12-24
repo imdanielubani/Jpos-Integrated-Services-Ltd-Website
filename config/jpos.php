@@ -110,10 +110,12 @@ return [
         // Ignored outside the local environment.
         'local_email' => env('LOCAL_ADMIN_EMAIL'),
         'local_password' => env('LOCAL_ADMIN_PASSWORD'),
+        'local_name' => env('LOCAL_ADMIN_NAME'),
         // Live server: jpos:live-admin creates the first Super Admin from these.
         // Remove LIVE_ADMIN_PASSWORD from .env once the account exists.
         'live_email' => env('LIVE_ADMIN_EMAIL'),
         'live_password' => env('LIVE_ADMIN_PASSWORD'),
+        'live_name' => env('LIVE_ADMIN_NAME'),
         'require_two_factor' => (bool) env('JPOS_REQUIRE_TWO_FACTOR', false),
     ],
 
