@@ -1,5 +1,5 @@
 <x-layouts.app :seo="$seo" page="Insights">
-    <x-sections.page-header eyebrow="Insights" title="Notes on staying, pouring and building well."
+    <x-sections.page-header image="apartments/band-skylight-wide" eyebrow="Insights" title="Notes on staying, pouring and building well."
         intro="Practical guides from the Jpos team on serviced living, the hospitality trade and property."
         :breadcrumbs="[['label' => 'Insights', 'url' => null]]" />
 

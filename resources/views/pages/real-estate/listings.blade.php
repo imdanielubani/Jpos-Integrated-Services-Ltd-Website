@@ -1,7 +1,7 @@
 @php($chip = fn (bool $active) => ['filter-chip', 'is-active' => $active])
 
 <x-layouts.app :seo="$seo" page="Property listings">
-    <x-sections.page-header
+    <x-sections.page-header image="real-estate/for-rent-apartment-block"
         eyebrow="Jpos Real Estate"
         title="Property listings."
         intro="Homes, land and commercial space currently handled by our property team."

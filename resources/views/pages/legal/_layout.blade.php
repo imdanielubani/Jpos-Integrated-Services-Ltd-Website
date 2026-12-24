@@ -1,6 +1,6 @@
 {{-- Shared legal page shell. Expects $seo, $title, $intro, $sections (id => [heading, blocks]). --}}
 <x-layouts.app :seo="$seo" :page="$title">
-    <x-sections.page-header eyebrow="Legal" :title="$title" :intro="$intro" tone="light" :breadcrumbs="[['label' => $title, 'url' => null]]" />
+    <x-sections.page-header eyebrow="Legal" :title="$title" :intro="$intro" image="apartments/hallway-wardrobe" :breadcrumbs="[['label' => $title, 'url' => null]]" />
 
     <section class="bg-cream py-16 lg:py-24">
         <div class="container-site grid gap-12 lg:grid-cols-12 lg:gap-10">

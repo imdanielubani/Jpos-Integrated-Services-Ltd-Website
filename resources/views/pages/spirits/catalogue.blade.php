@@ -1,5 +1,5 @@
 <x-layouts.app :seo="$seo" page="Spirits catalogue">
-    <x-sections.page-header
+    <x-sections.page-header image="spirits/band-teeling-bar"
         eyebrow="Premium Spirits · Catalogue"
         title="The trade portfolio."
         intro="Every brand we supply, with its style and origin. Pricing and pack sizes are shared with trade buyers on request."
