@@ -9,7 +9,7 @@
             @if ($posts->isNotEmpty())
                 <x-cards.post :post="$posts->first()" large />
                 @if ($posts->count() > 1)
-                    <div class="mt-20 grid gap-x-6 gap-y-14 border-t border-border pt-14 sm:grid-cols-2 lg:grid-cols-3" data-stagger="0.1">
+                    <div class="mt-10 grid gap-x-6 gap-y-12 border-t border-border pt-10 sm:grid-cols-2 sm:gap-y-14 lg:mt-20 lg:grid-cols-3 lg:pt-14" data-stagger="0.1">
                         @foreach ($posts->skip(1) as $post)
                             <x-cards.post :post="$post" data-reveal-item />
                         @endforeach
