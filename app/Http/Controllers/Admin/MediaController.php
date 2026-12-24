@@ -27,10 +27,11 @@ final class MediaController extends Controller
     {
         $folder = array_key_exists((string) $request->query('folder'), Media::FOLDERS) ? $request->query('folder') : null;
         $search = trim((string) $request->query('q'));
+        $like = '%'.addcslashes(mb_substr($search, 0, 100), '%_\\').'%';
 
         $media = Media::query()
             ->when($folder, fn ($q) => $q->where('folder', $folder))
-            ->when($search !== '', fn ($q) => $q->where(fn ($q) => $q->where('original_name', 'like', "%{$search}%")->orWhere('alt', 'like', "%{$search}%")))
+            ->when($search !== '', fn ($q) => $q->where(fn ($q) => $q->where('original_name', 'like', $like)->orWhere('alt', 'like', $like)))
             ->when($request->query('type') === 'documents', fn ($q) => $q->where('mime', 'not like', 'image/%'))
             ->when($request->query('type') === 'images', fn ($q) => $q->where('mime', 'like', 'image/%'))
             ->latest()->paginate(24)->withQueryString();

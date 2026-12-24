@@ -41,7 +41,10 @@ final class AgeGate
      */
     public static function safeRedirect(?string $target, string $fallback): string
     {
-        if ($target === null || ! str_starts_with($target, '/') || str_starts_with($target, '//') || str_contains($target, '\\')) {
+        // Browsers drop tabs and line breaks from addresses, so /<tab>/site would become
+        // //site and leave the website. Control characters, spaces and hosts are refused.
+        if ($target === null || ! str_starts_with($target, '/') || str_starts_with($target, '//') || str_contains($target, '\\')
+            || preg_match('/[\x00-\x20\x7f]/', $target) || parse_url($target, PHP_URL_HOST) !== null) {
             return $fallback;
         }
 

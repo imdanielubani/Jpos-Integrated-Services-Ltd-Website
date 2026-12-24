@@ -64,5 +64,7 @@ final class AgeGateTest extends TestCase
         yield 'absolute url' => ['https://example.com'];
         yield 'protocol relative' => ['//example.com'];
         yield 'backslash trick' => ['/\\example.com'];
+        yield 'tab trick' => ["/\t/example.com"];
+        yield 'line break trick' => ["/\n/example.com"];
     }
 }
