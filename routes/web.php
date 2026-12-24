@@ -84,3 +84,4 @@ Route::get('journal', [BlogController::class, 'index'])->name('blog.index');
 Route::get('journal/{slug}', [BlogController::class, 'show'])->name('blog.show');
 
 Route::get('sitemap.xml', SitemapController::class)->name('sitemap');
+Route::get('robots.txt', [SitemapController::class, 'robots'])->name('robots');
