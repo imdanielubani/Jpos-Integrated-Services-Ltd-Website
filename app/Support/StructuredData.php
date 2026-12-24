@@ -9,8 +9,8 @@ use Illuminate\Support\Fluent;
 /**
  * Schema.org JSON-LD for listings and products.
  *
- * Records flagged as samples produce no structured data, so search engines
- * are never given unconfirmed facts. Products never carry offers or prices.
+ * Records not yet verified by Jpos produce no structured data, so search
+ * engines are never given unconfirmed facts. Products never carry offers or prices.
  */
 final class StructuredData
 {
@@ -19,7 +19,7 @@ final class StructuredData
      */
     public static function apartment(Fluent $apartment): array
     {
-        if ($apartment->sample) {
+        if (! $apartment->verified) {
             return [];
         }
 
@@ -70,7 +70,7 @@ final class StructuredData
      */
     public static function property(Fluent $property): array
     {
-        if ($property->sample) {
+        if (! $property->verified) {
             return [];
         }
 

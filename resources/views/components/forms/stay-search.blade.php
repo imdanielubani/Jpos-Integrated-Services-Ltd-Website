@@ -35,7 +35,7 @@
         </div>
 
         <div class="lg:border-r lg:border-border lg:px-4 lg:py-2">
-            <label for="{{ $uid }}-checkin" class="field-label">Check-in</label>
+            <label for="{{ $uid }}-checkin" class="field-label">Arrival</label>
             <input id="{{ $uid }}-checkin" type="date" name="checkin" x-model="checkin" x-on:change="onCheckin()"
                    :min="today" value="{{ $initial['checkin'] }}"
                    :aria-invalid="errors.checkin ? 'true' : 'false'" aria-describedby="{{ $uid }}-checkin-error"
@@ -44,7 +44,7 @@
         </div>
 
         <div class="lg:border-r lg:border-border lg:px-4 lg:py-2">
-            <label for="{{ $uid }}-checkout" class="field-label">Check-out</label>
+            <label for="{{ $uid }}-checkout" class="field-label">Departure</label>
             <input id="{{ $uid }}-checkout" type="date" name="checkout" x-model="checkout"
                    :min="minCheckout" value="{{ $initial['checkout'] }}"
                    :aria-invalid="errors.checkout ? 'true' : 'false'" aria-describedby="{{ $uid }}-checkout-error"

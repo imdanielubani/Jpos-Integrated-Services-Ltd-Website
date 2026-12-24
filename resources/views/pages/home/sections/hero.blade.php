@@ -18,8 +18,7 @@
         <div class="container-site pt-40 pb-10 lg:pb-32">
             <div class="grid-site items-end gap-y-8">
                 <div class="col-span-full lg:col-span-8">
-                    <p class="eyebrow mb-6 flex items-center gap-3 text-brass" data-hero-item>
-                        <span class="h-px w-10 bg-brass" aria-hidden="true"></span>
+                    <p class="eyebrow mb-6 text-brass" data-hero-item>
                         Jpos Apartments · Abuja · Lagos · Benin City
                     </p>
                     <h1 id="hero-title" class="text-hero font-medium text-cream" data-hero-title>
@@ -29,7 +28,7 @@
                 </div>
                 <div class="col-span-full lg:col-span-4 lg:pb-2">
                     <p class="max-w-md text-lead text-cream/80" data-hero-item>
-                        Fully furnished homes with round-the-clock power, fast WiFi and a hosting team that answers. Stay for a weekend, a month or longer.
+                        Fully furnished homes with 24/7 power, fast WiFi and a hosting team that answers. Stay for a weekend, a month or longer.
                     </p>
                     <div class="mt-7 flex flex-wrap gap-3" data-hero-item>
                         <a href="#stay-search" class="btn-brass">Find your stay <x-ui.icon name="arrow-right" :size="16" /></a>

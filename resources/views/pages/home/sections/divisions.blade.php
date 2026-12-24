@@ -17,7 +17,7 @@
                data-reveal-item>
                 <div class="media-zoom absolute inset-0 -z-10">
                     <x-ui.picture src="apartments/living-room-green-lounge"
-                                  alt="Double-height lounge with a green modular sofa and staircase in a Jpos duplex apartment"
+                                  alt="Full height lounge with a green modular sofa and staircase in a Jpos duplex apartment"
                                   sizes="(min-width: 1024px) 58vw, 100vw" class="h-full w-full object-cover" />
                 </div>
                 <div class="absolute inset-0 -z-10 bg-linear-to-t from-ink/90 via-ink/30 to-transparent"></div>
@@ -38,11 +38,14 @@
             <a href="{{ route('spirits.index') }}"
                class="group grain relative isolate flex min-h-[22rem] flex-col justify-between overflow-hidden rounded-sm bg-cask p-7 text-cream lg:col-span-5 lg:p-10"
                data-reveal-item>
+                <div class="media-zoom absolute inset-0 -z-10" aria-hidden="true">
+                    <x-ui.picture src="spirits/band-teeling-bar" alt="" sizes="(min-width: 1024px) 42vw, 100vw" class="h-full w-full object-cover object-[60%_center]" />
+                    <div class="absolute inset-0 bg-linear-to-t from-cask via-cask/65 to-cask/5"></div>
+                </div>
                 <div class="flex items-start justify-between gap-6">
                     <p class="eyebrow text-brass">02 · Premium Spirits</p>
                     <span class="rounded-full border border-brass/40 px-3 py-1 text-[0.6875rem] font-semibold tracking-wider text-brass uppercase">Trade · 18+</span>
                 </div>
-                <p aria-hidden="true" class="pointer-events-none absolute -right-6 bottom-10 font-display text-[7rem] leading-none text-cream/[0.04] italic transition-transform duration-1000 group-hover:-translate-x-4 lg:text-[9rem]">Spirits</p>
                 <div>
                     <h3 class="max-w-sm text-title text-cream">A considered portfolio for the hospitality trade.</h3>
                     <p class="mt-4 max-w-sm text-cream/80">Ten international brands supplied to hotels, restaurants, bars and retailers. Strictly business to business.</p>
@@ -61,7 +64,7 @@
                data-reveal-item>
                 <div class="media-zoom relative min-h-56 sm:order-2 sm:min-h-0">
                     <x-ui.picture src="apartments/stair-landing-skylight"
-                                  alt="Stair landing with sculpted wall panels beneath an illuminated tree-canopy ceiling"
+                                  alt="Stair landing with sculpted wall panels beneath an illuminated canopy ceiling"
                                   sizes="(min-width: 1024px) 21vw, (min-width: 640px) 50vw, 100vw" class="absolute inset-0 h-full w-full object-cover" />
                 </div>
                 <div class="flex flex-col justify-between p-7 lg:p-8">

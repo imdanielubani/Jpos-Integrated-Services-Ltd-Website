@@ -8,9 +8,10 @@
 | The ten brands in the Jpos trade portfolio. Product facts are taken from
 | the producers' own published information (see 'source'); descriptions are
 | written for this site. Values left null have not been verified and are
-| shown as "confirmed on your specification sheet". The exact expressions,
-| pack sizes available in Nigeria, awards, product photography and NAFDAC
-| details must be confirmed by the spirits team before launch
+| left out of the page. Bottle photographs are the producers' official
+| product images (docs/asset-register.md); Lord Ascalon's is still to be
+| supplied. The exact expressions, pack sizes available in Nigeria, awards
+| and NAFDAC details must be confirmed by the spirits team before launch
 | (docs/client-content-checklist.md).
 |
 | No prices are ever stored or shown: this portfolio is trade only.
@@ -20,6 +21,7 @@
 return [
     [
         'slug' => 'bd-vsop',
+        'image' => 'spirits/bd-vsop',
         'name' => 'B&D VSOP',
         'house' => 'Bisquit & Dubouché',
         'category' => 'Cognac',
@@ -27,7 +29,7 @@ return [
         'abv' => null,
         'sizes' => [],
         'origin' => 'Cognac, France',
-        'story' => 'A cognac house with roots in the Charente going back to 1819. The VSOP is the house’s versatile, mid-aged expression, rounded enough to sip and structured enough for the bar.',
+        'story' => 'A cognac house with roots in the Charente going back to 1819. The VSOP is the house’s versatile, middle aged expression, rounded enough to sip and structured enough for the bar.',
         'tasting_notes' => null,
         'serving' => ['Neat or over a single large ice cube', 'In classic cognac cocktails such as the Sidecar', 'With ginger ale as a long serve'],
         'awards' => [],
@@ -37,6 +39,7 @@ return [
     ],
     [
         'slug' => 'bd-xo',
+        'image' => 'spirits/bd-xo',
         'name' => 'B&D XO',
         'house' => 'Bisquit & Dubouché',
         'category' => 'Cognac',
@@ -54,6 +57,7 @@ return [
     ],
     [
         'slug' => 'lord-ascalon',
+        'image' => null,
         'name' => 'Lord Ascalon',
         'house' => 'Lord Ascalon',
         'category' => 'Champagne',
@@ -63,14 +67,15 @@ return [
         'origin' => 'Champagne, France',
         'story' => 'A Champagne house with a bold, instantly recognisable shield on every bottle, made for celebrations and the moments that deserve one.',
         'tasting_notes' => null,
-        'serving' => ['Well chilled, in a tulip or white-wine glass', 'For toasts, celebrations and bottle service'],
+        'serving' => ['Well chilled, in a tulip or white wine glass', 'For toasts, celebrations and bottle service'],
         'awards' => [],
-        'trade_use' => 'Celebration packages, events, lounges and fine-dining wine lists.',
+        'trade_use' => 'Celebration packages, events, lounges and fine dining wine lists.',
         'sort_order' => 3,
         'source' => 'https://lordascalon.com/en/home/',
     ],
     [
         'slug' => 'neft-vodka',
+        'image' => 'spirits/neft-vodka',
         'name' => 'Neft Vodka',
         'house' => 'NEFT',
         'category' => 'Vodka',
@@ -78,9 +83,9 @@ return [
         'abv' => 40,
         'sizes' => [],
         'origin' => 'Golling, Austria',
-        'story' => 'Distilled in the Austrian Alps from just two ingredients, non-GMO rye and mountain spring water, and presented in its signature unbreakable barrel, a nod to the founder’s family history.',
+        'story' => 'Distilled in the Austrian Alps from just two ingredients, non GMO rye and mountain spring water, and presented in its signature unbreakable barrel, a nod to the founder’s family history.',
         'tasting_notes' => 'Clean and smooth with the gentle, rounded character of rye. Made with no added sugar.',
-        'serving' => ['Ice-cold and neat', 'In a martini or a vodka soda with citrus', 'In premium long drinks where the vodka should lead'],
+        'serving' => ['Ice cold and neat', 'In a martini or a vodka soda with citrus', 'In premium long drinks where the vodka should lead'],
         'awards' => [],
         'trade_use' => 'Cocktail bars and venues that want a vodka with visual presence on the back bar.',
         'sort_order' => 4,
@@ -88,6 +93,7 @@ return [
     ],
     [
         'slug' => 'padre-azul-anejo',
+        'image' => 'spirits/padre-azul-anejo',
         'name' => 'Padre Añejo',
         'house' => 'Padre Azul',
         'category' => 'Tequila',
@@ -95,7 +101,7 @@ return [
         'abv' => 40,
         'sizes' => ['700 ml'],
         'origin' => 'Amatitán, Jalisco, Mexico',
-        'story' => 'Made from 100% blue Weber agave in the Amatitán valley and aged for at least 18 months in ex-bourbon American oak. A sipping tequila with real weight, finished in the house’s hand-crafted leather-wrapped bottle.',
+        'story' => 'Made from 100% blue Weber agave in the Amatitán valley and aged for at least 18 months in ex bourbon American oak. A sipping tequila with real weight, finished in the house’s hand-crafted leather-wrapped bottle.',
         'tasting_notes' => 'Deep and soft, with oak, caramel and vanilla over cooked agave.',
         'serving' => ['Neat, slightly cool, in a tasting glass', 'As a sipping alternative to aged brown spirits'],
         'awards' => [],
@@ -105,6 +111,7 @@ return [
     ],
     [
         'slug' => 'padre-azul-blanco',
+        'image' => 'spirits/padre-azul-blanco',
         'name' => 'Padre Blanco',
         'house' => 'Padre Azul',
         'category' => 'Tequila',
@@ -114,7 +121,7 @@ return [
         'origin' => 'Amatitán, Jalisco, Mexico',
         'story' => 'Unaged and bottled straight after double distillation in copper pots, so the cooked agave speaks clearly. 100% blue Weber agave, grown for up to a decade in the valley.',
         'tasting_notes' => 'Bright and peppery, with citrus and a hint of vanilla.',
-        'serving' => ['In agave-forward cocktails: Margarita, Paloma, Tommy’s', 'Chilled and neat with orange and cinnamon'],
+        'serving' => ['In agave forward cocktails: Margarita, Paloma, Tommy’s', 'Chilled and neat with orange and cinnamon'],
         'awards' => [],
         'trade_use' => 'Cocktail programmes that want a premium tequila that still tastes of agave.',
         'sort_order' => 6,
@@ -122,6 +129,7 @@ return [
     ],
     [
         'slug' => 'padre-azul-reposado',
+        'image' => 'spirits/padre-azul-reposado',
         'name' => 'Padre Azul Reposado',
         'house' => 'Padre Azul',
         'category' => 'Tequila',
@@ -129,16 +137,17 @@ return [
         'abv' => 40,
         'sizes' => ['700 ml'],
         'origin' => 'Amatitán, Jalisco, Mexico',
-        'story' => 'Rested for at least eight months in ex-bourbon American oak, which rounds the agave with vanilla and caramel. The most versatile bottle in the Padre Azul range.',
+        'story' => 'Rested for at least eight months in ex bourbon American oak, which rounds the agave with vanilla and caramel. The most versatile bottle in the Padre Azul range.',
         'tasting_notes' => 'Smooth and gently sweet, with vanilla and caramel from the oak.',
         'serving' => ['Neat or on the rocks', 'In a Paloma or an elevated Margarita'],
         'awards' => [],
-        'trade_use' => 'All-round tequila for bars that want one bottle to sip and mix.',
+        'trade_use' => 'All round tequila for bars that want one bottle to sip and mix.',
         'sort_order' => 7,
         'source' => 'https://padreazul.com/about-padre-azul-tequila/',
     ],
     [
         'slug' => 'teeling-whiskey',
+        'image' => 'spirits/teeling-whiskey',
         'name' => 'Teeling Whiskey',
         'house' => 'Teeling Whiskey Company',
         'category' => 'Irish Whiskey',
@@ -156,6 +165,7 @@ return [
     ],
     [
         'slug' => 'xiaman-mezcal',
+        'image' => 'spirits/xiaman-mezcal',
         'name' => 'Xiaman',
         'house' => 'Xiaman Spirits',
         'category' => 'Mezcal',
@@ -173,6 +183,7 @@ return [
     ],
     [
         'slug' => 'buen-amigo',
+        'image' => 'spirits/buen-amigo',
         'name' => 'Buen Amigo',
         'house' => 'Tequila Buen Amigo',
         'category' => 'Tequila',
@@ -184,7 +195,7 @@ return [
         'tasting_notes' => null,
         'serving' => ['In Margaritas, shots and long drinks', 'With grapefruit soda as a quick Paloma'],
         'awards' => [],
-        'trade_use' => 'High-volume bars, events and party menus.',
+        'trade_use' => 'High volume bars, events and party menus.',
         'sort_order' => 10,
         'source' => 'https://tequilabuenamigo.com/index.php/about/',
     ],

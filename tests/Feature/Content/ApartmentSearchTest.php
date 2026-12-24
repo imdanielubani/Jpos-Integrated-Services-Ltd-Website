@@ -50,7 +50,7 @@ final class ApartmentSearchTest extends TestCase
 
         $this->assertNotNull($search->checkin);
         $this->assertNull($search->checkout);
-        $this->assertSame('Check-out must be after check-in.', $search->errors->first('checkout'));
+        $this->assertSame('Departure must be after arrival.', $search->errors->first('checkout'));
     }
 
     #[Test]

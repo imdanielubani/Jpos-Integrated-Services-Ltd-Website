@@ -26,9 +26,9 @@ export function nightsBetween(checkin, checkout) {
 /** Shared date rules for search and booking forms. */
 export function dateErrors(checkin, checkout, today) {
     const errors = {};
-    if (checkin && checkin < today) errors.checkin = 'Check-in cannot be in the past.';
-    if (checkout && !checkin) errors.checkin = 'Choose a check-in date.';
-    if (checkin && checkout && checkout <= checkin) errors.checkout = 'Check-out must be after check-in.';
+    if (checkin && checkin < today) errors.checkin = 'Arrival cannot be in the past.';
+    if (checkout && !checkin) errors.checkin = 'Choose an arrival date.';
+    if (checkin && checkout && checkout <= checkin) errors.checkout = 'Departure must be after arrival.';
     return errors;
 }
 

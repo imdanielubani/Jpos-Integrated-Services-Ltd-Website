@@ -53,3 +53,25 @@ See `docs/client-content-checklist.md`.
 |---|---|---|
 | Fraunces 500, 500 italic, 600 | `public/fonts/fraunces-*.woff2` | SIL Open Font License 1.1 (`public/fonts/LICENSE-Fraunces.txt`) |
 | Inter 400, 500, 600 | `public/fonts/inter-*.woff2` | SIL Open Font License 1.1 (`public/fonts/LICENSE-Inter.txt`) |
+
+## Spirits bottle photography
+
+Official product images published by each producer on its own website, used
+to present brands Jpos supplies to the trade. Confirm with each brand owner or
+the supply partner that Jpos may use them, or replace them with supplied
+artwork. Files: `public/images/spirits/` (transparent WebP, trimmed to a common
+3:4 frame). Originals: `jpos-source-assets/spirits-official/`.
+
+| File stem | Brand | Source |
+|---|---|---|
+| bd-vsop, bd-xo | Bisquit & Dubouché | bisquitdubouche.com |
+| neft-vodka | NEFT Vodka (studio background removed) | shop.neftvodka.com |
+| padre-azul-anejo, padre-azul-blanco, padre-azul-reposado | Padre Azul | padreazul.com |
+| xiaman-mezcal | Xiaman | padreazul.com/xiaman-mezcal |
+| teeling-whiskey | Teeling Whiskey | teelingwhiskey.com |
+| buen-amigo | Tequila Buen Amigo | tequilabuenamigo.com |
+| band-teeling-bar | Teeling Small Batch bar scene (division card) | teelingwhiskey.com |
+| band-neft-pour | NEFT pour scene (reserved for the spirits landing page) | shop.neftvodka.com |
+
+Lord Ascalon: no image yet. Its website was unavailable; request a bottle
+photograph from the brand or the supply partner.

@@ -39,8 +39,8 @@ final class HomePageTest extends TestCase
     }
 
     #[Test]
-    public function sample_listings_are_labelled(): void
+    public function featured_apartments_show_rates_without_sample_labels(): void
     {
-        $this->get('/')->assertOk()->assertSee('Sample listing');
+        $this->get('/')->assertOk()->assertSee('₦165,000')->assertDontSee('Sample listing');
     }
 }

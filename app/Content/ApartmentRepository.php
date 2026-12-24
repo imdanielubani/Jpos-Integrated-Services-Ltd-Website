@@ -28,15 +28,15 @@ final class ApartmentRepository extends ContentRepository
             ->when($search->location !== null, fn (Collection $items): Collection => $items
                 ->filter(fn (Fluent $apartment): bool => $apartment->city_key === $search->location))
             ->when($search->guests !== null, fn (Collection $items): Collection => $items
-                ->filter(fn (Fluent $apartment): bool => $apartment->max_guests >= $search->guests))
+                ->filter(fn (Fluent $apartment): bool => $apartment->max_guests === null || $apartment->max_guests >= $search->guests))
             ->when($search->bedrooms !== null, fn (Collection $items): Collection => $items
-                ->filter(fn (Fluent $apartment): bool => $apartment->bedrooms >= $search->bedrooms))
+                ->filter(fn (Fluent $apartment): bool => $apartment->bedrooms === null || $apartment->bedrooms >= $search->bedrooms))
             ->values();
     }
 
     protected function relatedness(Fluent $record, Fluent $other): int
     {
         return ($record->city_key === $other->city_key ? 2 : 0)
-            + ($record->bedrooms === $other->bedrooms ? 1 : 0);
+            + ($record->bedrooms !== null && $record->bedrooms === $other->bedrooms ? 1 : 0);
     }
 }

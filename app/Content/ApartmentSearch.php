@@ -42,8 +42,8 @@ final readonly class ApartmentSearch
             'guests' => ['integer', 'min:1', 'max:'.config('jpos.apartments.max_guests')],
             'bedrooms' => ['integer', 'min:1', 'max:6'],
         ], [
-            'checkin.after_or_equal' => 'Check-in cannot be in the past.',
-            'checkout.after' => 'Check-out must be after check-in.',
+            'checkin.after_or_equal' => 'Arrival cannot be in the past.',
+            'checkout.after' => 'Departure must be after arrival.',
             'location.in' => 'Please choose one of our locations.',
         ]);
 

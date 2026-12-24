@@ -18,7 +18,7 @@
     ];
 @endphp
 
-<footer class="px-2 pb-2 sm:px-3 sm:pb-3" aria-labelledby="footer-heading">
+<footer class="px-2 pt-3 pb-2 sm:px-3 sm:pt-4 sm:pb-3" aria-labelledby="footer-heading">
     <div class="grain relative overflow-hidden rounded-frame bg-ink text-cream" data-surface="dark">
         <h2 id="footer-heading" class="sr-only">Site footer</h2>
 

@@ -26,7 +26,7 @@ describe('dateErrors', () => {
     });
 
     it('rejects a check-out on or before check-in', () => {
-        expect(dateErrors('2027-01-06', '2027-01-06', today).checkout).toBe('Check-out must be after check-in.');
+        expect(dateErrors('2027-01-06', '2027-01-06', today).checkout).toBe('Departure must be after arrival.');
     });
 
     it('requires a check-in when a check-out is chosen', () => {
