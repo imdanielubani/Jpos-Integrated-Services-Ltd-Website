@@ -29,14 +29,31 @@ final class ContentCache
      */
     public static function remember(string $source, Closure $load): array
     {
-        return Cache::rememberForever(self::PREFIX.$source, $load);
+        return Cache::rememberForever(self::key($source), $load);
+    }
+
+    /** Drops every cached source at once, for restores and the clear cache button. */
+    public static function flushAll(): void
+    {
+        self::$version++;
+        Cache::forever(self::PREFIX.'generation', self::generation() + 1);
+    }
+
+    private static function generation(): int
+    {
+        return (int) Cache::get(self::PREFIX.'generation', 0);
+    }
+
+    private static function key(string $source): string
+    {
+        return self::PREFIX.self::generation().'.'.$source;
     }
 
     public static function flush(string ...$sources): void
     {
         self::$version++;
         foreach ($sources as $source) {
-            Cache::forget(self::PREFIX.$source);
+            Cache::forget(self::key($source));
         }
     }
 }

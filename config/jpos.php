@@ -106,6 +106,11 @@ return [
         'require_two_factor' => (bool) env('JPOS_REQUIRE_TWO_FACTOR', false),
     ],
 
+    'backups' => [
+        // How many backups to keep in private storage; older ones are removed.
+        'keep' => (int) env('JPOS_BACKUPS_KEEP', 14),
+    ],
+
     'cookie_consent' => [
         'cookie' => 'jpos_cookie_consent',
         'days' => 180,

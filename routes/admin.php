@@ -26,6 +26,7 @@ use App\Http\Controllers\Admin\PropertySubmissionController;
 use App\Http\Controllers\Admin\QuoteRequestController;
 use App\Http\Controllers\Admin\RoleController;
 use App\Http\Controllers\Admin\SettingsController;
+use App\Http\Controllers\Admin\SystemController;
 use App\Http\Controllers\Admin\TestimonialController;
 use App\Http\Controllers\Admin\TradeAccountController;
 use App\Http\Controllers\Admin\UserController;
@@ -258,4 +259,12 @@ Route::prefix('notifications')->name('notifications.')->group(function (): void 
     Route::post('read', [NotificationController::class, 'readAll'])->name('read-all');
     Route::post('clear', [NotificationController::class, 'clearRead'])->name('clear');
     Route::get('{id}', [NotificationController::class, 'open'])->whereUuid('id')->name('open');
+});
+
+Route::prefix('settings/system')->name('system.')->middleware('permission:backups.manage')->group(function (): void {
+    Route::get('/', [SystemController::class, 'index'])->name('index');
+    Route::post('backups', [SystemController::class, 'backup'])->middleware('throttle:3,10')->name('backup');
+    Route::get('backups/{name}', [SystemController::class, 'download'])->name('download');
+    Route::delete('backups/{name}', [SystemController::class, 'destroy'])->name('destroy');
+    Route::post('cache', [SystemController::class, 'clearCache'])->name('clear-cache');
 });
