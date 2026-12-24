@@ -54,7 +54,7 @@ final class TeamAdminTest extends TestCase
         $this->actingAs($only);
 
         $this->post("/team-desk/settings/team/{$only->id}/deactivate")->assertStatus(422);
-        $this->put("/team-desk/settings/team/{$only->id}", ['role' => 'Content Editor'])->assertSessionHas('error');
+        $this->put("/team-desk/settings/team/{$only->id}", ['role' => 'Content Editor'])->assertForbidden();   // nobody changes their own access
         $this->assertTrue($only->fresh()->isSuperAdmin());
     }
 

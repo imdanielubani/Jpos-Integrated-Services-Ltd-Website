@@ -28,7 +28,13 @@
                                 @endif
                             </td>
                             <td class="whitespace-nowrap text-ink/70">{{ $member->last_login_at?->timezone($tz)->format('j M Y, H:i') ?? 'Never' }}</td>
-                            <td class="text-right"><button type="button" class="btn-light" x-on:click="editing = ! editing" x-bind:aria-expanded="editing">Manage</button></td>
+                            <td class="text-right">
+                                @if (\App\Auth\Escalation::canManageUser(auth()->user(), $member))
+                                    <button type="button" class="btn-light" x-on:click="editing = ! editing" x-bind:aria-expanded="editing">Manage<span class="sr-only"> {{ $member->name }}</span></button>
+                                @elseif ($member->is(auth()->user()))
+                                    <a href="{{ route('admin.account.edit') }}" class="btn-ghost">Your account</a>
+                                @endif
+                            </td>
                         </tr>
                         <tr x-show="editing" x-cloak>
                             <td colspan="5" class="bg-cream">

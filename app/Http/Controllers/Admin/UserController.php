@@ -6,6 +6,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Admin\InviteAdministrator;
 use App\Audit\Audit;
+use App\Auth\Escalation;
 use App\Auth\Permissions;
 use App\Http\Controllers\Controller;
 use App\Models\User;
@@ -23,11 +24,13 @@ use Spatie\Permission\Models\Role;
  */
 final class UserController extends Controller
 {
-    public function index(): View
+    public function index(Request $request): View
     {
         return view('admin.users.index', [
             'users' => User::with('roles:id,name', 'inviter:id,name')->orderByDesc('is_active')->orderBy('name')->get(),
-            'roles' => Role::orderBy('name')->pluck('name', 'name')->all(),
+            // Only the roles this person is allowed to hand out.
+            'roles' => Role::orderBy('name')->pluck('name', 'name')
+                ->filter(fn (string $role): bool => Escalation::canGrantRole($request->user(), $role))->all(),
         ]);
     }
 
@@ -39,7 +42,7 @@ final class UserController extends Controller
             'job_title' => ['nullable', 'string', 'max:120'],
             'role' => ['required', Rule::exists('roles', 'name')],
         ]);
-        $this->guardSuperAdminRole($request, $data['role']);
+        $this->guardRole($request, $data['role']);
 
         $invite($data['name'], $data['email'], $data['role'], $request->user(), $data['job_title'] ?? null);
 
@@ -52,7 +55,8 @@ final class UserController extends Controller
             'role' => ['required', Rule::exists('roles', 'name')],
             'job_title' => ['nullable', 'string', 'max:120'],
         ]);
-        $this->guardSuperAdminRole($request, $data['role']);
+        $this->guardUser($request, $user);
+        $this->guardRole($request, $data['role']);
         $old = ['role' => $user->getRoleNames()->first(), 'job_title' => $user->job_title];
 
         if ($old['role'] === Permissions::SUPER_ADMIN && $data['role'] !== Permissions::SUPER_ADMIN) {
@@ -71,8 +75,8 @@ final class UserController extends Controller
     public function deactivate(Request $request, User $user): RedirectResponse
     {
         abort_if($user->is($request->user()), 422, 'You cannot deactivate your own account.');
+        $this->guardUser($request, $user);
         if ($user->isSuperAdmin()) {
-            $this->guardSuperAdminRole($request, Permissions::SUPER_ADMIN);
             $this->keepOneSuperAdmin($user);
         }
 
@@ -82,8 +86,9 @@ final class UserController extends Controller
         return back()->with('success', "{$user->name} can no longer sign in. Any open session ends on their next click.");
     }
 
-    public function reactivate(User $user): RedirectResponse
+    public function reactivate(Request $request, User $user): RedirectResponse
     {
+        $this->guardUser($request, $user);
         $user->forceFill(['is_active' => true])->save();
         Audit::record('reactivated', 'users', $user, "Reactivated {$user->name}");
 
@@ -92,6 +97,7 @@ final class UserController extends Controller
 
     public function resend(Request $request, User $user, InviteAdministrator $invite): RedirectResponse
     {
+        $this->guardUser($request, $user);
         abort_if($user->last_login_at !== null, 422, 'This person has already signed in.');
         $user->notify(new AdministratorInvitation($invite->invitationUrl($user), $request->user()->name));
         Audit::record('invited', 'users', $user, "Sent a new invitation to {$user->name}");
@@ -99,10 +105,16 @@ final class UserController extends Controller
         return back()->with('success', "A new invitation was sent to {$user->email}.");
     }
 
-    /** Only a Super Admin can create or change another Super Admin. */
-    private function guardSuperAdminRole(Request $request, string $role): void
+    /** Only a Super Admin grants Super Admin; others only grant roles within their own access. */
+    private function guardRole(Request $request, string $role): void
     {
-        abort_if($role === Permissions::SUPER_ADMIN && ! $request->user()->isSuperAdmin(), 403);
+        abort_unless(Escalation::canGrantRole($request->user(), $role), 403, 'You can only give a role whose access you have yourself.');
+    }
+
+    /** Nobody changes their own access, and only a Super Admin changes a Super Admin. */
+    private function guardUser(Request $request, User $user): void
+    {
+        abort_unless(Escalation::canManageUser($request->user(), $user), 403, 'You cannot change this person\'s access.');
     }
 
     private function keepOneSuperAdmin(User $user): void

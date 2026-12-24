@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Http\Controllers\Admin;
 
 use App\Audit\Audit;
+use App\Auth\Escalation;
 use App\Auth\Permissions;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\RedirectResponse;
@@ -36,6 +37,7 @@ final class RoleController extends Controller
             'permissions' => ['nullable', 'array'],
             'permissions.*' => [Rule::in(Permissions::all())],
         ]);
+        abort_unless(Escalation::canGrantPermissions($request->user(), $data['permissions'] ?? []), 403, 'You can only give permissions you have yourself.');
         $role = Role::create(['name' => $data['name'], 'guard_name' => 'web']);
         $role->syncPermissions($data['permissions'] ?? []);
         Audit::record('created', 'roles', $role, "Created the role {$role->name}", new: ['permissions' => $data['permissions'] ?? []]);
@@ -50,8 +52,10 @@ final class RoleController extends Controller
             'permissions' => ['nullable', 'array'],
             'permissions.*' => [Rule::in(Permissions::all())],
         ]);
+        abort_unless(Escalation::canEditRole($request->user(), $role), 403, 'You cannot change your own role or one with more access than yours.');
         $old = $role->permissions->pluck('name')->sort()->values()->all();
         $new = collect($data['permissions'] ?? [])->sort()->values()->all();
+        abort_unless(Escalation::canGrantPermissions($request->user(), $new), 403, 'You can only give permissions you have yourself.');
 
         $role->syncPermissions($new);
         app(PermissionRegistrar::class)->forgetCachedPermissions();
@@ -60,9 +64,10 @@ final class RoleController extends Controller
         return back()->with('success', "{$role->name} saved. Changes apply on each person's next click.");
     }
 
-    public function destroy(Role $role): RedirectResponse
+    public function destroy(Request $request, Role $role): RedirectResponse
     {
         abort_if($role->name === Permissions::SUPER_ADMIN, 422, 'The Super Admin role cannot be deleted.');
+        abort_unless(Escalation::canEditRole($request->user(), $role), 403);
         if ($role->users()->exists()) {
             return back()->with('error', 'Move everyone to another role before deleting this one.');
         }
