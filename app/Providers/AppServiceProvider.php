@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Providers;
 
+use App\Listeners\NotifyTeamOfEnquiry;
 use App\Listeners\RecordAuthenticationActivity;
 use App\Settings\Settings;
 use Illuminate\Cache\RateLimiting\Limit;
@@ -29,6 +30,7 @@ final class AppServiceProvider extends ServiceProvider
     {
         $this->app->make(Settings::class)->apply();
         Event::subscribe(RecordAuthenticationActivity::class);
+        Event::subscribe(NotifyTeamOfEnquiry::class);
 
         RateLimiter::for('forms', fn (Request $request): Limit => Limit::perMinute(self::FORM_SUBMISSIONS_PER_MINUTE)
             ->by($request->ip() ?? 'unknown'));
