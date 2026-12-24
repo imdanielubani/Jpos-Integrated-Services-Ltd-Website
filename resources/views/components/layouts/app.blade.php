@@ -43,6 +43,8 @@
 
     <x-footer.site-footer :spirits="$spirits" />
 
+    <x-ui.site-extras :page="$page ?? $seo->title" />
+
     @stack('modals')
     @stack('scripts')
 </body>
