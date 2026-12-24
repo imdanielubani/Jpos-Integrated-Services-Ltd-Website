@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Http\Controllers\Admin\AccountController;
 use App\Http\Controllers\Admin\ApartmentController;
 use App\Http\Controllers\Admin\AuditLogController;
 use App\Http\Controllers\Admin\BannerController;
@@ -241,4 +242,11 @@ Route::prefix('emails')->name('emails.')->group(function (): void {
         Route::post('templates/{template}/test', [EmailTemplateController::class, 'test'])->middleware('throttle:6,1')->name('test');
         Route::post('templates/{template}/restore', [EmailTemplateController::class, 'restore'])->name('restore');
     });
+});
+
+// Your own account. Showing two step codes and devices asks for the password again first.
+Route::middleware('password.confirm')->prefix('account')->name('account.')->group(function (): void {
+    Route::get('/', [AccountController::class, 'edit'])->name('edit');
+    Route::put('/', [AccountController::class, 'update'])->name('update');
+    Route::post('sign-out-others', [AccountController::class, 'signOutOthers'])->name('sign-out-others');
 });

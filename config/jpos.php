@@ -102,6 +102,8 @@ return [
         'path' => trim((string) env('JPOS_ADMIN_PATH'), '/'),
         // Dates and times in the dashboard are shown in Nigerian time.
         'timezone' => 'Africa/Lagos',
+        // Recommended in production: every administrator must use two step sign in.
+        'require_two_factor' => (bool) env('JPOS_REQUIRE_TWO_FACTOR', false),
     ],
 
     'cookie_consent' => [

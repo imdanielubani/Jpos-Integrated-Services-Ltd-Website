@@ -2,6 +2,7 @@
 
 use App\Http\Middleware\AdminHeaders;
 use App\Http\Middleware\EnsureAdminIsActive;
+use App\Http\Middleware\RequireTwoFactor;
 use App\Http\Middleware\SecurityHeaders;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
@@ -24,7 +25,7 @@ return Application::configure(basePath: dirname(__DIR__))
 
             Route::prefix($path)
                 ->name('admin.')
-                ->middleware(['web', 'admin.headers', 'auth', 'admin.active', 'verified'])
+                ->middleware(['web', 'admin.headers', 'auth', 'admin.active', 'verified', 'admin.two_factor'])
                 ->group(base_path('routes/admin.php'));
         },
     )
@@ -35,6 +36,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->alias([
             'admin.headers' => AdminHeaders::class,
             'admin.active' => EnsureAdminIsActive::class,
+            'admin.two_factor' => RequireTwoFactor::class,
             'role' => RoleMiddleware::class,
             'permission' => PermissionMiddleware::class,
         ]);
