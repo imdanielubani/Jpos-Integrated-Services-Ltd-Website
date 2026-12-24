@@ -80,8 +80,10 @@ Route::get('faq', [PageController::class, 'faq'])->name('faq');
 Route::get('privacy-policy', [PageController::class, 'privacy'])->name('privacy');
 Route::get('terms', [PageController::class, 'terms'])->name('terms');
 
-Route::get('journal', [BlogController::class, 'index'])->name('blog.index');
-Route::get('journal/{slug}', [BlogController::class, 'show'])->name('blog.show');
+Route::get('insights', [BlogController::class, 'index'])->name('blog.index');
+Route::get('insights/{slug}', [BlogController::class, 'show'])->name('blog.show');
+Route::permanentRedirect('journal', '/insights');
+Route::get('journal/{slug}', fn (string $slug) => redirect()->route('blog.show', $slug, 301));
 
 Route::get('sitemap.xml', SitemapController::class)->name('sitemap');
 Route::get('robots.txt', [SitemapController::class, 'robots'])->name('robots');

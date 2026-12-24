@@ -21,13 +21,18 @@ export function consentAllows(kind, value = readConsent()) {
 export function cookieConsent() {
     return {
         choice: readConsent(),
+        reopened: false,
         get open() {
-            return this.choice === null;
+            return this.reopened || this.choice === null;
+        },
+        reopen() {
+            this.reopened = true;
         },
         choose(value) {
             const secure = location.protocol === 'https:' ? '; Secure' : '';
             document.cookie = `${CONSENT_COOKIE}=${value}; Max-Age=${MAX_AGE_DAYS * 86400}; Path=/; SameSite=Lax${secure}`;
             this.choice = value;
+            this.reopened = false;
             window.dispatchEvent(new CustomEvent('jpos:consent', { detail: value }));
         },
     };

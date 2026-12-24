@@ -45,7 +45,7 @@ out of search engine listing data.
 
 - [ ] Real guest or client reviews, each with the person's permission to publish
 
-## Journal (`resources/data/posts.php`)
+## Insights (`resources/data/posts.php`)
 
 - [ ] Review the three guides, then approve, edit or remove them
 

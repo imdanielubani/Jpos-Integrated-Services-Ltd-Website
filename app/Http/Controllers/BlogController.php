@@ -16,8 +16,8 @@ final class BlogController extends Controller
     {
         return view('pages.blog.index', [
             'seo' => new Seo(
-                title: 'Journal: Stays, Hospitality and Property in Nigeria',
-                description: 'Guides and insights from Jpos Integrated on short-let living, the hospitality trade and buying property in Nigeria.',
+                title: 'Insights: Stays, Hospitality and Property in Nigeria',
+                description: 'Guides and insights from Jpos Integrated on short let living, the hospitality trade and buying property in Nigeria.',
                 canonical: route('blog.index'),
             ),
             'posts' => $this->posts->all()->sortByDesc('published_at')->values(),

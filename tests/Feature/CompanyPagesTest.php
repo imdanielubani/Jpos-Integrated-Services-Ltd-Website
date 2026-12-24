@@ -17,8 +17,8 @@ final class CompanyPagesTest extends TestCase
             'about' => ['/about', 'Your comfort, our priority.'],
             'contact' => ['/contact', 'Talk to the Jpos team.'],
             'faq' => ['/faq', 'Frequently asked questions.'],
-            'journal' => ['/journal', 'Notes on staying, pouring and building well.'],
-            'article' => ['/journal/questions-to-ask-before-buying-land', 'Questions to ask before you buy land or property'],
+            'insights' => ['/insights', 'Notes on staying, pouring and building well.'],
+            'article' => ['/insights/questions-to-ask-before-buying-land', 'Questions to ask before you buy land or property'],
             'privacy' => ['/privacy-policy', 'Nigeria Data Protection Act 2023'],
             'terms' => ['/terms', 'Federal Republic of Nigeria'],
         ];
@@ -32,6 +32,15 @@ final class CompanyPagesTest extends TestCase
     }
 
     #[Test]
+    public function old_journal_links_redirect_to_insights(): void
+    {
+        $this->get('/journal')->assertRedirect('/insights');
+        $this->get('/journal/questions-to-ask-before-buying-land')
+            ->assertStatus(301)
+            ->assertRedirect(route('blog.show', 'questions-to-ask-before-buying-land'));
+    }
+
+    #[Test]
     public function the_faq_publishes_faq_schema(): void
     {
         $this->get('/faq')->assertSee('"@type":"FAQPage"', false)->assertSee('Can I buy a bottle for myself?');
@@ -40,7 +49,7 @@ final class CompanyPagesTest extends TestCase
     #[Test]
     public function articles_publish_article_schema(): void
     {
-        $this->get('/journal/building-a-spirits-list-for-your-venue')->assertSee('"@type":"Article"', false);
+        $this->get('/insights/building-a-spirits-list-for-your-venue')->assertSee('"@type":"Article"', false);
     }
 
     #[Test]

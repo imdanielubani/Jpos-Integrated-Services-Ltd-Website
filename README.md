@@ -38,7 +38,7 @@ Phase 1, the complete public frontend, is built:
 | Apartments | Listing with filters and sorting, detail with gallery, booking request, review and status |
 | Spirits | Age check, landing, catalogue, brand pages, quote, distributor and trade account forms |
 | Real estate | Landing, listings, property detail with enquiry, list your property |
-| Company | About, contact, FAQ, journal and articles, privacy policy, terms, error pages |
+| Company | About, contact, FAQ, insights and articles, privacy policy, terms, error pages |
 
 Content lives in `resources/data/` until the phase 2 backend replaces it with
 database records behind the same repository methods.

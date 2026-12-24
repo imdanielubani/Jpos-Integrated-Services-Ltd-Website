@@ -12,9 +12,9 @@
     ];
     $company = [
         ['label' => 'About us', 'url' => route('about')],
-        ['label' => 'Journal', 'url' => route('blog.index')],
-        ['label' => 'Questions & answers', 'url' => route('faq')],
-        ['label' => 'Contact', 'url' => route('contact')],
+        ['label' => 'Insights', 'url' => route('blog.index')],
+        ['label' => 'FAQ', 'url' => route('faq')],
+        ['label' => 'Contact us', 'url' => route('contact')],
     ];
 @endphp
 
@@ -105,9 +105,9 @@
             <div class="mt-5 flex flex-col gap-3 text-[0.6875rem] font-semibold tracking-[0.14em] text-cream/60 uppercase lg:flex-row lg:items-center lg:justify-between">
                 <p>&copy; {{ now()->year }} {{ config('jpos.name') }}</p>
                 <ul class="flex flex-wrap gap-x-6">
-                    <li><a href="{{ route('privacy') }}" class="inline-flex min-h-10 items-center hover:text-cream">Privacy</a></li>
-                    <li><a href="{{ route('terms') }}" class="inline-flex min-h-10 items-center hover:text-cream">Terms</a></li>
-                    <li><a href="{{ route('sitemap') }}" class="inline-flex min-h-10 items-center hover:text-cream">Sitemap</a></li>
+                    <li><a href="{{ route('privacy') }}" class="inline-flex min-h-10 items-center hover:text-cream">Privacy Policy</a></li>
+                    <li><a href="{{ route('terms') }}" class="inline-flex min-h-10 items-center hover:text-cream">Terms &amp; Conditions</a></li>
+                    <li><button type="button" x-data x-on:click="$dispatch('jpos:cookie-settings')" class="inline-flex min-h-10 cursor-pointer items-center hover:text-cream">Cookie settings</button></li>
                 </ul>
                 <ul class="flex flex-wrap gap-x-6" aria-label="Social media">
                     <li><a href="{{ config('jpos.social.instagram') }}" target="_blank" rel="noopener" class="inline-flex min-h-10 items-center hover:text-brass">Instagram<span class="sr-only"> (opens in a new tab)</span></a></li>

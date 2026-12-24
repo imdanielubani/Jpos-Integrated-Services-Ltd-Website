@@ -59,7 +59,7 @@ final class Navigation
                 ],
             ],
             ['label' => 'About', 'route' => 'about', 'active' => 'about', 'children' => []],
-            ['label' => 'Contact', 'route' => 'contact', 'active' => 'contact', 'children' => []],
+            ['label' => 'Contact us', 'route' => 'contact', 'active' => 'contact', 'children' => []],
         ];
     }
 }

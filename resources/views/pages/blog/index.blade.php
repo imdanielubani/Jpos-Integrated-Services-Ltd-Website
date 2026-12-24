@@ -1,7 +1,7 @@
-<x-layouts.app :seo="$seo" page="Journal">
-    <x-sections.page-header eyebrow="Journal" title="Notes on staying, pouring and building well."
+<x-layouts.app :seo="$seo" page="Insights">
+    <x-sections.page-header eyebrow="Insights" title="Notes on staying, pouring and building well."
         intro="Practical guides from the Jpos team on serviced living, the hospitality trade and property."
-        :breadcrumbs="[['label' => 'Journal', 'url' => null]]" />
+        :breadcrumbs="[['label' => 'Insights', 'url' => null]]" />
 
     <section class="bg-cream py-16 lg:py-24" aria-label="Articles">
         <div class="container-site">

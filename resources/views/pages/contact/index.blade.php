@@ -5,9 +5,9 @@
 @endphp
 
 <x-layouts.app :seo="$seo" page="Contact">
-    <x-sections.form-page eyebrow="Contact" title="Talk to the Jpos team."
+    <x-sections.form-page eyebrow="Contact us" title="Talk to the Jpos team."
         intro="WhatsApp and phone are the quickest ways to reach us. You can also write to us below."
-        :breadcrumbs="[['label' => 'Contact', 'url' => null]]"
+        :breadcrumbs="[['label' => 'Contact us', 'url' => null]]"
         :action="route('contact.store')" :outcome="$outcome" outcome-title="Message" page="Contact" submit="Send message">
 
         <fieldset class="grid gap-6 sm:grid-cols-2">
