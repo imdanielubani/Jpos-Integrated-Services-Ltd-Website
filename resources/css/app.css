@@ -291,3 +291,12 @@
     scrollbar-width: none;
     &::-webkit-scrollbar { display: none; }
 }
+
+@utility filter-chip {
+    @apply inline-flex min-h-11 items-center rounded-full border border-border bg-white px-4 text-sm font-medium text-ink/80;
+    transition: border-color var(--duration-fast) ease, background-color var(--duration-fast) ease, color var(--duration-fast) ease;
+
+    &:hover { @apply border-ink/40 text-ink; }
+
+    &.is-active { @apply border-ink bg-ink text-cream; }
+}
