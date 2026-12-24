@@ -11,7 +11,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <script>document.documentElement.classList.replace('no-js', 'js');</script>
+    <script nonce="{{ \Illuminate\Support\Facades\Vite::cspNonce() }}">document.documentElement.classList.replace('no-js', 'js');</script>
 
     @include('partials.seo', ['seo' => $seo])
 
