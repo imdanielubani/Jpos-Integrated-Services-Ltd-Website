@@ -9,19 +9,23 @@ use App\Http\Requests\Spirits\DistributorRequest;
 use App\Http\Requests\Spirits\QuoteRequest;
 use App\Http\Requests\Spirits\TradeAccountRequest;
 use App\Http\Requests\Spirits\TradeFormRequest;
+use App\Leads\LeadIntake;
+use App\Models\Lead;
 use App\Support\Seo;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 
 /**
- * Trade enquiries for the spirits division. Each form validates, then
- * redirects back to show an outcome that says plainly nothing was sent
- * while online enquiries are not switched on.
+ * Trade enquiries for the spirits division. Each form is saved to the
+ * lead inbox and the visitor is shown their reference.
  */
 final class SpiritsTradeController extends Controller
 {
-    public function __construct(private readonly BrandRepository $brands) {}
+    public function __construct(
+        private readonly BrandRepository $brands,
+        private readonly LeadIntake $intake,
+    ) {}
 
     public function quote(Request $request): View
     {
@@ -40,13 +44,14 @@ final class SpiritsTradeController extends Controller
     {
         $details = $request->details();
         $names = $this->brands->all()->whereIn('slug', $details['brands'])->pluck('name')->implode(', ');
+        $lead = $this->intake->quote($details, route('spirits.quote'));
 
-        return $this->outcome('quote', 'spirits.quote', [
+        return $this->outcome($lead, 'quote', 'spirits.quote', [
             'Business' => $details['business_name'],
             'Type' => TradeFormRequest::BUSINESS_TYPES[$details['business_type']],
             'Brands' => $names,
             'City' => $details['city'],
-        ], "Hello Jpos Integrated, I would like a trade quote for {$details['business_name']} ({$details['city']}) for: {$names}.");
+        ], "Hello Jpos Integrated, my quote reference is {$lead->reference} ({$details['business_name']}, {$details['city']}).");
     }
 
     public function distributor(): View
@@ -60,12 +65,13 @@ final class SpiritsTradeController extends Controller
     public function storeDistributor(DistributorRequest $request): RedirectResponse
     {
         $details = $request->details();
+        $lead = $this->intake->distributor($details, route('spirits.distributor'));
 
-        return $this->outcome('distributor', 'spirits.distributor', [
+        return $this->outcome($lead, 'distributor', 'spirits.distributor', [
             'Company' => $details['business_name'],
             'Regions' => $details['regions'],
             'City' => $details['city'],
-        ], "Hello Jpos Integrated, {$details['business_name']} would like to distribute your spirits portfolio in {$details['regions']}.");
+        ], "Hello Jpos Integrated, my distribution application reference is {$lead->reference} ({$details['business_name']}).");
     }
 
     public function tradeAccount(): View
@@ -79,21 +85,22 @@ final class SpiritsTradeController extends Controller
     public function storeTradeAccount(TradeAccountRequest $request): RedirectResponse
     {
         $details = $request->details();
+        $lead = $this->intake->tradeAccount($details, route('spirits.trade'));
 
-        return $this->outcome('account', 'spirits.trade', [
+        return $this->outcome($lead, 'account', 'spirits.trade', [
             'Business' => $details['business_name'],
             'Type' => TradeFormRequest::BUSINESS_TYPES[$details['business_type']],
             'City' => $details['city'],
-        ], "Hello Jpos Integrated, I would like to open a trade account for {$details['business_name']} in {$details['city']}.");
+        ], "Hello Jpos Integrated, my trade account application reference is {$lead->reference} ({$details['business_name']}).");
     }
 
     /**
      * @param  array<string, string>  $summary
      */
-    private function outcome(string $form, string $route, array $summary, string $whatsapp): RedirectResponse
+    private function outcome(Lead $lead, string $form, string $route, array $summary, string $whatsapp): RedirectResponse
     {
         return to_route($route)
-            ->with("trade_outcome.{$form}", ['summary' => $summary, 'whatsapp' => $whatsapp])
+            ->with("trade_outcome.{$form}", ['reference' => $lead->reference, 'summary' => $summary, 'whatsapp' => $whatsapp])
             ->withFragment('form');
     }
 

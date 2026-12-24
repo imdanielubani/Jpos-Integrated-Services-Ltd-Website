@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Http\Controllers;
 
 use App\Http\Requests\ContactRequest;
+use App\Leads\LeadIntake;
 use App\Support\Seo;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
@@ -27,15 +28,17 @@ final class ContactController extends Controller
         ]);
     }
 
-    public function store(ContactRequest $request): RedirectResponse
+    public function store(ContactRequest $request, LeadIntake $intake): RedirectResponse
     {
         $details = $request->details();
         $topic = ContactRequest::TOPICS[$details['topic']];
+        $lead = $intake->contact($details, $topic, route('contact'));
 
         return to_route('contact')
             ->with('contact_outcome', [
+                'reference' => $lead->reference,
                 'summary' => ['Topic' => $topic, 'Name' => $details['name']],
-                'whatsapp' => "Hello Jpos Integrated, I have a question about {$topic}: {$details['message']}",
+                'whatsapp' => "Hello Jpos Integrated, my reference is {$lead->reference}. I have a question about {$topic}.",
             ])
             ->withFragment('form');
     }

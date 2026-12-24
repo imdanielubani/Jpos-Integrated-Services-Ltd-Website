@@ -4,22 +4,26 @@ declare(strict_types=1);
 
 namespace Tests\Feature\RealEstate;
 
-use App\Content\PropertyRepository;
+use App\Models\Lead;
+use App\Models\Property;
+use App\Models\PropertySubmission;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
 final class RealEstatePagesTest extends TestCase
 {
-    /** A listing that exists only inside these tests. */
-    private function withListing(bool $verified = true): void
+    /** A published listing that exists only inside these tests. */
+    private function withListing(bool $verified = true): Property
     {
-        $this->app->instance(PropertyRepository::class, (new PropertyRepository)->withRecords([[
-            'slug' => 'test-terrace', 'verified' => $verified, 'featured' => true, 'type' => 'sale',
+        $property = Property::create([
+            'slug' => 'test-terrace', 'status' => 'published', 'verified' => $verified, 'featured' => true, 'type' => 'sale',
             'title' => 'Test Terrace', 'city_key' => 'abuja', 'city' => 'Abuja', 'area' => 'Testville',
             'summary' => 'A listing used only in automated tests.', 'description' => ['Test paragraph.'],
             'price' => 50000000, 'bedrooms' => 3, 'bathrooms' => 3, 'features' => ['Test feature'],
-            'photos' => [['src' => 'real-estate/for-sale-abuja-tower', 'alt' => 'Test photo']],
-        ]]));
+        ]);
+        $property->images()->create(['src' => 'real-estate/for-sale-abuja-tower', 'alt' => 'Test photo']);
+
+        return $property;
     }
 
     #[Test]
@@ -72,17 +76,21 @@ final class RealEstatePagesTest extends TestCase
     }
 
     #[Test]
-    public function a_valid_enquiry_reports_that_nothing_was_sent(): void
+    public function a_valid_enquiry_is_saved_against_the_listing(): void
     {
-        $this->withListing();
+        $property = $this->withListing();
 
         $this->followingRedirects()->post(route('real-estate.enquire', 'test-terrace'), [
             'interest' => 'viewing', 'name' => 'Test Buyer', 'email' => 'buyer@example.com', 'phone' => '08000000000', 'consent' => '1',
-        ])->assertOk()->assertSee('has not been sent')->assertSee('Arrange a viewing');
+        ])->assertOk()->assertSee('has reached our team')->assertSee('Arrange a viewing');
+
+        $lead = Lead::firstOrFail();
+        $this->assertSame('real_estate', $lead->division);
+        $this->assertTrue($lead->subjectRecord->is($property));
     }
 
     #[Test]
-    public function the_list_your_property_form_validates_and_reports_honestly(): void
+    public function the_list_your_property_form_validates_and_saves_a_submission(): void
     {
         $this->post(route('real-estate.list.store'), ['description' => 'short'])
             ->assertSessionHasErrors(['name', 'email', 'phone', 'relationship', 'type', 'city', 'area', 'description', 'consent']);
@@ -90,7 +98,11 @@ final class RealEstatePagesTest extends TestCase
         $this->followingRedirects()->post(route('real-estate.list.store'), [
             'name' => 'Test Owner', 'email' => 'owner@example.com', 'phone' => '08000000000', 'relationship' => 'owner',
             'type' => 'land', 'city' => 'Abuja', 'area' => 'Testville', 'description' => 'A test plot description that is long enough.', 'consent' => '1',
-        ])->assertOk()->assertSee('has not been sent')->assertSee('Testville, Abuja');
+        ])->assertOk()->assertSee('has reached our team')->assertSee('Testville, Abuja');
+
+        $submission = PropertySubmission::firstOrFail();
+        $this->assertSame('Testville, Abuja', $submission->location);
+        $this->assertSame('new', $submission->fresh()->status);
     }
 
     #[Test]

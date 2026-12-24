@@ -5,7 +5,7 @@
     'breadcrumbs' => [],
     'image' => null,
     'action',                 // form POST url
-    'outcome' => null,        // ['summary' => [], 'whatsapp' => ''] after a valid submission
+    'outcome' => null,        // ['reference' => '', 'summary' => [], 'whatsapp' => ''] once saved
     'outcomeTitle' => 'Enquiry',
     'page' => 'Website',
     'submit' => 'Send enquiry',
@@ -17,9 +17,9 @@
     <div class="container-site grid gap-12 lg:grid-cols-12 lg:gap-10">
         <div class="lg:col-span-7">
             @if ($outcome)
-                <x-forms.preview-outcome :title="$outcomeTitle" :summary="$outcome['summary']" :whatsapp="$outcome['whatsapp']" :page="$page">
+                <x-forms.outcome :title="$outcomeTitle" :reference="$outcome['reference'] ?? null" :summary="$outcome['summary']" :whatsapp="$outcome['whatsapp']" :page="$page">
                     <p class="mt-8 text-sm text-ink/70"><a href="{{ url()->current() }}" class="link-underline font-semibold text-ink">Start a new {{ \Illuminate\Support\Str::lower($outcomeTitle) }}</a></p>
-                </x-forms.preview-outcome>
+                </x-forms.outcome>
             @else
                 <form method="POST" action="{{ $action }}" class="relative" novalidate>
                     @csrf

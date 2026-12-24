@@ -8,6 +8,8 @@ use App\Content\PropertyFilter;
 use App\Content\PropertyRepository;
 use App\Http\Requests\RealEstate\ListPropertyRequest;
 use App\Http\Requests\RealEstate\PropertyEnquiryRequest;
+use App\Leads\LeadIntake;
+use App\Models\Property;
 use App\Support\ResponsiveImage;
 use App\Support\Seo;
 use App\Support\StructuredData;
@@ -66,19 +68,22 @@ final class RealEstateController extends Controller
         ]);
     }
 
-    public function enquire(PropertyEnquiryRequest $request, string $slug): RedirectResponse
+    public function enquire(PropertyEnquiryRequest $request, LeadIntake $intake, string $slug): RedirectResponse
     {
         $property = $this->properties->findOrFail($slug);
         $details = $request->details();
+        $interest = PropertyEnquiryRequest::INTERESTS[$details['interest']];
+        $lead = $intake->propertyEnquiry(Property::published()->findOrFail($property->id), $details, $interest, route('real-estate.show', $slug));
 
         return to_route('real-estate.show', $slug)
             ->with("property_outcome.{$slug}", [
+                'reference' => $lead->reference,
                 'summary' => [
                     'Property' => $property->title,
                     'Request' => PropertyEnquiryRequest::INTERESTS[$details['interest']],
                     'Name' => $details['name'],
                 ],
-                'whatsapp' => "Hello Jpos Integrated, I am interested in {$property->title} in {$property->city} and would like to ".lcfirst(PropertyEnquiryRequest::INTERESTS[$details['interest']]).'.',
+                'whatsapp' => "Hello Jpos Integrated, my reference is {$lead->reference}. I am interested in {$property->title} in {$property->city}.",
             ])
             ->withFragment('enquire');
     }
@@ -95,19 +100,21 @@ final class RealEstateController extends Controller
         ]);
     }
 
-    public function storeListing(ListPropertyRequest $request): RedirectResponse
+    public function storeListing(ListPropertyRequest $request, LeadIntake $intake): RedirectResponse
     {
         $details = $request->details();
         $type = PropertyRepository::TYPES[$details['type']];
+        $lead = $intake->propertySubmission($details, $type, route('real-estate.list'));
 
         return to_route('real-estate.list')
             ->with('property_outcome.list', [
+                'reference' => $lead->reference,
                 'summary' => [
                     'Listing' => $type,
                     'Location' => "{$details['area']}, {$details['city']}",
                     'Name' => $details['name'],
                 ],
-                'whatsapp' => "Hello Jpos Integrated, I would like to list a property with you ({$type}, {$details['area']}, {$details['city']}).",
+                'whatsapp' => "Hello Jpos Integrated, my property listing reference is {$lead->reference} ({$type}, {$details['area']}, {$details['city']}).",
             ])
             ->withFragment('form');
     }

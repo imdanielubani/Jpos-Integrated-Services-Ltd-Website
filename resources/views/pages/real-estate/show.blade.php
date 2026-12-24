@@ -68,7 +68,7 @@
                 <aside id="enquire" class="scroll-mt-28 lg:col-span-5 lg:col-start-8" aria-labelledby="enquire-title">
                     <div class="lg:sticky lg:top-28">
                         @if ($outcome)
-                            <x-forms.preview-outcome title="Property enquiry" :summary="$outcome['summary']" :whatsapp="$outcome['whatsapp']" :page="$property->title" />
+                            <x-forms.outcome title="Property enquiry" :reference="$outcome['reference'] ?? null" :summary="$outcome['summary']" :whatsapp="$outcome['whatsapp']" :page="$property->title" />
                         @else
                             <form method="POST" action="{{ route('real-estate.enquire', $property->slug) }}" class="relative rounded-md bg-white p-6 shadow-lift ring-1 ring-border sm:p-7" novalidate>
                                 @csrf

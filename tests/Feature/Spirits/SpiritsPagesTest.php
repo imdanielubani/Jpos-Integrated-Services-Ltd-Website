@@ -88,8 +88,8 @@ final class SpiritsPagesTest extends TestCase
         ])->assertRedirect();
 
         // The outcome is shown once, then the form returns.
-        $this->verified()->get(route('spirits.quote'))->assertSee('has not been sent')->assertSee('Neft Vodka');
-        $this->verified()->get(route('spirits.quote'))->assertDontSee('has not been sent');
+        $this->verified()->get(route('spirits.quote'))->assertSee('has reached our team')->assertSee('Neft Vodka');
+        $this->verified()->get(route('spirits.quote'))->assertDontSee('has reached our team');
     }
 
     #[Test]
@@ -98,6 +98,6 @@ final class SpiritsPagesTest extends TestCase
         $this->verified()->followingRedirects()->post(route('spirits.distributor.store'), [
             'business_name' => 'Test Distribution', 'city' => 'Abuja', 'regions' => 'FCT',
             'contact_name' => 'Test Person', 'email' => 'test@example.com', 'phone' => '08000000000', 'consent' => '1',
-        ])->assertOk()->assertSee('has not been sent')->assertSee('Test Distribution');
+        ])->assertOk()->assertSee('has reached our team')->assertSee('Test Distribution');
     }
 }

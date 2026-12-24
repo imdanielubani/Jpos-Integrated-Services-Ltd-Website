@@ -76,7 +76,7 @@ final class CompanyPagesTest extends TestCase
 
         $this->followingRedirects()->post('/contact', [
             'topic' => 'general', 'name' => 'Test Visitor', 'email' => 'visitor@example.com', 'message' => 'A test message for the team.', 'consent' => '1',
-        ])->assertOk()->assertSee('has not been sent');
+        ])->assertOk()->assertSee('has reached our team');
     }
 
     #[Test]
