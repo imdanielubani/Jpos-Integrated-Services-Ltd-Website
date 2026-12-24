@@ -1,0 +1,74 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Mail;
+
+use App\Models\EmailLog;
+use App\Models\EmailTemplate;
+use Illuminate\Bus\Queueable;
+use Illuminate\Contracts\Queue\ShouldQueue;
+use Illuminate\Mail\Mailable;
+use Illuminate\Mail\Mailables\Address;
+use Illuminate\Mail\Mailables\Content;
+use Illuminate\Mail\Mailables\Envelope;
+use Illuminate\Mail\Mailables\Headers;
+use Illuminate\Queue\SerializesModels;
+use Throwable;
+
+/** One email built from a dashboard template, logged from queue to delivery. */
+final class TemplatedMail extends Mailable implements ShouldQueue
+{
+    use Queueable;
+    use SerializesModels;
+
+    public int $tries = 3;
+
+    /** @var list<int> */
+    public array $backoff = [60, 300];
+
+    /** @param array<string, scalar|null> $values */
+    public function __construct(
+        public readonly string $templateKey,
+        public readonly array $values,
+        public readonly ?int $logId = null,
+    ) {}
+
+    public function envelope(): Envelope
+    {
+        $replyTo = config('jpos.mail.reply_to') ?: config('jpos.contact.email');
+
+        return new Envelope(
+            from: new Address((string) config('mail.from.address'), (string) (config('jpos.mail.from_name') ?: config('mail.from.name'))),
+            replyTo: $replyTo ? [new Address($replyTo)] : [],
+            subject: $this->rendered()->subject(),
+        );
+    }
+
+    public function headers(): Headers
+    {
+        return new Headers(text: $this->logId ? ['X-Jpos-Log' => (string) $this->logId] : []);
+    }
+
+    public function content(): Content
+    {
+        return new Content(
+            view: 'emails.templated',
+            text: 'emails.templated-text',
+            with: ['email' => $this->rendered()],
+        );
+    }
+
+    public function rendered(): RenderedEmail
+    {
+        return RenderedEmail::make(EmailTemplate::where('key', $this->templateKey)->firstOrFail(), $this->values);
+    }
+
+    /** Called by the queue when every attempt has failed. */
+    public function failed(Throwable $exception): void
+    {
+        if ($this->logId) {
+            EmailLog::whereKey($this->logId)->update(['status' => 'failed', 'error' => mb_substr($exception->getMessage(), 0, 500)]);
+        }
+    }
+}

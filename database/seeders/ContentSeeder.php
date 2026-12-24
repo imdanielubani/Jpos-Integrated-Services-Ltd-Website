@@ -6,6 +6,7 @@ namespace Database\Seeders;
 
 use App\Content\HomeSections;
 use App\Content\SiteMenus;
+use App\Mail\EmailTemplates;
 use App\Models\Apartment;
 use App\Models\Brand;
 use App\Models\Faq;
@@ -36,6 +37,7 @@ final class ContentSeeder extends Seeder
             $this->legal();
             app(HomeSections::class)->sync();
             app(SiteMenus::class)->seed();
+            EmailTemplates::sync();
         });
     }
 

@@ -4,6 +4,10 @@ declare(strict_types=1);
 
 namespace App\Notifications;
 
+use App\Mail\RenderedEmail;
+use App\Mail\TemplatedMail;
+use App\Models\EmailLog;
+use App\Models\EmailTemplate;
 use Illuminate\Bus\Queueable;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
@@ -23,8 +27,27 @@ final class AdministratorInvitation extends Notification
         return ['mail'];
     }
 
-    public function toMail(object $notifiable): MailMessage
+    /** Uses the editable invitation template, falling back to built in wording if it is missing. */
+    public function toMail(object $notifiable): MailMessage|TemplatedMail
     {
+        $template = EmailTemplate::where('key', 'account_invitation')->first();
+        if ($template) {
+            $values = [
+                'name' => $notifiable->name,
+                'inviter' => $this->invitedBy ?? 'A Super Admin',
+                'role' => method_exists($notifiable, 'getRoleNames') ? (string) $notifiable->getRoleNames()->first() : '',
+                'link' => $this->url,
+                'expires' => (string) config('auth.passwords.users.expire', 60),
+            ];
+            // The link itself is never logged; only the subject and recipient are.
+            $log = EmailLog::create([
+                'template_key' => 'account_invitation', 'recipient' => mb_strtolower($notifiable->email),
+                'subject' => RenderedEmail::make($template, $values)->subject(), 'status' => 'queued',
+            ]);
+
+            return (new TemplatedMail('account_invitation', $values, $log->id))->to($notifiable->email);
+        }
+
         $minutes = (int) config('auth.passwords.users.expire', 60);
 
         return (new MailMessage)

@@ -36,7 +36,7 @@ final class InvitationTest extends TestCase
 
         $url = null;
         Notification::assertSentTo($user, AdministratorInvitation::class, function (AdministratorInvitation $note) use ($user, &$url): bool {
-            $url = $note->toMail($user)->actionUrl;
+            $url = $note->toMail($user)->values['link'];
 
             return true;
         });
