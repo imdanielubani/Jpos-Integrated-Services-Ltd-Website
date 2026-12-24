@@ -30,10 +30,10 @@
     to { visibility: visible; }
 }
 
-/* Lines produced by SplitText keep descenders inside their mask. */
-.split-line {
-    padding-bottom: 0.08em;
-    margin-bottom: -0.08em;
+/* Masked lines produced by SplitText keep descenders (g, y, p) visible. */
+.split-line-mask {
+    padding-bottom: 0.14em;
+    margin-bottom: -0.14em;
 }
 
 @media (prefers-reduced-motion: reduce) {

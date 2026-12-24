@@ -39,7 +39,15 @@ export function initMotion() {
         initStaggers();
         initParallax();
         ScrollTrigger.refresh();
+        restoreHashTarget();
     });
+}
+
+// Re-apply an in-page anchor once layout has settled after the refresh.
+function restoreHashTarget() {
+    if (!window.location.hash) return;
+    const target = document.getElementById(decodeURIComponent(window.location.hash.slice(1)));
+    target?.scrollIntoView({ behavior: 'instant', block: 'start' });
 }
 
 function initHero() {

@@ -35,6 +35,8 @@
 
     <x-navigation.header :surface="$surface" />
 
+    <x-ui.flash />
+
     <main id="main" tabindex="-1" class="flex-1 focus:outline-none">
         {{ $slot }}
     </main>

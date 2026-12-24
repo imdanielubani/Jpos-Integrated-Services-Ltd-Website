@@ -12,7 +12,8 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        //
+        // Preference cookies read by the browser; they hold no personal data.
+        $middleware->encryptCookies(except: ['jpos_age_verified', 'jpos_cookie_consent']);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(
