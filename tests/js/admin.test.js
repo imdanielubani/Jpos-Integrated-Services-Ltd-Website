@@ -29,3 +29,32 @@ describe('reordering', () => {
         expect(list).toEqual(['a', 'b']);
     });
 });
+
+import { photoList } from '../../resources/js/admin/photo-list.js';
+
+describe('photo list', () => {
+    const library = [
+        { src: 'media/1', alt: 'Lounge', thumb: 'a', name: 'lounge.jpg' },
+        { src: 'media/2', alt: 'Kitchen', thumb: 'b', name: 'kitchen.jpg' },
+    ];
+
+    it('hides photos that are already chosen and filters by name', () => {
+        const list = photoList({ photos: [{ src: 'media/1', alt: 'Lounge' }], library });
+        expect(list.choices.map((item) => item.src)).toEqual(['media/2']);
+        list.filter = 'lounge';
+        expect(list.choices).toEqual([]);
+    });
+
+    it('adds, reorders and removes without passing the limit', () => {
+        const list = photoList({ library, max: 1 });
+        list.add(library[0]);
+        list.add(library[1]);
+        expect(list.photos).toHaveLength(1);
+        list.max = 5;
+        list.add(library[1]);
+        list.up(1);
+        expect(list.photos.map((p) => p.src)).toEqual(['media/2', 'media/1']);
+        list.remove(0);
+        expect(list.photos.map((p) => p.src)).toEqual(['media/1']);
+    });
+});

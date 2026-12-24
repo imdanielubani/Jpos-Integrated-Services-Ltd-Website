@@ -15,6 +15,14 @@ final class ContentCache
 {
     private const PREFIX = 'content.v1.';
 
+    /** Bumped on every flush so records held in memory are reloaded. */
+    private static int $version = 0;
+
+    public static function version(): int
+    {
+        return self::$version;
+    }
+
     /**
      * @param  Closure(): list<array<string, mixed>>  $load
      * @return list<array<string, mixed>>
@@ -26,6 +34,7 @@ final class ContentCache
 
     public static function flush(string ...$sources): void
     {
+        self::$version++;
         foreach ($sources as $source) {
             Cache::forget(self::PREFIX.$source);
         }

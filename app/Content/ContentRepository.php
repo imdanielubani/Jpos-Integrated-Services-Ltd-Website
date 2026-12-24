@@ -19,6 +19,9 @@ abstract class ContentRepository
     /** @var Collection<int, Fluent>|null */
     private ?Collection $records = null;
 
+    /** The ContentCache version the loaded records belong to; null for fixed records. */
+    private ?int $loadedVersion = null;
+
     /** Cache name for this content, also used by FlushesContentCache. */
     abstract protected function source(): string;
 
@@ -34,7 +37,13 @@ abstract class ContentRepository
      */
     public function all(): Collection
     {
-        return $this->records ??= $this->load();
+        $fixed = $this->records !== null && $this->loadedVersion === null;
+        if (! $fixed && ($this->records === null || $this->loadedVersion !== ContentCache::version())) {
+            $this->records = $this->load();
+            $this->loadedVersion = ContentCache::version();
+        }
+
+        return $this->records;
     }
 
     /**
@@ -47,6 +56,7 @@ abstract class ContentRepository
     {
         $copy = clone $this;
         $copy->records = collect($rows)->map(fn (array $row): Fluent => new Fluent($row))->values();
+        $copy->loadedVersion = null;
 
         return $copy;
     }
