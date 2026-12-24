@@ -49,6 +49,8 @@ Route::middleware('permission:leads.view')->prefix('leads')->name('leads.')->gro
     Route::get('{lead}', [LeadController::class, 'show'])->name('show');
     Route::put('{lead}', [LeadController::class, 'update'])->middleware('permission:leads.manage')->name('update');
     Route::post('{lead}/notes', [LeadController::class, 'storeNote'])->middleware('permission:leads.manage')->name('notes.store');
+    Route::post('{lead}/assign-me', [LeadController::class, 'assignToMe'])->middleware('permission:leads.manage')->name('assign-me');
+    Route::post('{lead}/reply', [LeadController::class, 'reply'])->middleware(['permission:leads.manage', 'throttle:20,1'])->name('reply');
 });
 
 Route::get('content', ContentController::class)->name('content.index');

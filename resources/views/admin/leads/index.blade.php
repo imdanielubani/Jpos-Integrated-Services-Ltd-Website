@@ -80,18 +80,35 @@
         <div class="card hidden overflow-x-auto p-3 md:block sm:p-3">
             <table class="data-table">
                 <thead>
-                    <tr><th scope="col">Reference</th><th scope="col">From</th><th scope="col">Type</th><th scope="col">Subject</th><th scope="col">Status</th><th scope="col">Assigned</th><th scope="col">Received</th></tr>
+                    <tr><th scope="col">Reference</th><th scope="col">From</th><th scope="col">Type</th><th scope="col">Subject</th><th scope="col">Status</th><th scope="col">Assigned</th><th scope="col">Received</th><th scope="col"><span class="sr-only">Actions</span></th></tr>
                 </thead>
                 <tbody>
                     @foreach ($leads as $lead)
-                        <tr>
-                            <td><a href="{{ route('admin.leads.show', $lead) }}" class="font-mono text-xs font-semibold hover:underline">{{ $lead->reference }}</a></td>
+                        <tr class="relative cursor-pointer transition-colors hover:bg-cream/70 {{ $lead->status === 'new' ? 'font-medium' : '' }}">
+                            {{-- The reference link stretches over the whole row, so any part of it opens the enquiry. --}}
+                            <td><a href="{{ route('admin.leads.show', $lead) }}" class="font-mono text-xs font-semibold after:absolute after:inset-0 hover:underline">{{ $lead->reference }}</a></td>
                             <td>{{ $lead->name }}@if ($lead->company)<span class="block text-xs text-ink/60">{{ $lead->company }}</span>@endif</td>
                             <td class="whitespace-nowrap">{{ $lead->categoryLabel() }}</td>
                             <td class="max-w-64 truncate text-ink/75">{{ $lead->subject }}</td>
                             <td><x-admin.status :status="$lead->status" :label="\App\Models\Lead::STATUSES[$lead->status]" /></td>
-                            <td class="text-ink/75">{{ $lead->assignee?->name ?? 'Nobody' }}</td>
+                            <td class="text-ink/75">
+                                @if ($lead->assignee)
+                                    {{ $lead->assigned_to === auth()->id() ? 'You' : $lead->assignee->name }}
+                                @else
+                                    <span class="chip bg-warning/15 text-[#7a5410]">Unassigned</span>
+                                @endif
+                            </td>
                             <td class="whitespace-nowrap text-ink/70">{{ $lead->created_at->timezone($tz)->format('j M, H:i') }}</td>
+                            <td class="relative z-10 whitespace-nowrap text-right">
+                                @can('leads.manage')
+                                    @if ($lead->assigned_to !== auth()->id())
+                                        <form method="POST" action="{{ route('admin.leads.assign-me', $lead) }}" class="inline">@csrf
+                                            <button type="submit" class="btn-ghost px-2 text-xs">Assign to me<span class="sr-only"> {{ $lead->reference }}</span></button>
+                                        </form>
+                                    @endif
+                                @endcan
+                                <a href="{{ route('admin.leads.show', $lead) }}" class="btn-light px-3 py-1.5 text-xs">Open<span class="sr-only"> {{ $lead->reference }}</span></a>
+                            </td>
                         </tr>
                     @endforeach
                 </tbody>
@@ -109,7 +126,14 @@
                         </div>
                         <p class="mt-2 font-medium">{{ $lead->name }}</p>
                         <p class="text-sm text-ink/70">{{ $lead->categoryLabel() }}@if ($lead->company) · {{ $lead->company }}@endif</p>
-                        <p class="mt-2 text-xs text-ink/60">{{ $lead->created_at->timezone($tz)->format('j M Y, H:i') }}</p>
+                        <div class="mt-2 flex items-center justify-between gap-3 text-xs text-ink/60">
+                            <span>{{ $lead->created_at->timezone($tz)->format('j M Y, H:i') }}</span>
+                            @if ($lead->assignee)
+                                <span>{{ $lead->assigned_to === auth()->id() ? 'Assigned to you' : 'Assigned to '.$lead->assignee->name }}</span>
+                            @else
+                                <span class="chip bg-warning/15 text-[#7a5410]">Unassigned</span>
+                            @endif
+                        </div>
                     </a>
                 </li>
             @endforeach

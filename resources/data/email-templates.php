@@ -61,6 +61,14 @@ return [
     $customer('customer_property_enquiry', 'Property enquiry received', 'Your property enquiry {reference}', 'Thank you for your enquiry', "Your enquiry about {subject} has reached our real estate team. We will contact you to answer your questions or arrange a viewing.\n\nPlease do not make any payment for a property before you have inspected it and checked the title documents."),
     $customer('customer_property_submission', 'Property submission received', 'We have your property details ({reference})', 'Thank you for listing with us', "Our team will review the details of your property and contact you about the documents we need before it can be listed.\n\nNothing is published until you and our team have agreed the listing."),
     [
+        'key' => 'customer_reply', 'name' => 'Reply to an enquiry', 'audience' => 'customer',
+        'subject' => '{reply_subject}', 'heading' => 'A reply about your enquiry',
+        'intro' => 'Hello {name},', 'body' => '{reply}',
+        'button_label' => null, 'button_url' => null,
+        'footer' => 'You are receiving this because you contacted {company} through our website. Your reference is {reference}. Reply to this email to continue the conversation.',
+        'variables' => ['reference', 'name', 'reply_subject', 'reply', ...$company],
+    ],
+    [
         'key' => 'account_invitation', 'name' => 'Dashboard invitation', 'audience' => 'account',
         'subject' => 'Your invitation to the {company} dashboard', 'heading' => 'You have been invited',
         'intro' => 'Hello {name},', 'body' => "{inviter} has invited you to the {company} dashboard as {role}.\n\nChoose your own password with the button below. Nobody else will see it. The link works once and expires after {expires} minutes.",

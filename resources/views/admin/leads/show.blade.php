@@ -48,6 +48,30 @@
                 @endif
             </section>
 
+            @can('leads.manage')
+                <section id="reply" class="card scroll-mt-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h3 class="text-lg">Reply by email</h3>
+                        @if ($lead->email)
+                            <span class="text-sm text-ink/65">To {{ $lead->email }}</span>
+                        @endif
+                    </div>
+                    @if ($lead->email)
+                        <form method="POST" action="{{ route('admin.leads.reply', $lead) }}" class="mt-4 space-y-4">
+                            @csrf
+                            <x-admin.field name="reply_subject" label="Subject" required maxlength="200"
+                                :value="'Re: '.($lead->subject ?: $lead->categoryLabel()).' ('.$lead->reference.')'" />
+                            <x-admin.field name="reply" label="Message" type="textarea" rows="7" required maxlength="5000"
+                                :placeholder="'Write your reply to '.\Illuminate\Support\Str::before($lead->name, ' ').'. The greeting and the company sign off are added for you.'" />
+                            <p class="text-sm text-ink/65">Sent from {{ config('mail.from.address') }} in the {{ config('jpos.short_name') }} email design. When the customer replies, it goes to {{ config('jpos.mail.reply_to') ?: config('jpos.contact.email') }}. The email is saved in the history below.</p>
+                            <button type="submit" class="btn-primary"><x-ui.icon name="mail" :size="16" /> Send reply</button>
+                        </form>
+                    @else
+                        <p class="mt-3 text-sm text-ink/65">This enquiry has no email address. Use the phone number or WhatsApp, then record the conversation as a note.</p>
+                    @endif
+                </section>
+            @endcan
+
             <section class="card">
                 <h3 class="text-lg">Notes and history</h3>
                 @can('leads.manage')
@@ -65,7 +89,7 @@
                     <ol class="mt-6 space-y-4 border-l border-mist pl-5">
                         @foreach ($lead->notes as $note)
                             <li class="relative">
-                                <span class="absolute top-1.5 -left-[1.6rem] size-2.5 rounded-full {{ $note->kind === 'status' ? 'bg-brass' : 'bg-ink/40' }}" aria-hidden="true"></span>
+                                <span class="absolute top-1.5 -left-[1.6rem] size-2.5 rounded-full {{ match ($note->kind) { 'status' => 'bg-brass', 'email' => 'bg-success', default => 'bg-ink/40' } }}" aria-hidden="true"></span>
                                 <p class="text-xs text-ink/60">{{ \App\Models\LeadNote::KINDS[$note->kind] ?? $note->kind }} · {{ $note->author?->name ?? 'Former administrator' }} · {{ $note->created_at->timezone($tz)->format('j M Y, H:i') }}</p>
                                 <p class="mt-1 whitespace-pre-line">{{ $note->body }}</p>
                             </li>
@@ -101,6 +125,11 @@
                         <x-admin.field name="note" label="Note for the history" type="textarea" rows="2" help="Optional. Saved with the change." />
                         <button type="submit" class="btn-primary w-full">Save</button>
                     </form>
+                    @if ($lead->assigned_to !== auth()->id())
+                        <form method="POST" action="{{ route('admin.leads.assign-me', $lead) }}" class="mt-2">@csrf
+                            <button type="submit" class="btn-light w-full">Assign to me</button>
+                        </form>
+                    @endif
                 </section>
             @endcan
 

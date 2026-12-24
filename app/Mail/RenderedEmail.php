@@ -37,6 +37,7 @@ final class RenderedEmail
             'business' => 'Sample Business Ltd', 'subject' => 'Sample subject', 'message' => 'This is where the visitor message appears.',
             'link' => url('/'), 'apartment' => 'Sample apartment', 'dates' => '12 Jan to 15 Jan', 'guests' => '2 guests',
             'note' => 'A note from the team appears here.', 'quote_link' => url('/'), 'inviter' => 'A Super Admin',
+            'reply_subject' => 'Re: Sample subject (JL-7K2M9Q)', 'reply' => "Thank you for your message.\n\nThis is where the team's reply appears.",
             'role' => 'Content Editor', 'expires' => (string) config('auth.passwords.users.expire'),
         ];
 

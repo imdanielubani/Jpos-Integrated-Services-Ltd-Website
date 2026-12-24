@@ -72,6 +72,7 @@ final class EnquiryEmailTest extends TestCase
     #[Test]
     public function every_standard_template_exists(): void
     {
-        $this->assertSame(16, EmailTemplate::count());
+        $this->assertSame(17, EmailTemplate::count());
+        $this->assertTrue(EmailTemplate::where('key', 'customer_reply')->exists());
     }
 }

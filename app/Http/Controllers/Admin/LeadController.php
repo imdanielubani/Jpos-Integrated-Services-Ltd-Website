@@ -9,7 +9,10 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\StoreLeadNoteRequest;
 use App\Http\Requests\Admin\UpdateLeadRequest;
 use App\Leads\LeadAccess;
+use App\Mail\EmailTemplates;
+use App\Mail\Mailer;
 use App\Models\AuditLog;
+use App\Models\EmailTemplate;
 use App\Models\Lead;
 use App\Models\User;
 use App\Support\CsvExport;
@@ -28,6 +31,8 @@ use Symfony\Component\HttpFoundation\StreamedResponse;
 final class LeadController extends Controller
 {
     private const PER_PAGE = 25;
+
+    private const REPLY_TEMPLATE = 'customer_reply';
 
     public function index(Request $request): View
     {
@@ -89,6 +94,63 @@ final class LeadController extends Controller
         Audit::record('noted', 'leads', $lead, "Added a note to {$lead->reference}", new: ['kind' => $note->kind]);
 
         return back()->with('success', 'Note added.');
+    }
+
+    /** Takes an enquiry on, so the team can see who is handling it. */
+    public function assignToMe(Request $request, Lead $lead): RedirectResponse
+    {
+        abort_unless(LeadAccess::canSee($request->user(), $lead), 404);
+        if ($lead->assigned_to === $request->user()->id) {
+            return back()->with('status', "{$lead->reference} is already assigned to you.");
+        }
+
+        $lead->assigned_to = $request->user()->id;
+        Audit::save('leads', $lead, "Took on {$lead->reference}");
+
+        return back()->with('success', "{$lead->reference} is now assigned to you.");
+    }
+
+    /**
+     * Emails the customer from the no reply address, with replies going to
+     * the support inbox. The email is kept in the enquiry history.
+     */
+    public function reply(Request $request, Mailer $mailer, Lead $lead): RedirectResponse
+    {
+        abort_unless(LeadAccess::canSee($request->user(), $lead), 404);
+        abort_unless(filter_var($lead->email, FILTER_VALIDATE_EMAIL), 422, 'This enquiry has no email address.');
+        $data = $request->validate([
+            'reply_subject' => ['required', 'string', 'max:200'],
+            'reply' => ['required', 'string', 'max:5000'],
+        ], [], ['reply_subject' => 'subject', 'reply' => 'message']);
+
+        if (! EmailTemplate::where('key', self::REPLY_TEMPLATE)->exists()) {
+            EmailTemplates::sync();
+        }
+        $log = $mailer->send(self::REPLY_TEMPLATE, $lead->email, [
+            'reference' => $lead->reference, 'name' => $lead->name,
+            'reply_subject' => trim($data['reply_subject']), 'reply' => trim($data['reply']),
+        ]);
+        if (! $log || $log->status === 'failed') {
+            return back()->withInput()->with('error', $log
+                ? 'The email could not be sent. Check the email settings, then try again.'
+                : 'The reply email is switched off. Turn on "Reply to an enquiry" under Emails, Templates.');
+        }
+
+        DB::transaction(function () use ($lead, $data, $request): void {
+            $lead->notes()->create([
+                'user_id' => $request->user()->id,
+                'kind' => 'email',
+                'body' => "Emailed {$lead->email}: ".trim($data['reply_subject'])."\n\n".trim($data['reply']),
+            ]);
+            if ($lead->status === 'new') {
+                $lead->status = 'contacted';
+                $lead->first_contacted_at ??= now();
+            }
+            $lead->assigned_to ??= $request->user()->id;
+            Audit::save('leads', $lead, "Emailed the customer about {$lead->reference}");
+        });
+
+        return back()->with('success', "Reply sent to {$lead->email}.");
     }
 
     public function export(Request $request): StreamedResponse

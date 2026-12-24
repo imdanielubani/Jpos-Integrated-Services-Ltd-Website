@@ -55,6 +55,7 @@ final class EmailBannersCommand extends Command
         'customer_property_enquiry' => ['photo', 'real-estate/band-aerial-neighbourhood-1920', 'real_estate', 'Real estate', 'Enquiry', 'received'],
         'team_property_submission' => ['photo', 'real-estate/land-estate-plots-1800', 'real_estate', 'Property owners', 'Owner', 'submission'],
         'customer_property_submission' => ['photo', 'real-estate/off-plan-modern-home-1800', 'real_estate', 'Property owners', 'Details', 'received'],
+        'customer_reply' => ['photo', 'apartments/dining-nook-1800', 'account', 'Jpos Integrated', 'A reply', 'for you'],
         'account_invitation' => ['photo', 'apartments/upper-lounge-skylight-1800', 'account', 'Team dashboard', 'Join the', 'team'],
     ];
 
