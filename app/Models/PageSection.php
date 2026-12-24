@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Models;
 
+use App\Content\ContentCache;
 use Illuminate\Database\Eloquent\Model;
 
 /**
@@ -13,6 +14,18 @@ use Illuminate\Database\Eloquent\Model;
 final class PageSection extends Model
 {
     protected $fillable = ['page', 'key', 'label', 'content', 'draft', 'is_enabled', 'sort_order'];
+
+    protected static function booted(): void
+    {
+        $flush = fn (PageSection $section) => ContentCache::flush("page.{$section->page}");
+        self::saved($flush);
+        self::deleted($flush);
+    }
+
+    public function hasDraft(): bool
+    {
+        return $this->draft !== null && $this->draft !== $this->content;
+    }
 
     protected function casts(): array
     {

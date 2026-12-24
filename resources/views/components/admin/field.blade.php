@@ -7,13 +7,15 @@
     'required' => false,
     'options' => null,   // for selects: [value => label]
     'rows' => 4,
+    'id' => null,        // needed when the same field name appears in several forms
+    'useOld' => true,    // false keeps another form's submitted input out of this one
 ])
 
 @php
-    $id = 'f-'.str_replace(['.', '[', ']'], '-', $name);
+    $id ??= 'f-'.str_replace(['.', '[', ']'], '-', $name);
     $dotted = str_replace(['[', ']'], ['.', ''], $name);
-    $error = $errors->first($dotted);
-    $current = old($dotted, $value);
+    $error = $useOld ? $errors->first($dotted) : null;
+    $current = $useOld ? old($dotted, $value) : $value;
     $describedBy = trim(($help ? "{$id}-help " : '').($error ? "{$id}-error" : ''));
 @endphp
 

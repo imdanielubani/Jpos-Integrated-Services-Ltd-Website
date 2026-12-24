@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Database\Seeders;
 
 use App\Models\Apartment;
+use App\Models\PageSection;
 use App\Models\Brand;
 use App\Models\Faq;
 use App\Models\Post;
@@ -30,7 +31,25 @@ final class ContentSeeder extends Seeder
             $this->posts();
             $this->faqs();
             $this->testimonials();
+            $this->legal();
         });
+    }
+
+    private function legal(): void
+    {
+        foreach ($this->rows('legal') as $page => $sections) {
+            $order = 0;
+            foreach ($sections as $key => [$heading, $body]) {
+                $order++;
+                if (PageSection::where('page', $page)->where('key', $key)->exists()) {
+                    continue;
+                }
+                PageSection::create([
+                    'page' => $page, 'key' => $key, 'label' => $heading, 'sort_order' => $order,
+                    'content' => ['heading' => $heading, 'body' => $body, 'published_on' => config('jpos.legal_updated')],
+                ]);
+            }
+        }
     }
 
     private function rows(string $source): array

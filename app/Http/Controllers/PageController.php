@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Http\Controllers;
 
 use App\Content\FaqRepository;
+use App\Content\LegalPages;
 use App\Support\Seo;
 use Illuminate\Contracts\View\View;
 
@@ -43,25 +44,26 @@ final class PageController extends Controller
         ]);
     }
 
-    public function privacy(): View
+    public function privacy(LegalPages $legal): View
     {
-        return view('pages.legal.privacy', [
-            'seo' => new Seo(
-                title: 'Privacy Policy',
-                description: 'How Jpos Integrated Services LTD collects, uses and protects personal data, in line with the Nigeria Data Protection Act 2023.',
-                canonical: route('privacy'),
-            ),
-        ]);
+        return $this->legal($legal, 'privacy', 'How Jpos Integrated Services LTD collects, uses and protects personal data, in line with the Nigeria Data Protection Act 2023.');
     }
 
-    public function terms(): View
+    public function terms(LegalPages $legal): View
     {
-        return view('pages.legal.terms', [
-            'seo' => new Seo(
-                title: 'Terms and Conditions',
-                description: 'The terms that apply when you use the Jpos Integrated Services website, book a serviced apartment, request a trade quote or enquire about property.',
-                canonical: route('terms'),
-            ),
+        return $this->legal($legal, 'terms', 'The terms that apply when you use the Jpos Integrated Services website, book a serviced apartment, request a trade quote or enquire about property.');
+    }
+
+    private function legal(LegalPages $legal, string $page, string $description): View
+    {
+        $meta = LegalPages::PAGES[$page];
+
+        return view('pages.legal._layout', [
+            'seo' => new Seo(title: $meta['title'], description: $description, canonical: route($meta['route'])),
+            'title' => $meta['title'],
+            'intro' => $meta['intro'],
+            'sections' => $legal->sections($page),
+            'updated' => $legal->updatedOn($page),
         ]);
     }
 }

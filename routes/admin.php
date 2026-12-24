@@ -9,6 +9,7 @@ use App\Http\Controllers\Admin\ContentController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\FaqController;
 use App\Http\Controllers\Admin\LeadController;
+use App\Http\Controllers\Admin\LegalPageController;
 use App\Http\Controllers\Admin\MediaController;
 use App\Http\Controllers\Admin\PostController;
 use App\Http\Controllers\Admin\PropertyController;
@@ -136,4 +137,15 @@ Route::middleware('permission:insights.manage')->prefix('content')->group(functi
     Route::get('insights/{post}/preview', [PostController::class, 'preview'])->name('posts.preview');
     Route::post('insights/{id}/restore', [PostController::class, 'restore'])->whereNumber('id')->name('posts.restore');
     Route::resource('insights', PostController::class)->except('show')->parameters(['insights' => 'post'])->names('posts');
+});
+
+Route::middleware('permission:legal.manage')->prefix('content/legal')->name('legal.')->group(function (): void {
+    Route::get('/', [LegalPageController::class, 'index'])->name('index');
+    Route::get('{page}', [LegalPageController::class, 'edit'])->name('edit');
+    Route::get('{page}/preview', [LegalPageController::class, 'preview'])->name('preview');
+    Route::post('{page}/publish', [LegalPageController::class, 'publish'])->name('publish');
+    Route::post('{page}/sections', [LegalPageController::class, 'store'])->name('sections.store');
+    Route::put('{page}/sections/{section}', [LegalPageController::class, 'update'])->name('sections.update');
+    Route::post('{page}/sections/{section}/discard', [LegalPageController::class, 'discard'])->name('sections.discard');
+    Route::delete('{page}/sections/{section}', [LegalPageController::class, 'destroy'])->name('sections.destroy');
 });
