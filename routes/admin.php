@@ -6,6 +6,7 @@ use App\Http\Controllers\Admin\ApartmentController;
 use App\Http\Controllers\Admin\BannerController;
 use App\Http\Controllers\Admin\BookingEnquiryController;
 use App\Http\Controllers\Admin\BrandController;
+use App\Http\Controllers\Admin\BrandingController;
 use App\Http\Controllers\Admin\ContentController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\FaqController;
@@ -175,3 +176,16 @@ Route::middleware('permission:content.manage')->prefix('content/navigation')->na
 Route::middleware('permission:branding.manage')->prefix('content')->group(function (): void {
     Route::resource('banners', BannerController::class)->except('show');
 });
+
+Route::middleware('permission:branding.manage')->prefix('content/branding')->name('branding.')->group(function (): void {
+    Route::get('/', [BrandingController::class, 'edit'])->name('edit');
+    Route::put('/', [BrandingController::class, 'update'])->name('update');
+    Route::post('preview', [BrandingController::class, 'preview'])->name('preview');
+    Route::post('publish', [BrandingController::class, 'publish'])->name('publish');
+    Route::post('discard', [BrandingController::class, 'discard'])->name('discard');
+    Route::post('reset', [BrandingController::class, 'reset'])->name('reset');
+    Route::post('restore/{revision}', [BrandingController::class, 'restore'])->name('restore');
+});
+
+// Ending a preview only clears a session flag, so it needs no permission.
+Route::post('content/branding/preview/end', [BrandingController::class, 'stopPreview'])->name('branding.preview.stop');

@@ -4,10 +4,15 @@
 ])
 
 @php
+    // An official logo file uploaded in the dashboard replaces the drawn version.
+    $logoFile = app(\App\Branding\Branding::class)->forRequest(request())['logo'] ?? null;
     $viewBox = $variant === 'mark' ? '62 80 660 212' : '0 80 800 290';
     $titleId = 'logo-title-'.\Illuminate\Support\Str::random(6);
 @endphp
 
+@if ($logoFile)
+    <x-ui.picture :src="$logoFile" :alt="$title" sizes="160px" :class="trim('h-auto object-contain '.$attributes->get('class'))" />
+@else
 {{-- Vector recreation of the official Jpos Integrated Services logo. Colour follows currentColor. --}}
 <svg {{ $attributes->merge(['class' => 'h-auto']) }}
      viewBox="{{ $viewBox }}" xmlns="http://www.w3.org/2000/svg"
@@ -32,3 +37,4 @@
         </g>
     @endif
 </svg>
+@endif
