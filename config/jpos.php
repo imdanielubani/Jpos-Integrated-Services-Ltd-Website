@@ -103,6 +103,14 @@ return [
         // Dates and times in the dashboard are shown in Nigerian time.
         'timezone' => 'Africa/Lagos',
         // Recommended in production: every administrator must use two step sign in.
+        // Local testing only: jpos:local-admin turns these into a Super Admin.
+        // Ignored outside the local environment.
+        'local_email' => env('LOCAL_ADMIN_EMAIL'),
+        'local_password' => env('LOCAL_ADMIN_PASSWORD'),
+        // Live server: jpos:live-admin creates the first Super Admin from these.
+        // Remove LIVE_ADMIN_PASSWORD from .env once the account exists.
+        'live_email' => env('LIVE_ADMIN_EMAIL'),
+        'live_password' => env('LIVE_ADMIN_PASSWORD'),
         'require_two_factor' => (bool) env('JPOS_REQUIRE_TWO_FACTOR', false),
     ],
 

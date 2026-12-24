@@ -153,7 +153,20 @@ php artisan jpos:invite-admin owner@YOUR-DOMAIN "Full Name"
 
 The invitation email has a link to choose a password. If email is not
 working yet, add `--show-link` to print the link instead, and open it within
-the time shown. After signing in, open **Your account**, turn on two step
+the time shown.
+
+Alternatively, create the account straight from `.env`: set
+`LIVE_ADMIN_EMAIL` and `LIVE_ADMIN_PASSWORD` (12 or more characters with upper
+and lower case letters, a number and a symbol), then run:
+
+```bash
+php artisan jpos:live-admin
+```
+
+Then delete the `LIVE_ADMIN_PASSWORD` line from `.env` and run
+`php artisan optimize`, so the password is not left on the server. Running the
+command for an account that already exists changes nothing unless `--reset`
+is added. After signing in, open **Your account**, turn on two step
 sign in, then set `JPOS_REQUIRE_TWO_FACTOR=true` and run
 `php artisan optimize` so everyone must use it.
 

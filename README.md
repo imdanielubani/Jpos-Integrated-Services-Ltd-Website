@@ -25,7 +25,11 @@ php artisan serve
 ```
 
 Set `JPOS_ADMIN_PATH` in `.env` to switch the dashboard on, then create the
-first account with `php artisan jpos:invite-admin you@example.com "Your Name" --show-link`.
+first account with `php artisan jpos:invite-admin you@example.com "Your Name" --show-link`,
+or, on your own computer only, set `LOCAL_ADMIN_EMAIL` and `LOCAL_ADMIN_PASSWORD` in `.env`
+and run `php artisan jpos:local-admin` to create a Super Admin you can sign in with straight away.
+On the live server, `php artisan jpos:live-admin` does the same from `LIVE_ADMIN_EMAIL` and
+`LIVE_ADMIN_PASSWORD` (see `docs/deployment.md`).
 Locally, emails are written to `storage/logs/laravel.log` instead of being sent.
 
 ## Tests
