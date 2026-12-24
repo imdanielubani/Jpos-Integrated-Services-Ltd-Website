@@ -38,9 +38,12 @@
                 <option value="{{ $optionValue }}" @selected((string) $current === (string) $optionValue)>{{ $optionLabel }}</option>
             @endforeach
         </select>
+    @elseif ($type === 'password')
+        <x-admin.password-input :id="$id" :name="$name" :invalid="(bool) $error" :described-by="$describedBy ?: null"
+                                :required="$required" {{ $attributes->except('class') }} />
     @else
         <input id="{{ $id }}" name="{{ $name }}" type="{{ $type }}" class="input"
-               @if ($type !== 'password') value="{{ $current }}" @endif
+               value="{{ $current }}"
                @required($required) @if ($error) aria-invalid="true" @endif
                @if ($describedBy) aria-describedby="{{ $describedBy }}" @endif
                {{ $attributes->except('class') }}>

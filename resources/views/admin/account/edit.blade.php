@@ -33,7 +33,8 @@
                 @foreach (['current_password' => 'Current password', 'password' => 'New password', 'password_confirmation' => 'Repeat the new password'] as $field => $label)
                     <div>
                         <label for="{{ $field }}" class="field-label">{{ $label }}</label>
-                        <input id="{{ $field }}" name="{{ $field }}" type="password" class="input" autocomplete="{{ $field === 'current_password' ? 'current-password' : 'new-password' }}" required>
+                        <x-admin.password-input :id="$field" :name="$field" :invalid="$errors->updatePassword->has($field)"
+                                                autocomplete="{{ $field === 'current_password' ? 'current-password' : 'new-password' }}" required />
                         @error($field, 'updatePassword')<p class="field-error">{{ $message }}</p>@enderror
                     </div>
                 @endforeach
