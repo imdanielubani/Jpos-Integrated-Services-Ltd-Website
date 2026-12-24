@@ -3,8 +3,8 @@
         <div class="container-site">
             <div class="grid-site mb-12 items-end gap-y-6 lg:mb-16">
                 <div class="col-span-full lg:col-span-7">
-                    <p class="eyebrow mb-5 text-brass-dark" data-reveal>Featured apartments</p>
-                    <h2 id="featured-apartments-title" class="text-display" data-reveal="lines">Homes our guests return to.</h2>
+                    <p class="eyebrow mb-5 text-brass-dark" data-reveal>{{ $text['eyebrow'] }}</p>
+                    <h2 id="featured-apartments-title" class="text-display" data-reveal="lines">{{ $text['title'] }}</h2>
                 </div>
                 <div class="col-span-full lg:col-span-4 lg:col-start-9" data-reveal>
                     <p class="flex items-start gap-3 rounded-sm border-l-2 border-brass bg-cream px-5 py-4 text-sm text-ink/80">

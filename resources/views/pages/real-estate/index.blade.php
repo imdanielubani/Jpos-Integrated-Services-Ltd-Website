@@ -11,7 +11,7 @@
         </div>
     </x-sections.page-header>
 
-    @include('pages.home.sections.real-estate')
+    @include('pages.home.sections.real-estate', ['text' => app(\App\Content\HomeSections::class)->text('real-estate')])
 
     {{-- How we work --}}
     <section class="bg-cream px-2 pb-3 sm:px-3" aria-labelledby="process-title">

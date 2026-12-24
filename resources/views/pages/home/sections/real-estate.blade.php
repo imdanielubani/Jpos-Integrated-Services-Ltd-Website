@@ -13,11 +13,11 @@
     <div class="container-site">
         <div class="grid-site mb-12 items-end gap-y-6 lg:mb-16">
             <div class="col-span-full lg:col-span-7">
-                <p class="eyebrow mb-5 text-brass-dark" data-reveal>Real Estate</p>
-                <h2 id="real-estate-title" class="text-display" data-reveal="lines">Buy, rent or invest with people who know the ground.</h2>
+                <p class="eyebrow mb-5 text-brass-dark" data-reveal>{{ $text['eyebrow'] }}</p>
+                <h2 id="real-estate-title" class="text-display" data-reveal="lines">{{ $text['title'] }}</h2>
             </div>
             <div class="col-span-full lg:col-span-4 lg:col-start-9" data-reveal>
-                <p class="text-lead text-ink/75">Homes, land and commercial space for sale and rent. Tell us what you need and our team will match you with the right property.</p>
+                <p class="text-lead text-ink/75">{{ $text['intro'] }}</p>
             </div>
         </div>
 

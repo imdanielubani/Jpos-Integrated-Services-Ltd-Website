@@ -27,11 +27,12 @@
 
             {{-- Introduction --}}
             <div class="col-span-full lg:col-span-5 lg:col-start-8">
-                <p class="eyebrow mb-5 text-brass-dark" data-reveal>About Jpos Integrated</p>
-                <h2 id="about-title" class="text-display" data-reveal="lines">Your comfort, our priority.</h2>
+                <p class="eyebrow mb-5 text-brass-dark" data-reveal>{{ $text['eyebrow'] }}</p>
+                <h2 id="about-title" class="text-display" data-reveal="lines">{{ $text['title'] }}</h2>
                 <div class="mt-7 space-y-4 text-lead text-ink/80" data-reveal>
-                    <p>Jpos Integrated Services LTD is an Abuja based company curating luxury experiences across hospitality, property and trade.</p>
-                    <p>Whether you are staying a few nights, stocking a bar or looking for land, you deal with one team that holds every part of the business to the same standard.</p>
+                    @foreach (\App\Support\TextList::paragraphs($text['intro']) as $paragraph)
+                        <p>{{ $paragraph }}</p>
+                    @endforeach
                 </div>
 
                 <dl class="mt-10 grid gap-x-8 gap-y-6 border-t border-border pt-8 sm:grid-cols-2" data-stagger="0.08">

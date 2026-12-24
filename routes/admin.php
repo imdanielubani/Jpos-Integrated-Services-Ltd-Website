@@ -8,6 +8,7 @@ use App\Http\Controllers\Admin\BrandController;
 use App\Http\Controllers\Admin\ContentController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\FaqController;
+use App\Http\Controllers\Admin\HomepageController;
 use App\Http\Controllers\Admin\LeadController;
 use App\Http\Controllers\Admin\LegalPageController;
 use App\Http\Controllers\Admin\MediaController;
@@ -148,4 +149,14 @@ Route::middleware('permission:legal.manage')->prefix('content/legal')->name('leg
     Route::put('{page}/sections/{section}', [LegalPageController::class, 'update'])->name('sections.update');
     Route::post('{page}/sections/{section}/discard', [LegalPageController::class, 'discard'])->name('sections.discard');
     Route::delete('{page}/sections/{section}', [LegalPageController::class, 'destroy'])->name('sections.destroy');
+});
+
+Route::middleware('permission:content.manage')->prefix('content/homepage')->name('pages.')->group(function (): void {
+    Route::get('/', [HomepageController::class, 'index'])->name('index');
+    Route::get('preview', [HomepageController::class, 'preview'])->name('preview');
+    Route::post('publish', [HomepageController::class, 'publish'])->name('publish');
+    Route::post('order', [HomepageController::class, 'reorder'])->name('reorder');
+    Route::put('{section}', [HomepageController::class, 'update'])->name('update');
+    Route::post('{section}/visibility', [HomepageController::class, 'toggle'])->name('toggle');
+    Route::post('{section}/discard', [HomepageController::class, 'discard'])->name('discard');
 });

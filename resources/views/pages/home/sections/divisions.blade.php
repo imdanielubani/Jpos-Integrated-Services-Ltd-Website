@@ -2,11 +2,11 @@
     <div class="container-site">
         <div class="grid-site mb-12 items-end gap-y-6 lg:mb-16">
             <div class="col-span-full lg:col-span-7">
-                <p class="eyebrow mb-5 text-brass-dark" data-reveal>Three divisions, one standard</p>
-                <h2 id="divisions-title" class="text-display" data-reveal="lines">Where you stay, what you serve and where you invest.</h2>
+                <p class="eyebrow mb-5 text-brass-dark" data-reveal>{{ $text['eyebrow'] }}</p>
+                <h2 id="divisions-title" class="text-display" data-reveal="lines">{{ $text['title'] }}</h2>
             </div>
             <p class="col-span-full text-lead text-ink/75 lg:col-span-4 lg:col-start-9" data-reveal>
-                Jpos Integrated Services brings hospitality, trade supply and property under one name, so the care you find in our apartments carries through everything we do.
+                {{ $text['intro'] }}
             </p>
         </div>
 

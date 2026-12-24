@@ -4,10 +4,11 @@ declare(strict_types=1);
 
 namespace Database\Seeders;
 
+use App\Content\HomeSections;
 use App\Models\Apartment;
-use App\Models\PageSection;
 use App\Models\Brand;
 use App\Models\Faq;
+use App\Models\PageSection;
 use App\Models\Post;
 use App\Models\Property;
 use App\Models\Testimonial;
@@ -32,6 +33,7 @@ final class ContentSeeder extends Seeder
             $this->faqs();
             $this->testimonials();
             $this->legal();
+            app(HomeSections::class)->sync();
         });
     }
 

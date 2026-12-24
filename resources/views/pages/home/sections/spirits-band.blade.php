@@ -8,11 +8,11 @@
             <div class="grid-site items-end gap-y-8">
                 <div class="col-span-full lg:col-span-7">
                     <p class="eyebrow mb-6 text-brass" data-reveal>Premium Spirits <span class="mx-2 text-brass/50" aria-hidden="true">·</span> Trade only</p>
-                    <h2 id="spirits-title" class="text-display" data-reveal="lines">A portfolio poured with intent.</h2>
+                    <h2 id="spirits-title" class="text-display" data-reveal="lines">{{ $text['title'] }}</h2>
                 </div>
                 <div class="col-span-full lg:col-span-4 lg:col-start-9" data-reveal>
                     <p class="text-lead text-cream/80">
-                        Cognac, Champagne, tequila, mezcal, vodka and Irish whiskey, selected for the hotels, restaurants, bars and retailers we supply across Nigeria.
+                        {{ $text['intro'] }}
                     </p>
                 </div>
             </div>

@@ -1,7 +1,7 @@
 {{-- Sub navigation for the Content tab. --}}
 @php
     $labels = [
-        'admin.pages.index' => 'Pages and homepage', 'admin.posts.index' => 'Insights', 'admin.faqs.index' => 'FAQs',
+        'admin.pages.index' => 'Homepage', 'admin.posts.index' => 'Insights', 'admin.faqs.index' => 'FAQs',
         'admin.testimonials.index' => 'Testimonials', 'admin.legal.index' => 'Legal pages', 'admin.navigation.index' => 'Navigation',
         'admin.banners.index' => 'Banners', 'admin.branding.edit' => 'Branding', 'admin.media.index' => 'Media library',
     ];

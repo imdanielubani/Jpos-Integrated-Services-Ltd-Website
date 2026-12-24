@@ -32,16 +32,16 @@
             <div class="grid-site items-end gap-y-8">
                 <div class="col-span-full lg:col-span-8">
                     <p class="eyebrow mb-6 text-brass" data-hero-item>
-                        Jpos Apartments · Abuja · Lagos · Benin City
+                        {{ $text['eyebrow'] }}
                     </p>
                     <h1 id="hero-title" class="text-hero font-medium text-cream" data-hero-title>
-                        <span class="text-cream/60">Serviced apartments,</span>
-                        curated for the way you stay.
+                        <span class="text-cream/60">{{ $text['title_lead'] }}</span>
+                        {{ $text['title'] }}
                     </h1>
                 </div>
                 <div class="col-span-full lg:col-span-4 lg:pb-2">
                     <p class="max-w-md text-lead text-cream/80" data-hero-item>
-                        Fully furnished homes with 24/7 power, fast WiFi and a hosting team that answers. Stay for a weekend, a month or longer.
+                        {{ $text['intro'] }}
                     </p>
                     <div class="mt-7 flex flex-wrap gap-3" data-hero-item>
                         <a href="{{ route('apartments.index') }}" class="btn-brass">View apartments <x-ui.icon name="arrow-right" :size="16" /></a>

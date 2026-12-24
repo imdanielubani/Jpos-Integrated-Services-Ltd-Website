@@ -6,6 +6,7 @@ namespace App\Http\Controllers;
 
 use App\Content\ApartmentRepository;
 use App\Content\BrandRepository;
+use App\Content\HomeSections;
 use App\Content\PropertyRepository;
 use App\Content\TestimonialRepository;
 use App\Support\Seo;
@@ -18,6 +19,7 @@ final class HomeController extends Controller
         BrandRepository $brands,
         PropertyRepository $properties,
         TestimonialRepository $testimonials,
+        HomeSections $sections,
     ): View {
         return view('pages.home.index', [
             'seo' => new Seo(
@@ -29,6 +31,7 @@ final class HomeController extends Controller
             'brands' => $brands->all(),
             'featuredProperties' => $properties->featured(),
             'testimonials' => $testimonials->all(),
+            'sections' => $sections->published(),
         ]);
     }
 }
