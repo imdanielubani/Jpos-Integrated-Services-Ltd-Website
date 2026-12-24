@@ -4,11 +4,23 @@ declare(strict_types=1);
 
 namespace Tests\Feature\Apartments;
 
+use App\Content\ContentCache;
+use App\Models\Apartment;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
 final class ApartmentListingTest extends TestCase
 {
+    /** Books the duplex from 12 to 15 days ahead, as the team would in the dashboard. */
+    private function blockDuplex(): void
+    {
+        Apartment::where('slug', 'two-bedroom-duplex-abuja')->firstOrFail()->blockedDates()->create([
+            'starts_on' => now()->addDays(12)->toDateString(),
+            'ends_on' => now()->addDays(15)->toDateString(),
+        ]);
+        ContentCache::flushAll();
+    }
+
     #[Test]
     public function it_lists_every_apartment_with_search_and_filters(): void
     {
@@ -42,6 +54,8 @@ final class ApartmentListingTest extends TestCase
     #[Test]
     public function it_hides_apartments_blocked_for_the_requested_dates(): void
     {
+        $this->blockDuplex();
+
         // The duplex is blocked from 12 to 15 days ahead.
         $this->get(route('apartments.index', [
             'checkin' => now()->addDays(13)->format('Y-m-d'),

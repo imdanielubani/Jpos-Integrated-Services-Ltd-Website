@@ -13,6 +13,7 @@
     @vite(['resources/css/admin.css', 'resources/js/admin.js'])
 </head>
 <body class="min-h-dvh bg-cream">
+<x-admin.toasts />
 <main class="grid min-h-dvh lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)]">
         <section class="flex min-h-dvh flex-col bg-cream px-5 py-8 sm:px-10 sm:py-10 lg:px-14">
             <a href="{{ route('home') }}" class="mx-auto inline-flex items-center gap-2 text-ink" aria-label="{{ config('jpos.name') }} website">
@@ -27,9 +28,6 @@
                     <p class="mt-3 text-center text-ink/70">{{ $intro }}</p>
                 @endif
 
-                @if (session('status'))
-                    <p class="mt-6 rounded-xl border border-success/25 bg-success/8 px-4 py-3 text-sm text-success" role="status">{{ session('status') }}</p>
-                @endif
 
                 <div class="mt-8">
                     {{ $slot }}

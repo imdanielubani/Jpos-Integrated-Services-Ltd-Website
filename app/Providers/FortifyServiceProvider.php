@@ -5,6 +5,8 @@ namespace App\Providers;
 use App\Actions\Fortify\ResetUserPassword;
 use App\Actions\Fortify\UpdateUserPassword;
 use App\Actions\Fortify\UpdateUserProfileInformation;
+use App\Http\Responses\SignedInResponse;
+use App\Http\Responses\SignedOutResponse;
 use App\Models\User;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
@@ -14,6 +16,9 @@ use Illuminate\Support\Facades\Route;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Validation\Rules\Password;
 use Laravel\Fortify\Actions\RedirectIfTwoFactorAuthenticatable;
+use Laravel\Fortify\Contracts\LoginResponse;
+use Laravel\Fortify\Contracts\LogoutResponse;
+use Laravel\Fortify\Contracts\TwoFactorLoginResponse;
 use Laravel\Fortify\Fortify;
 use Laravel\Fortify\LoginRateLimiter;
 
@@ -28,6 +33,10 @@ class FortifyServiceProvider extends ServiceProvider
         if (blank(config('jpos.admin.path'))) {
             Fortify::ignoreRoutes();
         }
+
+        $this->app->singleton(LoginResponse::class, SignedInResponse::class);
+        $this->app->singleton(TwoFactorLoginResponse::class, SignedInResponse::class);
+        $this->app->singleton(LogoutResponse::class, SignedOutResponse::class);
     }
 
     /**

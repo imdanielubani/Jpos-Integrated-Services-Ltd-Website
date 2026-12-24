@@ -5,15 +5,29 @@ declare(strict_types=1);
 namespace Tests\Feature\Apartments;
 
 use App\Content\ApartmentRepository;
+use App\Content\ContentCache;
+use App\Models\Apartment;
 use App\Support\ResponsiveImage;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
 final class ApartmentDetailTest extends TestCase
 {
+    /** Books the duplex from 12 to 15 days ahead, as the team would in the dashboard. */
+    private function blockDuplex(): void
+    {
+        Apartment::where('slug', 'two-bedroom-duplex-abuja')->firstOrFail()->blockedDates()->create([
+            'starts_on' => now()->addDays(12)->toDateString(),
+            'ends_on' => now()->addDays(15)->toDateString(),
+        ]);
+        ContentCache::flushAll();
+    }
+
     #[Test]
     public function it_shows_the_apartment_with_gallery_amenities_rules_and_stay_panel(): void
     {
+        $this->blockDuplex();
+
         $this->get(route('apartments.show', 'two-bedroom-duplex-abuja'))
             ->assertOk()
             ->assertSee('<h1 id="apartment-title"', false)
