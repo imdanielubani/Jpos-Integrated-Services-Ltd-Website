@@ -19,6 +19,7 @@ use App\Http\Controllers\Admin\LeadController;
 use App\Http\Controllers\Admin\LegalPageController;
 use App\Http\Controllers\Admin\MediaController;
 use App\Http\Controllers\Admin\NavigationController;
+use App\Http\Controllers\Admin\NotificationController;
 use App\Http\Controllers\Admin\PostController;
 use App\Http\Controllers\Admin\PropertyController;
 use App\Http\Controllers\Admin\PropertySubmissionController;
@@ -249,4 +250,12 @@ Route::middleware('password.confirm')->prefix('account')->name('account.')->grou
     Route::get('/', [AccountController::class, 'edit'])->name('edit');
     Route::put('/', [AccountController::class, 'update'])->name('update');
     Route::post('sign-out-others', [AccountController::class, 'signOutOthers'])->name('sign-out-others');
+});
+
+// Everyone reads only their own notifications, so no permission is needed.
+Route::prefix('notifications')->name('notifications.')->group(function (): void {
+    Route::get('/', [NotificationController::class, 'index'])->name('index');
+    Route::post('read', [NotificationController::class, 'readAll'])->name('read-all');
+    Route::post('clear', [NotificationController::class, 'clearRead'])->name('clear');
+    Route::get('{id}', [NotificationController::class, 'open'])->whereUuid('id')->name('open');
 });
