@@ -145,3 +145,34 @@
         display: none;
     }
 }
+
+/* Spinner shown inside a button while its form is being sent. */
+.submit-spinner {
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    flex: none;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 9999px;
+    animation: submit-spin 0.7s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .submit-spinner {
+        animation-duration: 1.6s;
+    }
+}
+
+/* A busy button stays clear to read rather than looking switched off. */
+[aria-busy='true'],
+[aria-busy='true']:disabled {
+    cursor: progress;
+    opacity: 0.85;
+}
+
+@keyframes submit-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}

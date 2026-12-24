@@ -7,6 +7,7 @@ import { stayQuote } from './stay-quote.js';
 import { gallery } from './gallery.js';
 import { cookieConsent, consentAllows } from './consent.js';
 import { whatsappFloat } from './whatsapp-float.js';
+import { installSubmitLoading } from './submit-loading.js';
 
 window.Alpine = Alpine;
 Alpine.plugin(focus);
@@ -26,3 +27,4 @@ if (document.querySelector('[data-motion]')) {
 }
 
 Alpine.start();
+installSubmitLoading();
