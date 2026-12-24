@@ -69,6 +69,15 @@ return [
         'partner' => 'Enstore Nigeria Limited',
     ],
 
+    /*
+    | Administration. The dashboard lives at a private address set only in
+    | the server environment, never a guessable path such as /admin. When it
+    | is not set, no administration or sign in routes are registered.
+    */
+    'admin' => [
+        'path' => trim((string) env('JPOS_ADMIN_PATH'), '/'),
+    ],
+
     'cookie_consent' => [
         'cookie' => 'jpos_cookie_consent',
         'days' => 180,
