@@ -21,25 +21,7 @@
                 <ol class="mt-14 grid grid-cols-2 gap-x-3 gap-y-10 sm:grid-cols-3 lg:mt-20 lg:grid-cols-5 lg:gap-x-4 lg:gap-y-14" data-stagger="0.05">
                     @foreach ($brands->sortBy('sort_order') as $brand)
                         <li data-reveal-item>
-                            <a href="{{ route('spirits.brand', $brand->slug) }}" class="group block">
-                                <span class="bottle-plinth relative flex aspect-[4/5] items-end justify-center overflow-hidden rounded-md px-5 pt-6">
-                                    @if ($brand->image)
-                                        <x-ui.picture :src="$brand->image" :alt="$brand->name.' bottle'"
-                                                      sizes="(min-width: 1024px) 15vw, (min-width: 640px) 28vw, 45vw"
-                                                      class="bottle-image relative z-10 h-[88%] w-auto object-contain object-bottom" />
-                                    @else
-                                        <span class="relative z-10 mb-auto mt-auto text-center font-display text-3xl leading-tight text-cream/90 italic">{{ $brand->name }}</span>
-                                    @endif
-                                    <span class="absolute inset-x-4 bottom-0 h-px bg-linear-to-r from-transparent via-brass/50 to-transparent" aria-hidden="true"></span>
-                                </span>
-                                <span class="mt-4 flex items-start justify-between gap-3">
-                                    <span>
-                                        <span class="block font-display text-xl leading-snug text-cream transition-colors duration-500 group-hover:text-brass">{{ $brand->name }}</span>
-                                        <span class="mt-1 block text-sm text-cream/70">{{ $brand->style }}</span>
-                                    </span>
-                                    <x-ui.icon name="arrow-up-right" :size="16" class="mt-1.5 shrink-0 text-brass opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
-                                </span>
-                            </a>
+                            <x-cards.bottle :brand="$brand" />
                         </li>
                     @endforeach
                 </ol>

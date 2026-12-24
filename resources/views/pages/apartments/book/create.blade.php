@@ -15,14 +15,14 @@
                 <input type="hidden" name="guests" value="{{ $guests }}">
 
                 <fieldset class="grid gap-6 sm:grid-cols-2">
-                    <legend class="mb-6 text-heading">Who is staying</legend>
+                    <legend class="mb-6 font-display text-heading">Who is staying</legend>
                     <x-forms.input name="name" label="Full name" :value="$details['name'] ?? null" required autocomplete="name" class="sm:col-span-2" />
                     <x-forms.input name="email" type="email" label="Email" :value="$details['email'] ?? null" required autocomplete="email" />
                     <x-forms.input name="phone" type="tel" label="Phone or WhatsApp" :value="$details['phone'] ?? null" required autocomplete="tel" />
                 </fieldset>
 
                 <fieldset class="mt-12 grid gap-6 sm:grid-cols-2">
-                    <legend class="mb-6 text-heading">About your stay</legend>
+                    <legend class="mb-6 font-display text-heading">About your stay</legend>
                     <x-forms.input name="arrival_time" type="time" label="Expected arrival time" :value="$details['arrival_time'] ?? null" hint="Check in is from 2:00 pm." />
                     <x-forms.select name="purpose" label="Reason for your stay" :options="\App\Http\Requests\BookingDetailsRequest::PURPOSES" :value="$details['purpose'] ?? null" />
                     <x-forms.textarea name="requests" label="Anything we should prepare?" :value="$details['requests'] ?? null" class="sm:col-span-2"
