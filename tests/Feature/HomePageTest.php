@@ -56,4 +56,15 @@ final class HomePageTest extends TestCase
             $response->assertSee(route('real-estate.listings', ['type' => $type]), false);
         }
     }
+
+    #[Test]
+    public function the_about_section_shows_instagram_until_verified_testimonials_exist(): void
+    {
+        $this->get('/')->assertOk()
+            ->assertSee('Your comfort, our priority.')
+            ->assertSee('Enstore Nigeria Limited')
+            ->assertSee(route('about'))
+            ->assertSee('Follow @jpos_apartments')
+            ->assertDontSee('In their words');
+    }
 }
