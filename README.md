@@ -16,21 +16,28 @@ Laravel 13 · Blade · Tailwind CSS 4 · Alpine.js · GSAP + ScrollTrigger · Vi
 composer install
 cp .env.example .env
 php artisan key:generate
+touch database/database.sqlite
+php artisan migrate --seed
+php artisan storage:link
 npm install
 npm run build      # or: npm run dev
 php artisan serve
 ```
 
+Set `JPOS_ADMIN_PATH` in `.env` to switch the dashboard on, then create the
+first account with `php artisan jpos:invite-admin you@example.com "Your Name" --show-link`.
+Locally, emails are written to `storage/logs/laravel.log` instead of being sent.
+
 ## Tests
 
 ```bash
 php artisan test     # feature and unit tests
-npx vitest run       # browser logic: pricing, dates, consent
+npm test             # browser logic: pricing, dates, consent, dashboard helpers
 ```
 
-## Project status
+## What is built
 
-Phase 1, the complete public frontend, is built:
+**Public website**
 
 | Area | Pages |
 |------|-------|
@@ -40,15 +47,32 @@ Phase 1, the complete public frontend, is built:
 | Real estate | Landing, listings, property detail with enquiry, list your property |
 | Company | About, contact, FAQ, insights and articles, privacy policy, terms, error pages |
 
-Content lives in `resources/data/` until the phase 2 backend replaces it with
-database records behind the same repository methods.
+All content is read from the database and cached. Every form saves the
+enquiry, emails the right team inbox and sends the visitor a confirmation with
+a reference. Apartment bookings are agreed on WhatsApp: the website records
+the tap but never confirms a stay, and no payment is taken on the website.
 
-While `JPOS_PREVIEW_MODE` is on, every form validates on the server and then
-tells the visitor plainly that nothing was sent, offering WhatsApp and phone
-instead. No payment is taken on the website.
+**Dashboard**, at a private address set by `JPOS_ADMIN_PATH`:
+
+| Area | What it does |
+|------|--------------|
+| Sign in | Invitation only, password reset, email verification, two step sign in, rate limits, device list |
+| Overview and analytics | Enquiries over time and by division, conversion, reply times, sources, WhatsApp taps |
+| Apartments | Listings, photos, blocked dates, WhatsApp booking enquiries with status tracking |
+| Spirits | Brands, trade account approvals, quote requests |
+| Real estate | Listings, owner submissions converted into draft listings |
+| Leads | One inbox for every division with notes, assignment, status and CSV export |
+| Content | Homepage sections, navigation, banners, insights, FAQs, testimonials, legal pages, media library |
+| Branding | Colours and fonts with a contrast check, preview, publish and restore |
+| Emails | Sixteen editable templates with preview, test send and a delivery log |
+| Settings | Company and contact details, social links, WhatsApp booking, spirits notices, search, email inboxes, team, roles, audit log, backups and health checks |
+
+Five roles (Super Admin, Apartments Manager, Spirits Manager, Property
+Manager, Content Editor) can be adjusted, and nobody can give out more access
+than they hold. Every change in the dashboard is recorded in the audit log.
 
 ## Documentation
 
-- `docs/deployment-hostinger.md`: deploying and updating the site on Hostinger
+- `docs/deployment.md`: deploying, updating, backups and restoring
 - `docs/client-content-checklist.md`: content needed from the company before launch
 - `docs/asset-register.md`: the source and licence of every image and video
