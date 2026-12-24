@@ -4,10 +4,13 @@ declare(strict_types=1);
 
 use App\Http\Controllers\Admin\ApartmentController;
 use App\Http\Controllers\Admin\BookingEnquiryController;
+use App\Http\Controllers\Admin\BrandController;
 use App\Http\Controllers\Admin\ContentController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\LeadController;
 use App\Http\Controllers\Admin\MediaController;
+use App\Http\Controllers\Admin\QuoteRequestController;
+use App\Http\Controllers\Admin\TradeAccountController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -58,4 +61,34 @@ Route::middleware('permission:apartments.bookings')->prefix('booking-enquiries')
     Route::get('export', [BookingEnquiryController::class, 'export'])->middleware('permission:leads.export')->name('export');
     Route::get('{booking}', [BookingEnquiryController::class, 'show'])->name('show');
     Route::put('{booking}', [BookingEnquiryController::class, 'update'])->name('update');
+});
+
+Route::get('spirits', [BrandController::class, 'home'])
+    ->middleware('permission:spirits.view|spirits.trade|spirits.quotes')->name('spirits.index');
+
+Route::prefix('spirits/brands')->name('brands.')->group(function (): void {
+    Route::get('/', [BrandController::class, 'index'])->middleware('permission:spirits.view')->name('index');
+    Route::get('{brand}/edit', [BrandController::class, 'edit'])->middleware('permission:spirits.view')->name('edit');
+    Route::middleware('permission:spirits.manage')->group(function (): void {
+        Route::get('create', [BrandController::class, 'create'])->name('create');
+        Route::post('/', [BrandController::class, 'store'])->name('store');
+        Route::put('{brand}', [BrandController::class, 'update'])->name('update');
+    });
+    Route::middleware('permission:spirits.delete')->group(function (): void {
+        Route::delete('{brand}', [BrandController::class, 'destroy'])->name('destroy');
+        Route::post('{id}/restore', [BrandController::class, 'restore'])->whereNumber('id')->name('restore');
+    });
+});
+
+Route::middleware('permission:spirits.trade')->prefix('spirits/trade-accounts')->name('trade.')->group(function (): void {
+    Route::get('/', [TradeAccountController::class, 'index'])->name('index');
+    Route::get('{account}', [TradeAccountController::class, 'show'])->name('show');
+    Route::post('{account}/decision', [TradeAccountController::class, 'decide'])->name('decide');
+    Route::post('{account}/reopen', [TradeAccountController::class, 'reopen'])->name('reopen');
+});
+
+Route::middleware('permission:spirits.quotes')->prefix('spirits/quotes')->name('quotes.')->group(function (): void {
+    Route::get('/', [QuoteRequestController::class, 'index'])->name('index');
+    Route::get('{quote}', [QuoteRequestController::class, 'show'])->name('show');
+    Route::put('{quote}', [QuoteRequestController::class, 'update'])->name('update');
 });
