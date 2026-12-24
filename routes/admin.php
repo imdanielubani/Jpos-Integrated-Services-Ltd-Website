@@ -2,6 +2,8 @@
 
 declare(strict_types=1);
 
+use App\Http\Controllers\Admin\ApartmentController;
+use App\Http\Controllers\Admin\BookingEnquiryController;
 use App\Http\Controllers\Admin\ContentController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\LeadController;
@@ -28,4 +30,32 @@ Route::get('content', ContentController::class)->name('content.index');
 
 Route::middleware('permission:media.manage')->group(function (): void {
     Route::resource('media', MediaController::class)->only(['index', 'store', 'edit', 'update', 'destroy'])->parameters(['media' => 'medium']);
+});
+
+Route::prefix('apartments')->name('apartments.')->group(function (): void {
+    Route::middleware('permission:apartments.view')->group(function (): void {
+        Route::get('/', [ApartmentController::class, 'index'])->name('index');
+        Route::get('{apartment}/edit', [ApartmentController::class, 'edit'])->name('edit');
+    });
+    Route::middleware('permission:apartments.manage')->group(function (): void {
+        Route::get('create', [ApartmentController::class, 'create'])->name('create');
+        Route::post('/', [ApartmentController::class, 'store'])->name('store');
+        Route::put('{apartment}', [ApartmentController::class, 'update'])->name('update');
+        Route::post('reorder', [ApartmentController::class, 'reorder'])->name('reorder');
+    });
+    Route::middleware('permission:apartments.delete')->group(function (): void {
+        Route::delete('{apartment}', [ApartmentController::class, 'destroy'])->name('destroy');
+        Route::post('{id}/restore', [ApartmentController::class, 'restore'])->whereNumber('id')->name('restore');
+    });
+    Route::middleware('permission:apartments.availability')->group(function (): void {
+        Route::post('{apartment}/blocked-dates', [ApartmentController::class, 'block'])->name('block');
+        Route::delete('{apartment}/blocked-dates/{range}', [ApartmentController::class, 'unblock'])->whereNumber('range')->name('unblock');
+    });
+});
+
+Route::middleware('permission:apartments.bookings')->prefix('booking-enquiries')->name('bookings.')->group(function (): void {
+    Route::get('/', [BookingEnquiryController::class, 'index'])->name('index');
+    Route::get('export', [BookingEnquiryController::class, 'export'])->middleware('permission:leads.export')->name('export');
+    Route::get('{booking}', [BookingEnquiryController::class, 'show'])->name('show');
+    Route::put('{booking}', [BookingEnquiryController::class, 'update'])->name('update');
 });
