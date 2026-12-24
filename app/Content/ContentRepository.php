@@ -1,0 +1,101 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Content;
+
+use Illuminate\Support\Collection;
+use Illuminate\Support\Fluent;
+use RuntimeException;
+
+/**
+ * Read-only access to structured website content.
+ *
+ * During the frontend phase records are loaded from PHP data files in
+ * resources/data. In the backend phase each repository is reimplemented
+ * against the database while keeping the same public methods, so views
+ * and controllers do not change.
+ */
+abstract class ContentRepository
+{
+    /** @var Collection<int, Fluent>|null */
+    private ?Collection $records = null;
+
+    /** Name of the data file in resources/data, without extension. */
+    abstract protected function source(): string;
+
+    /**
+     * @return Collection<int, Fluent>
+     */
+    public function all(): Collection
+    {
+        return $this->records ??= $this->load();
+    }
+
+    public function find(string $slug): ?Fluent
+    {
+        return $this->all()->first(fn (Fluent $record): bool => $record->slug === $slug);
+    }
+
+    public function findOrFail(string $slug): Fluent
+    {
+        $record = $this->find($slug);
+
+        abort_if($record === null, 404);
+
+        return $record;
+    }
+
+    /**
+     * @return Collection<int, Fluent>
+     */
+    public function featured(int $limit = 3): Collection
+    {
+        return $this->all()
+            ->filter(fn (Fluent $record): bool => (bool) $record->featured)
+            ->take($limit)
+            ->values();
+    }
+
+    /**
+     * Records related to the given one, excluding itself.
+     *
+     * @return Collection<int, Fluent>
+     */
+    public function related(Fluent $record, int $limit = 3): Collection
+    {
+        return $this->all()
+            ->reject(fn (Fluent $other): bool => $other->slug === $record->slug)
+            ->sortByDesc(fn (Fluent $other): int => $this->relatedness($record, $other))
+            ->take($limit)
+            ->values();
+    }
+
+    /** Higher scores are shown first in related listings. */
+    protected function relatedness(Fluent $record, Fluent $other): int
+    {
+        return 0;
+    }
+
+    /**
+     * @return Collection<int, Fluent>
+     */
+    private function load(): Collection
+    {
+        $path = resource_path('data/'.$this->source().'.php');
+
+        if (! is_file($path)) {
+            throw new RuntimeException("Content source [{$this->source()}] was not found.");
+        }
+
+        $rows = require $path;
+
+        if (! is_array($rows)) {
+            throw new RuntimeException("Content source [{$this->source()}] must return an array.");
+        }
+
+        return collect($rows)
+            ->map(fn (array $row): Fluent => new Fluent($row))
+            ->values();
+    }
+}
