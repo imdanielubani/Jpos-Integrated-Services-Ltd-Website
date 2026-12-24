@@ -1,0 +1,172 @@
+{
+ "living-room-grey-lounge": {
+  "w": 3024,
+  "h": 3309,
+  "sizes": [
+   480,
+   800,
+   1200,
+   1800
+  ]
+ },
+ "living-room-media-wall": {
+  "w": 3742,
+  "h": 4096,
+  "sizes": [
+   480,
+   800,
+   1200,
+   1800
+  ]
+ },
+ "kitchen-gloss": {
+  "w": 3024,
+  "h": 3309,
+  "sizes": [
+   480,
+   800,
+   1200,
+   1800
+  ]
+ },
+ "bedroom-glass-ensuite": {
+  "w": 3742,
+  "h": 4096,
+  "sizes": [
+   480,
+   800,
+   1200,
+   1800
+  ]
+ },
+ "bedroom-sculpted-headboard": {
+  "w": 3024,
+  "h": 3309,
+  "sizes": [
+   480,
+   800,
+   1200,
+   1800
+  ]
+ },
+ "bedroom-slatted-headboard": {
+  "w": 3024,
+  "h": 3309,
+  "sizes": [
+   480,
+   800,
+   1200,
+   1800
+  ]
+ },
+ "living-room-green-lounge": {
+  "w": 3024,
+  "h": 3309,
+  "sizes": [
+   480,
+   800,
+   1200,
+   1800
+  ]
+ },
+ "living-room-green-media-wall": {
+  "w": 3024,
+  "h": 3309,
+  "sizes": [
+   480,
+   800,
+   1200,
+   1800
+  ]
+ },
+ "dining-nook": {
+  "w": 3024,
+  "h": 3309,
+  "sizes": [
+   480,
+   800,
+   1200,
+   1800
+  ]
+ },
+ "bedroom-burgundy-suite": {
+  "w": 3742,
+  "h": 4096,
+  "sizes": [
+   480,
+   800,
+   1200,
+   1800
+  ]
+ },
+ "stair-landing-skylight": {
+  "w": 3024,
+  "h": 3309,
+  "sizes": [
+   480,
+   800,
+   1200,
+   1800
+  ]
+ },
+ "upper-lounge-skylight": {
+  "w": 3024,
+  "h": 3309,
+  "sizes": [
+   480,
+   800,
+   1200,
+   1800
+  ]
+ },
+ "hallway-wardrobe": {
+  "w": 3024,
+  "h": 3309,
+  "sizes": [
+   480,
+   800,
+   1200,
+   1800
+  ]
+ },
+ "bathroom-walk-in-shower": {
+  "w": 3024,
+  "h": 3309,
+  "sizes": [
+   480,
+   800,
+   1200,
+   1800
+  ]
+ },
+ "hero-grey-lounge-wide": {
+  "w": 3024,
+  "h": 1701,
+  "sizes": [
+   800,
+   1280,
+   1920,
+   2560
+  ]
+ },
+ "band-green-lounge-wide": {
+  "w": 3024,
+  "h": 1701,
+  "sizes": [
+   800,
+   1280,
+   1920,
+   2560
+  ]
+ },
+ "band-skylight-wide": {
+  "w": 3024,
+  "h": 1296,
+  "sizes": [
+   800,
+   1280,
+   1920,
+   2560
+  ]
+ }
+}

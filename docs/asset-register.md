@@ -1,0 +1,55 @@
+# Asset register
+
+Every image, font and brand file used on the website, where it came from and how it may be used.
+Update this register whenever an asset is added, replaced or removed.
+
+## Brand
+
+| Asset | Path | Source | Notes |
+|---|---|---|---|
+| Logo (inline SVG) | `resources/views/components/brand/logo.blade.php` | Vector recreation of the official logo shown on the company Instagram account (@jpos_apartments) | Geometry traced from the flat brown-on-cream version. Colour follows the surrounding text colour: brass on dark surfaces, cask brown on light. **Replace with the original vector file once supplied.** |
+| Logo renders | `public/images/branding/logo-on-dark.png`, `logo-on-light.png` | Rendered from the vector above | 2400px wide, for documents and partners |
+| App icon | `public/images/branding/icon-512.png`, `public/apple-touch-icon.png`, `public/favicon.ico`, `public/favicon.svg` | Rendered from the wordmark | Brass on ink |
+| Social sharing image | `public/images/branding/og-default.jpg` | Logo over company photograph `hero-grey-lounge-wide` | 1200 × 630 |
+
+## Photography — serviced apartments
+
+All apartment photographs are company-owned images published by Jpos Integrated Services on Instagram
+(post of 4 December 2026, location tagged Abuja, Nigeria). Originals are stored outside the repository.
+Derivatives are WebP at 480, 800, 1200 and 1800px wide (wide crops at 800, 1280, 1920 and 2560px).
+
+| File stem | Subject |
+|---|---|
+| `living-room-grey-lounge` | Living room with grey modular sofa, lounge chair and gold artwork |
+| `living-room-media-wall` | Living room with media wall and display shelving |
+| `kitchen-gloss` | Fitted kitchen with gloss cabinetry and integrated appliances |
+| `bedroom-glass-ensuite` | Bedroom with glass-walled en-suite shower |
+| `bedroom-sculpted-headboard` | Bedroom with sculpted upholstered headboard |
+| `bedroom-slatted-headboard` | Bedroom with lit timber-slat headboard wall |
+| `bedroom-burgundy-suite` | Bedroom with burgundy upholstered bed |
+| `living-room-green-lounge` | Lounge with green modular sofa and staircase |
+| `living-room-green-media-wall` | Lounge with media wall and pendant lighting |
+| `dining-nook` | Dining table and kitchenette counter |
+| `stair-landing-skylight` | Stair landing with illuminated tree ceiling |
+| `upper-lounge-skylight` | Upper lounge with illuminated tree ceiling and game table |
+| `hallway-wardrobe` | Hallway with lit wardrobe and media unit |
+| `bathroom-walk-in-shower` | Bathroom with walk-in glass shower |
+| `hero-grey-lounge-wide` | 16:9 crop of `living-room-grey-lounge` for the homepage hero |
+| `band-green-lounge-wide` | 16:9 crop of `living-room-green-media-wall` |
+| `band-skylight-wide` | 21:9 crop of `upper-lounge-skylight` |
+
+Photographs of guests and events published on the same account are **not** used on the website.
+
+## Photography — real estate and spirits
+
+No company photographs of property listings or spirits products have been supplied yet.
+Until they are, these sections use typographic and architectural treatments rather than
+third-party photography, so that no image misrepresents a real listing or product.
+See `docs/client-content-checklist.md`.
+
+## Fonts
+
+| Font | Files | Licence |
+|---|---|---|
+| Fraunces 500, 500 italic, 600 | `public/fonts/fraunces-*.woff2` | SIL Open Font License 1.1 (`public/fonts/LICENSE-Fraunces.txt`) |
+| Inter 400, 500, 600 | `public/fonts/inter-*.woff2` | SIL Open Font License 1.1 (`public/fonts/LICENSE-Inter.txt`) |
