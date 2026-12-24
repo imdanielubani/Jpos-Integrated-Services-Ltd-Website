@@ -1,0 +1,46 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Tests\Feature;
+
+use App\Content\ApartmentRepository;
+use PHPUnit\Framework\Attributes\Test;
+use Tests\TestCase;
+
+final class HomePageTest extends TestCase
+{
+    #[Test]
+    public function it_shows_the_hero_search_and_divisions(): void
+    {
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('Serviced apartments, curated for the way you stay.')
+            ->assertSee('action="'.route('apartments.index').'"', false)
+            ->assertSee('name="checkin"', false)
+            ->assertSee('name="guests"', false)
+            ->assertSee(route('spirits.index'))
+            ->assertSee(route('real-estate.index'));
+    }
+
+    #[Test]
+    public function it_lists_three_featured_apartments_with_the_booking_incentive(): void
+    {
+        $featured = app(ApartmentRepository::class)->featured();
+
+        $this->assertCount(3, $featured);
+
+        $response = $this->get('/')->assertOk()
+            ->assertSee(config('jpos.apartments.direct_booking_incentive'));
+
+        foreach ($featured as $apartment) {
+            $response->assertSee($apartment->name)->assertSee(route('apartments.show', $apartment->slug));
+        }
+    }
+
+    #[Test]
+    public function sample_listings_are_labelled(): void
+    {
+        $this->get('/')->assertOk()->assertSee('Sample listing');
+    }
+}
