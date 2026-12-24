@@ -22,6 +22,7 @@ use App\Http\Controllers\Admin\QuoteRequestController;
 use App\Http\Controllers\Admin\SettingsController;
 use App\Http\Controllers\Admin\TestimonialController;
 use App\Http\Controllers\Admin\TradeAccountController;
+use App\Http\Controllers\Admin\UserController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -197,4 +198,13 @@ Route::prefix('settings')->name('settings.')->group(function (): void {
     Route::get('{group}', [SettingsController::class, 'edit'])->name('edit');
     Route::put('{group}', [SettingsController::class, 'update'])->name('update');
     Route::post('{group}/restore/{revision}', [SettingsController::class, 'restore'])->name('restore');
+});
+
+Route::middleware('permission:users.manage')->prefix('settings/team')->name('users.')->group(function (): void {
+    Route::get('/', [UserController::class, 'index'])->name('index');
+    Route::post('/', [UserController::class, 'store'])->middleware('throttle:10,1')->name('store');
+    Route::put('{user}', [UserController::class, 'update'])->name('update');
+    Route::post('{user}/deactivate', [UserController::class, 'deactivate'])->name('deactivate');
+    Route::post('{user}/reactivate', [UserController::class, 'reactivate'])->name('reactivate');
+    Route::post('{user}/invitation', [UserController::class, 'resend'])->middleware('throttle:10,1')->name('resend');
 });
