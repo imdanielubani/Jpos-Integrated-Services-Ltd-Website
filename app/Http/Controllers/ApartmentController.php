@@ -41,7 +41,7 @@ final class ApartmentController extends Controller
 
         return view('pages.apartments.show', [
             'seo' => (new Seo(
-                title: "{$apartment->name}, {$apartment->area}, {$apartment->city}",
+                title: $apartment->area === $apartment->city ? "{$apartment->name}, {$apartment->city}" : "{$apartment->name}, {$apartment->area}, {$apartment->city}",
                 description: $apartment->summary,
                 canonical: route('apartments.show', $apartment->slug),
                 image: ResponsiveImage::make($apartment->photos[0]['src'])->url(1200),
@@ -49,6 +49,10 @@ final class ApartmentController extends Controller
             'apartment' => $apartment,
             'search' => $search,
             'related' => $this->apartments->related($apartment),
+            'blocked' => array_map(fn (array $range): array => [
+                'from' => $range['from']->format('Y-m-d'),
+                'to' => $range['to']->format('Y-m-d'),
+            ], $this->apartments->blockedRanges($apartment)),
         ]);
     }
 }

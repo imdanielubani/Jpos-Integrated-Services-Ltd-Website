@@ -32,7 +32,7 @@ return [
         'description' => [
             'Arrive to a lounge that rises the full height of the home, anchored by a deep green modular sofa, original artwork and a feature pendant that sets the tone for the evening.',
             'Upstairs, an illuminated canopy ceiling turns the landing into a quiet second living space with a games table. Both bedrooms are finished with warm feature lighting and blackout curtains for proper rest.',
-            'Power is backed up a24/7, WiFi is fast enough for video calls, and smart TVs come ready with Netflix.',
+            'Power is backed up 24/7, WiFi is fast enough for video calls, and smart TVs come ready with Netflix.',
         ],
         'bedrooms' => 2,
         'bathrooms' => 2,
@@ -44,11 +44,11 @@ return [
         'unavailable' => [['from' => '+12 days', 'to' => '+15 days'], ['from' => '+30 days', 'to' => '+34 days']],
         'photos' => [
             $photo('living-room-green-lounge', 'Full height lounge with a green modular sofa, abstract artwork and a geometric pendant light'),
-            $photo('living-room-green-media-wall', 'Lounge seating facing a dark timber media wall with a wall-mounted television'),
+            $photo('living-room-green-media-wall', 'Lounge seating facing a dark timber media wall with a wall mounted television'),
             $photo('upper-lounge-skylight', 'Upper lounge beneath an illuminated canopy ceiling, with a games table and glass balustrade'),
             $photo('stair-landing-skylight', 'Stair landing with sculpted wall panels and a tall indoor plant'),
             $photo('bedroom-slatted-headboard', 'Bedroom with a lit timber slat headboard wall and crisp white bedding'),
-            $photo('bedroom-sculpted-headboard', 'Bedroom with a sculpted upholstered headboard, pendant lamp and full-height curtains'),
+            $photo('bedroom-sculpted-headboard', 'Bedroom with a sculpted upholstered headboard, pendant lamp and full height curtains'),
         ],
     ],
     [
@@ -78,7 +78,7 @@ return [
             $photo('living-room-media-wall', 'Living room with a stone effect media wall, display shelving and soft grey seating'),
             $photo('kitchen-gloss', 'Fitted kitchen with gloss white cabinetry, black stone splashback and integrated appliances'),
             $photo('bedroom-glass-ensuite', 'Bedroom opening onto a glass walled en suite shower'),
-            $photo('bathroom-walk in-shower', 'Bathroom with a walk in glass shower, vessel basin and timber vanity'),
+            $photo('bathroom-walk-in-shower', 'Bathroom with a walk in glass shower, vessel basin and timber vanity'),
             $photo('bedroom-burgundy-suite', 'Guest bedroom with a burgundy upholstered bed and warm wall panelling'),
         ],
     ],
@@ -107,7 +107,7 @@ return [
             $photo('bedroom-burgundy-suite', 'Bedroom with a burgundy upholstered bed, white bedding and warm wall panelling'),
             $photo('dining-nook', 'Dining nook with a round black table, rattan chairs and a kitchenette counter'),
             $photo('hallway-wardrobe', 'Hallway with a lit wardrobe, timber media unit and glass shower beyond'),
-            $photo('bathroom-walk in-shower', 'Bathroom with a walk in glass shower and vessel basin'),
+            $photo('bathroom-walk-in-shower', 'Bathroom with a walk in glass shower and vessel basin'),
         ],
     ],
 ];

@@ -101,7 +101,7 @@ return [
         'abv' => 40,
         'sizes' => ['700 ml'],
         'origin' => 'Amatitán, Jalisco, Mexico',
-        'story' => 'Made from 100% blue Weber agave in the Amatitán valley and aged for at least 18 months in ex bourbon American oak. A sipping tequila with real weight, finished in the house’s hand-crafted leather-wrapped bottle.',
+        'story' => 'Made from 100% blue Weber agave in the Amatitán valley and aged for at least 18 months in ex bourbon American oak. A sipping tequila with real weight, finished in the house’s handcrafted leather wrapped bottle.',
         'tasting_notes' => 'Deep and soft, with oak, caramel and vanilla over cooked agave.',
         'serving' => ['Neat, slightly cool, in a tasting glass', 'As a sipping alternative to aged brown spirits'],
         'awards' => [],
@@ -161,7 +161,7 @@ return [
         'awards' => [],
         'trade_use' => 'Whiskey lists and cocktail bars looking for a distinctive Irish pour.',
         'sort_order' => 8,
-        'source' => 'https://www.teelingwhiskey.com/teeling-whiskeys/small-batch-whiskey/',
+        'source' => 'https://www.teelingwhiskey.com/teeling-whiskeys/small batch-whiskey/',
     ],
     [
         'slug' => 'xiaman-mezcal',
