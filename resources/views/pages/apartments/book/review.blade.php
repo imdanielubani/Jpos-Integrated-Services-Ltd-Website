@@ -1,4 +1,4 @@
-<x-layouts.app :seo="$seo" :page="'Booking review: '.$apartment->name" :motion="false">
+<x-layouts.app :seo="$seo" :page="'Booking review: '.$apartment->name">
     <div class="bg-cream pb-24">
         @include('pages.apartments.book._layout-top', [
             'step' => 3, 'heading' => 'Review your request',
@@ -6,7 +6,7 @@
             'backLabel' => 'Edit your details',
         ])
 
-        <div class="container-site mt-10 grid gap-12 lg:grid-cols-12 lg:gap-10">
+        <div class="container-site mt-14 grid gap-12 lg:grid-cols-12 lg:gap-10">
             <div class="lg:col-span-7">
                 <section class="rounded-md bg-white p-6 ring-1 ring-border sm:p-8" aria-labelledby="guest-title">
                     <h2 id="guest-title" class="text-heading">Guest details</h2>

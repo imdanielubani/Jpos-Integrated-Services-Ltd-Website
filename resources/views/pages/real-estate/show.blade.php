@@ -11,28 +11,29 @@
 
 <x-layouts.app :seo="$seo" :page="$property->title">
     <article>
-        <section class="bg-cream pt-28 pb-12 lg:pt-36" aria-labelledby="property-title">
-            <div class="container-site">
-                <x-ui.breadcrumbs class="mb-6" :items="[
-                    ['label' => 'Real estate', 'url' => route('real-estate.index')],
-                    ['label' => 'Listings', 'url' => route('real-estate.listings')],
-                    ['label' => $property->title, 'url' => null],
-                ]" />
-                <div class="mb-8 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
-                    <div>
-                        <p class="eyebrow flex items-center gap-2 text-brass-dark"><x-ui.icon name="map-pin" :size="14" /> {{ $property->area ? "{$property->area}, {$property->city}" : $property->city }}</p>
-                        <h1 id="property-title" class="mt-3 text-display">{{ $property->title }}</h1>
-                    </div>
-                    <p class="font-display text-title">
-                        {{ $property->price ? \App\Support\Money::naira($property->price) : 'Price on request' }}
-                        @if ($property->price && $property->price_period)<span class="font-sans text-base text-ink/70">/ {{ $property->price_period }}</span>@endif
-                    </p>
-                </div>
-                @if ($property->photos)
+        <x-sections.page-header title-id="property-title"
+            :eyebrow="$property->area ? $property->area.', '.$property->city : $property->city"
+            :title="$property->title" :image="$property->photos[0]['src'] ?? 'real-estate/for-sale-abuja-tower'"
+            :breadcrumbs="[
+                ['label' => 'Real estate', 'url' => route('real-estate.index')],
+                ['label' => 'Listings', 'url' => route('real-estate.listings')],
+                ['label' => $property->title, 'url' => null],
+            ]">
+            <p class="mt-10 font-display text-title lg:mt-14" data-reveal>
+                {{ $property->price ? \App\Support\Money::naira($property->price) : 'Price on request' }}
+                @if ($property->price && $property->price_period)<span class="font-sans text-base text-cream/70">/ {{ $property->price_period }}</span>@endif
+            </p>
+        </x-sections.page-header>
+
+        @if ($property->photos)
+            <section class="bg-cream pt-12 pb-12 lg:pt-16" aria-label="Photos of {{ $property->title }}">
+                <div class="container-site">
                     @include('partials.gallery', ['photos' => $property->photos, 'label' => $property->title])
-                @endif
-            </div>
-        </section>
+                </div>
+            </section>
+        @else
+            <div class="bg-cream pt-12 lg:pt-16"></div>
+        @endif
 
         <section class="bg-cream pb-24 lg:pb-32">
             <div class="container-site grid gap-14 lg:grid-cols-12 lg:gap-10">

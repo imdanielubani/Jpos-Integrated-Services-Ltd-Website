@@ -1,11 +1,11 @@
-<x-layouts.app :seo="$seo" :page="'Booking: '.$apartment->name" :motion="false">
+<x-layouts.app :seo="$seo" :page="'Booking: '.$apartment->name">
     <div class="bg-cream pb-24">
         @include('pages.apartments.book._layout-top', [
             'step' => 2, 'heading' => 'Your details',
             'back' => route('apartments.show', ['slug' => $apartment->slug, ...$search->toQuery()]), 'backLabel' => 'Back to the apartment',
         ])
 
-        <div class="container-site mt-10 grid gap-12 lg:grid-cols-12 lg:gap-10">
+        <div class="container-site mt-14 grid gap-12 lg:grid-cols-12 lg:gap-10">
             <form method="POST" action="{{ route('apartments.book.store', $apartment->slug) }}" class="relative lg:col-span-7" novalidate>
                 @csrf
                 <x-forms.honeypot />

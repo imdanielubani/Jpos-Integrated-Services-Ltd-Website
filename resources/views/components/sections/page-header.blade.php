@@ -5,6 +5,7 @@
     'breadcrumbs' => [],
     'tone' => 'dark',    // dark (ink) or light (cream)
     'image' => null,     // optional background image stem from public/images
+    'titleId' => 'page-title',
 ])
 
 <div class="bg-cream px-2 pt-2 sm:px-3 sm:pt-3">
@@ -12,7 +13,7 @@
     'relative isolate overflow-hidden rounded-frame',
     'bg-ink text-cream grain' => $tone === 'dark',
     'bg-white text-ink ring-1 ring-border' => $tone === 'light',
-]) @if ($tone === 'dark') data-surface="dark" @endif aria-labelledby="page-title">
+]) @if ($tone === 'dark') data-surface="dark" @endif aria-labelledby="{{ $titleId }}">
     @if ($image)
         <div class="absolute inset-0" aria-hidden="true">
             <x-ui.picture :src="$image" alt="" sizes="100vw" class="h-full w-full object-cover opacity-35" loading="eager" fetchpriority="high" />
@@ -30,7 +31,7 @@
                 @if ($eyebrow)
                     <p @class(['eyebrow mb-5', 'text-brass' => $tone === 'dark', 'text-brass-dark' => $tone === 'light']) data-reveal>{{ $eyebrow }}</p>
                 @endif
-                <h1 id="page-title" class="text-display" data-reveal="lines">{{ $title }}</h1>
+                <h1 id="{{ $titleId }}" class="text-display" data-reveal="lines">{{ $title }}</h1>
             </div>
             @if ($intro)
                 <p @class([

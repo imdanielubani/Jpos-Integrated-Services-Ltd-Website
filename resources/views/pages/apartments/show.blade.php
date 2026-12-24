@@ -1,32 +1,27 @@
 <x-layouts.app :seo="$seo" :page="$apartment->name">
     <article>
-        <section class="bg-cream pt-28 pb-12 lg:pt-36" aria-labelledby="apartment-title">
+        <x-sections.page-header title-id="apartment-title"
+            :eyebrow="$apartment->area === $apartment->city ? $apartment->city : $apartment->area.', '.$apartment->city"
+            :title="$apartment->name" :image="$apartment->photos[0]['src'] ?? null"
+            :breadcrumbs="[
+                ['label' => 'Apartments', 'url' => route('apartments.index', $search->toQuery())],
+                ['label' => $apartment->name, 'url' => null],
+            ]">
+            <ul class="mt-10 flex flex-wrap gap-x-8 gap-y-3 text-sm text-cream/85 lg:mt-14" data-reveal>
+                @if ($apartment->bedrooms)
+                    <li class="flex items-center gap-2"><x-ui.icon name="bed" :size="18" class="text-brass" /> {{ $apartment->bedrooms }} {{ \Illuminate\Support\Str::plural('bedroom', $apartment->bedrooms) }}</li>
+                @endif
+                @if ($apartment->bathrooms)
+                    <li class="flex items-center gap-2"><x-ui.icon name="bath" :size="18" class="text-brass" /> {{ $apartment->bathrooms }} {{ \Illuminate\Support\Str::plural('bathroom', $apartment->bathrooms) }}</li>
+                @endif
+                @if ($apartment->max_guests)
+                    <li class="flex items-center gap-2"><x-ui.icon name="users" :size="18" class="text-brass" /> Up to {{ $apartment->max_guests }} guests</li>
+                @endif
+            </ul>
+        </x-sections.page-header>
+
+        <section class="bg-cream pt-12 pb-12 lg:pt-16" aria-label="Photos of {{ $apartment->name }}">
             <div class="container-site">
-                <x-ui.breadcrumbs class="mb-6" :items="[
-                    ['label' => 'Apartments', 'url' => route('apartments.index', $search->toQuery())],
-                    ['label' => $apartment->name, 'url' => null],
-                ]" />
-
-                <div class="mb-8 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
-                    <div>
-                        <p class="eyebrow flex items-center gap-2 text-brass-dark">
-                            <x-ui.icon name="map-pin" :size="14" /> {{ $apartment->area === $apartment->city ? $apartment->city : "{$apartment->area}, {$apartment->city}" }}
-                        </p>
-                        <h1 id="apartment-title" class="mt-3 text-display">{{ $apartment->name }}</h1>
-                    </div>
-                    <ul class="flex flex-wrap gap-x-6 gap-y-2 text-sm text-ink/80">
-                        @if ($apartment->bedrooms)
-                            <li class="flex items-center gap-2"><x-ui.icon name="bed" :size="18" class="text-brass-dark" /> {{ $apartment->bedrooms }} {{ \Illuminate\Support\Str::plural('bedroom', $apartment->bedrooms) }}</li>
-                        @endif
-                        @if ($apartment->bathrooms)
-                            <li class="flex items-center gap-2"><x-ui.icon name="bath" :size="18" class="text-brass-dark" /> {{ $apartment->bathrooms }} {{ \Illuminate\Support\Str::plural('bathroom', $apartment->bathrooms) }}</li>
-                        @endif
-                        @if ($apartment->max_guests)
-                            <li class="flex items-center gap-2"><x-ui.icon name="users" :size="18" class="text-brass-dark" /> Up to {{ $apartment->max_guests }} guests</li>
-                        @endif
-                    </ul>
-                </div>
-
                 @include('partials.gallery', ['photos' => $apartment->photos, 'label' => $apartment->name])
             </div>
         </section>
