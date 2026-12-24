@@ -100,6 +100,8 @@ return [
 
     'admin' => [
         'path' => trim((string) env('JPOS_ADMIN_PATH'), '/'),
+        // Dates and times in the dashboard are shown in Nigerian time.
+        'timezone' => 'Africa/Lagos',
     ],
 
     'cookie_consent' => [
