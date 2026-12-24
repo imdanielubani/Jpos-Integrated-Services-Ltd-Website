@@ -106,6 +106,8 @@ return [
         'require_two_factor' => (bool) env('JPOS_REQUIRE_TWO_FACTOR', false),
     ],
 
+    'queue_from_scheduler' => (bool) env('JPOS_QUEUE_FROM_SCHEDULER', true),
+
     'backups' => [
         // How many backups to keep in private storage; older ones are removed.
         'keep' => (int) env('JPOS_BACKUPS_KEEP', 14),
