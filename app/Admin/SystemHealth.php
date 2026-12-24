@@ -27,6 +27,7 @@ final class SystemHealth
                 is_link(public_path('storage')) ? 'Writable and linked.' : 'Run php artisan storage:link.'),
             $this->check('Email sending', ! in_array(config('mail.default'), ['log', 'array'], true),
                 in_array(config('mail.default'), ['log', 'array'], true) ? 'Emails are only written to the log file.' : 'Sending with '.config('mail.default').'.'),
+            $this->senderCheck(),
             $this->check('Queue', config('queue.default') !== 'sync', config('queue.default') === 'sync' ? 'Emails send during the request.' : 'Using the '.config('queue.default').' queue.'),
             $this->check('Scheduler', $lastRun > now()->getTimestamp() - self::SCHEDULER_STALE_SECONDS,
                 $lastRun ? 'Last ran '.now()->setTimestamp($lastRun)->diffForHumans().'.' : 'Has not run. Add the cron entry from the deployment guide.'),
@@ -46,6 +47,20 @@ final class SystemHealth
             'Timezone' => (string) config('app.timezone'),
             'Free disk space' => $free === false ? 'Unknown' : number_format($free / 1_073_741_824, 1).' GB',
         ];
+    }
+
+    /** StackMail, like most mail hosts, only sends as the mailbox that signed in. */
+    private function senderCheck(): array
+    {
+        $username = (string) config('mail.mailers.smtp.username');
+        $from = (string) config('mail.from.address');
+        if (config('mail.default') !== 'smtp' || ! str_contains($username, '@')) {
+            return $this->check('Sender address', $from !== '' && $from !== 'hello@example.com', $from !== '' ? 'Emails come from '.$from.'.' : 'Set MAIL_FROM_ADDRESS.');
+        }
+
+        return $this->check('Sender address', strcasecmp($username, $from) === 0, strcasecmp($username, $from) === 0
+            ? 'Emails come from '.$from.', the mailbox that signs in.'
+            : 'MAIL_FROM_ADDRESS should be '.$username.', the mailbox that signs in.');
     }
 
     private function databaseWorks(): bool

@@ -15,7 +15,7 @@ with HostBeak support before starting.
 | Database | One MySQL or MariaDB database and user |
 | SSH | Shell access, with `composer` available or installable |
 | Cron | A cron job that can run every minute |
-| Email | SMTP host, port, username and password for a company mailbox |
+| Email | A mailbox on the company domain and its password (see section 5) |
 | SSL | A certificate for the domain, with HTTPS forced |
 | Document root | The ability to point the domain at a folder, or to replace `public_html` with a link |
 
@@ -85,12 +85,12 @@ QUEUE_CONNECTION=database
 CACHE_STORE=file
 
 MAIL_MAILER=smtp
-MAIL_SCHEME=smtps            # or leave null for STARTTLS on port 587
-MAIL_HOST=...
+MAIL_SCHEME=smtps
+MAIL_HOST=smtp.stackmail.com
 MAIL_PORT=465
-MAIL_USERNAME=...
-MAIL_PASSWORD=...
-MAIL_FROM_ADDRESS=...        # a mailbox on the company domain
+MAIL_USERNAME=info@jposintegrated.com
+MAIL_PASSWORD=...            # the mailbox password
+MAIL_FROM_ADDRESS="info@jposintegrated.com"
 
 JPOS_ADMIN_PATH=...          # long and unguessable, see below
 JPOS_REQUIRE_TWO_FACTOR=false
@@ -105,6 +105,16 @@ php -r "echo 'office-'.bin2hex(random_bytes(6)), PHP_EOL;"
 
 Share it only with the team. The dashboard is not linked from the website,
 and its pages tell search engines not to index them.
+
+The company's email at HostBeak runs on StackMail (the domain's MX record is
+`mx.stackmail.com`). Its outgoing server is `smtp.stackmail.com`, port 465
+with SSL, or port 587 with `MAIL_SCHEME=smtp` for STARTTLS. The username is the
+full mailbox address, and `MAIL_FROM_ADDRESS` must be that same mailbox:
+StackMail only sends as the mailbox that signed in. Use the dashboard's reply
+to address if replies should go to another inbox. A mailbox can send up to
+8,000 emails a day. The domain's SPF record already allows StackMail; turn on
+DKIM for the domain in the HostBeak control panel as well, so emails are less
+likely to land in spam.
 
 The SMTP password lives only in `.env`. The dashboard never stores it; the
 sender name, reply address and the inbox for each division are set in
