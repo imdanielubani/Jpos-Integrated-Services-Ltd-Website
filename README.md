@@ -75,4 +75,5 @@ than they hold. Every change in the dashboard is recorded in the audit log.
 
 - `docs/deployment.md`: deploying, updating, backups and restoring
 - `docs/client-content-checklist.md`: content needed from the company before launch
+- `docs/security.md`: how accounts and data are protected, and the limits that remain
 - `docs/asset-register.md`: the source and licence of every image and video
