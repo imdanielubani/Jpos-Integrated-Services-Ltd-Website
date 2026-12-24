@@ -26,7 +26,7 @@
                     <a href="{{ \App\Support\WhatsApp::link('Home') }}" target="_blank" rel="noopener" class="link-underline -my-2 inline-block py-2 font-semibold text-ink">WhatsApp</a>
                     or call <a href="tel:{{ preg_replace('/\s+/', '', config('jpos.contact.phone_primary')) }}" class="link-underline -my-2 inline-block py-2 font-semibold text-ink">{{ config('jpos.contact.phone_primary') }}</a>.
                 </p>
-                <a href="{{ route('apartments.index') }}" class="btn-outline shrink-0">View all apartments <x-ui.icon name="arrow-right" :size="16" /></a>
+                <a href="{{ route('apartments.index') }}" class="btn-outline shrink-0">{{ $text['button'] }} <x-ui.icon name="arrow-right" :size="16" /></a>
             </div>
         </div>
     </section>

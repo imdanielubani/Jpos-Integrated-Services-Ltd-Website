@@ -46,12 +46,11 @@ describe('photo list', () => {
     });
 
     it('adds, reorders and removes without passing the limit', () => {
-        const list = photoList({ library, max: 1 });
+        const list = photoList({ library, max: 2 });
         list.add(library[0]);
         list.add(library[1]);
-        expect(list.photos).toHaveLength(1);
-        list.max = 5;
-        list.add(library[1]);
+        list.add(library[0]);
+        expect(list.photos).toHaveLength(2);
         list.up(1);
         expect(list.photos.map((p) => p.src)).toEqual(['media/2', 'media/1']);
         list.remove(0);

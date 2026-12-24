@@ -1,13 +1,14 @@
+@php($c = \App\Content\PageContent::for('real-estate.index'))
 <x-layouts.app :seo="$seo" page="Real estate">
     <x-sections.page-header
-        eyebrow="Jpos Real Estate"
-        title="Property in Abuja, handled with care from first viewing to final key."
-        intro="Homes, land and commercial space to buy or rent, and a straightforward way for owners to list with us."
-        :image="\App\Content\Banners::headerImage('real_estate_header', 'real-estate/band-aerial-neighbourhood')"
+        :eyebrow="$c['header']['eyebrow']"
+        :title="$c['header']['title']"
+        :intro="$c['header']['intro']"
+        :image="\App\Content\Banners::headerImage('real_estate_header', $c['header']['image']['src'])"
         :breadcrumbs="[['label' => 'Real estate', 'url' => null]]">
         <div class="mt-10 flex flex-wrap gap-3" data-reveal>
-            <a href="{{ route('real-estate.listings') }}" class="header-cta inline-flex"><span>Browse listings</span><span class="header-cta-tile" aria-hidden="true"><x-ui.icon name="arrow-right" :size="16" /></span></a>
-            <a href="{{ route('real-estate.list') }}" class="btn-outline-light min-h-14">List your property</a>
+            <a href="{{ route('real-estate.listings') }}" class="header-cta inline-flex"><span>{{ $c['header']['primary_button'] }}</span><span class="header-cta-tile" aria-hidden="true"><x-ui.icon name="arrow-right" :size="16" /></span></a>
+            <a href="{{ route('real-estate.list') }}" class="btn-outline-light min-h-14">{{ $c['header']['secondary_button'] }}</a>
         </div>
     </x-sections.page-header>
 
@@ -19,16 +20,13 @@
             <div class="container-site section-y">
                 <div class="grid-site gap-y-8">
                     <div class="col-span-full lg:col-span-5">
-                        <p class="eyebrow text-brass" data-reveal>How we work</p>
-                        <h2 id="process-title" class="mt-5 text-title" data-reveal="lines">Clear steps, honest answers.</h2>
+                        <p class="eyebrow text-brass" data-reveal>{{ $c['process']['eyebrow'] }}</p>
+                        <h2 id="process-title" class="mt-5 text-title" data-reveal="lines">{{ $c['process']['title'] }}</h2>
                     </div>
                     <ol class="col-span-full grid gap-px overflow-hidden rounded-md bg-cream/10 sm:grid-cols-2 lg:col-span-7" data-stagger="0.08">
-                        @foreach ([
-                            ['title' => 'Tell us what you need', 'text' => 'Budget, location, size and timing, for buying, renting or investing.'],
-                            ['title' => 'We shortlist and arrange viewings', 'text' => 'Only properties that fit your brief, with viewings at times that suit you.'],
-                            ['title' => 'Documents before decisions', 'text' => 'Title documents and terms are shared for you and your lawyer to review.'],
-                            ['title' => 'We stay with you to completion', 'text' => 'From offer to handover, one team keeps the process moving.'],
-                        ] as $i => $step)
+                        @foreach (range(1, 4) as $n)
+                            @php($i = $n - 1)
+                            @php($step = ['title' => $c['process']["item{$n}_title"], 'text' => $c['process']["item{$n}_text"]])
                             <li class="bg-ink p-7" data-reveal-item>
                                 <span class="font-display text-3xl text-brass tabular-nums">{{ str_pad((string) ($i + 1), 2, '0', STR_PAD_LEFT) }}</span>
                                 <p class="mt-5 font-display text-xl">{{ $step['title'] }}</p>

@@ -13,6 +13,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <script nonce="{{ \Illuminate\Support\Facades\Vite::cspNonce() }}">document.documentElement.classList.replace('no-js', 'js');</script>
 
+    @php
+        $seo = \App\Content\PageContent::applySeo($seo, request()->route()?->getName());
+    @endphp
     @include('partials.seo', ['seo' => $seo])
 
     <link rel="icon" href="{{ asset('favicon.ico') }}" sizes="48x48">
@@ -48,6 +51,14 @@
         <form method="POST" action="{{ route('admin.branding.preview.stop') }}" class="fixed inset-x-0 bottom-0 z-[90] flex flex-wrap items-center justify-center gap-3 bg-brass px-4 py-3 text-sm font-medium text-ink" role="status">
             @csrf
             You are previewing draft branding. Visitors still see the published look.
+            <button type="submit" class="rounded-full bg-ink px-4 py-1.5 text-cream">End preview</button>
+        </form>
+    @endif
+
+    @if (\App\Content\PageContent::previewing())
+        <form method="POST" action="{{ route('admin.pages.preview.stop') }}" class="fixed inset-x-0 bottom-0 z-[89] flex flex-wrap items-center justify-center gap-3 bg-brass px-4 py-3 text-sm font-medium text-ink" role="status">
+            @csrf
+            You are previewing unpublished page changes. Visitors still see the published pages.
             <button type="submit" class="rounded-full bg-ink px-4 py-1.5 text-cream">End preview</button>
         </form>
     @endif

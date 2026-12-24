@@ -7,109 +7,70 @@ namespace App\Content;
 use App\Models\PageSection;
 
 /**
- * The homepage sections, their order, whether each is shown, and the
- * headings and introductions editors may change. Text left empty falls
- * back to the wording below, so the page is never left with blank headings.
+ * The homepage sections in order, without the hidden ones. Their wording,
+ * pictures and video are defined with every other page in
+ * resources/data/pages.php and edited in Content → Pages.
  */
 final class HomeSections
 {
-    /** @var array<string, array{label: string, fixed?: bool, fields: array<string, array{0: string, 1: string, 2?: string}>}> */
-    public const SECTIONS = [
-        'hero' => ['label' => 'Hero', 'fixed' => true, 'fields' => [
-            'eyebrow' => ['Small line above the heading', 'Jpos Apartments · Abuja · Lagos · Benin City'],
-            'title_lead' => ['Heading, first part (shown lighter)', 'Serviced apartments,'],
-            'title' => ['Heading, second part', 'curated for the way you stay.'],
-            'intro' => ['Introduction', 'Fully furnished homes with 24/7 power, fast WiFi and a hosting team that answers. Stay for a weekend, a month or longer.', 'textarea'],
-        ]],
-        'divisions' => ['label' => 'Three divisions', 'fields' => [
-            'eyebrow' => ['Small line above the heading', 'Three divisions, one standard'],
-            'title' => ['Heading', 'Where you stay, what you serve and where you invest.'],
-            'intro' => ['Introduction', 'Jpos Integrated Services brings hospitality, trade supply and property under one name, so the care you find in our apartments carries through everything we do.', 'textarea'],
-        ]],
-        'featured-apartments' => ['label' => 'Featured apartments', 'fields' => [
-            'eyebrow' => ['Small line above the heading', 'Featured apartments'],
-            'title' => ['Heading', 'Homes our guests return to.'],
-        ]],
-        'spirits-band' => ['label' => 'Premium spirits', 'fields' => [
-            'title' => ['Heading', 'A portfolio poured with intent.'],
-            'intro' => ['Introduction', 'Cognac, Champagne, tequila, mezcal, vodka and Irish whiskey, selected for the hotels, restaurants, bars and retailers we supply across Nigeria.', 'textarea'],
-        ]],
-        'real-estate' => ['label' => 'Real estate', 'fields' => [
-            'eyebrow' => ['Small line above the heading', 'Real Estate'],
-            'title' => ['Heading', 'Buy, rent or invest with people who know the ground.'],
-            'intro' => ['Introduction', 'Homes, land and commercial space for sale and rent. Tell us what you need and our team will match you with the right property.', 'textarea'],
-        ]],
-        'about' => ['label' => 'About and reviews', 'fields' => [
-            'eyebrow' => ['Small line above the heading', 'About Jpos Integrated'],
-            'title' => ['Heading', 'Your comfort, our priority.'],
-            'intro' => ['Introduction', "Jpos Integrated Services LTD is an Abuja based company curating luxury experiences across hospitality, property and trade.\n\nWhether you are staying a few nights, stocking a bar or looking for land, you deal with one team that holds every part of the business to the same standard.", 'textarea'],
-        ]],
-    ];
+    private const PAGE = 'home';
 
     /**
-     * The sections visitors see, in order, with their text.
+     * The sections visitors see, in order, with their content.
      *
-     * @return list<array{key: string, text: array<string, string>}>
+     * @return list<array{key: string, text: array<string, mixed>}>
      */
     public function published(): array
     {
-        return ContentCache::remember('page.home', fn (): array => $this->build(false));
+        return $this->build(PageContent::for(self::PAGE));
     }
 
-    /** @return list<array{key: string, text: array<string, string>}> */
+    /** @return list<array{key: string, text: array<string, mixed>}> */
     public function withDrafts(): array
     {
-        return $this->build(true);
+        return $this->published();
     }
 
     /**
-     * The published text of one section, for pages that reuse it. Falls back
-     * to the default wording when the section is hidden on the homepage.
+     * The content of one section, for pages that reuse it, even when the
+     * section is hidden on the homepage.
      *
-     * @return array<string, string>
+     * @return array<string, mixed>
      */
     public function text(string $key): array
     {
-        return collect($this->published())->firstWhere('key', $key)['text'] ?? self::defaults($key);
+        return PageContent::section(self::PAGE, $key);
     }
 
-    /** Creates any section missing from the database, keeping existing ones. */
     public function sync(): void
     {
-        $order = 0;
-        foreach (self::SECTIONS as $key => $section) {
-            $order++;
-            PageSection::firstOrCreate(['page' => 'home', 'key' => $key], [
-                'label' => $section['label'], 'content' => [], 'sort_order' => $order, 'is_enabled' => true,
-            ]);
-        }
+        PageContent::sync(self::PAGE);
     }
 
-    /** @return array<string, string> */
-    public static function defaults(string $key): array
+    public static function isFixed(string $key): bool
     {
-        return array_map(fn (array $field): string => $field[1], self::SECTIONS[$key]['fields'] ?? []);
+        return ! empty(PageContent::page(self::PAGE)['sections'][$key]['fixed']);
     }
 
-    /** @return list<array{key: string, text: array<string, string>}> */
-    private function build(bool $drafts): array
+    /**
+     * @param  array<string, array<string, mixed>>  $content
+     * @return list<array{key: string, text: array<string, mixed>}>
+     */
+    private function build(array $content): array
     {
-        $rows = PageSection::where('page', 'home')->get()->keyBy('key');
+        $rows = ContentCache::remember('pages.home.layout', fn (): array => PageSection::where('page', self::PAGE)
+            ->get(['key', 'is_enabled', 'sort_order'])->map->only(['key', 'is_enabled', 'sort_order'])->values()->all());
+        $rows = collect($rows)->keyBy('key');
 
-        return collect(self::SECTIONS)
-            ->map(function (array $section, string $key) use ($rows, $drafts): ?array {
+        return collect($content)
+            ->except('seo')
+            ->map(function (array $text, string $key) use ($rows): ?array {
                 $row = $rows->get($key);
-                if ($row && ! $row->is_enabled && empty($section['fixed'])) {
+                if ($row && ! $row['is_enabled'] && ! self::isFixed($key)) {
                     return null;
                 }
-                $saved = ($drafts ? ($row?->draft ?? $row?->content) : $row?->content) ?? [];
-                $text = self::defaults($key);
-                foreach ($text as $field => $default) {
-                    $value = trim((string) ($saved[$field] ?? ''));
-                    $text[$field] = $value !== '' ? $value : $default;
-                }
 
-                return ['key' => $key, 'text' => $text, 'order' => ! empty($section['fixed']) ? 0 : ($row?->sort_order ?? 99)];
+                return ['key' => $key, 'text' => $text, 'order' => self::isFixed($key) ? 0 : ($row['sort_order'] ?? 99)];
             })
             ->filter()->sortBy('order')
             ->map(fn (array $s): array => ['key' => $s['key'], 'text' => $s['text']])

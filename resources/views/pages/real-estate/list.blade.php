@@ -1,9 +1,10 @@
+@php($c = \App\Content\PageContent::for('real-estate.list'))
 <x-layouts.app :seo="$seo" page="List your property">
-    <x-sections.form-page eyebrow="Jpos Real Estate · Property owners" title="List your property with Jpos."
-        intro="Selling or letting a home, land or commercial space? Share the details and our property team will contact you to arrange a visit."
-        image="real-estate/band-aerial-neighbourhood"
+    <x-sections.form-page :eyebrow="$c['header']['eyebrow']" :title="$c['header']['title']"
+        :intro="$c['header']['intro']"
+        :image="$c['header']['image']['src']"
         :breadcrumbs="[['label' => 'Real estate', 'url' => route('real-estate.index')], ['label' => 'List your property', 'url' => null]]"
-        :action="route('real-estate.list.store')" :outcome="$outcome" outcome-title="Property listing request" page="List your property" submit="Send property details">
+        :action="route('real-estate.list.store')" :outcome="$outcome" outcome-title="Property listing request" page="List your property" :submit="$c['header']['submit']">
 
         <fieldset class="grid gap-6 sm:grid-cols-2">
             <legend class="mb-6 font-display text-heading">About you</legend>
@@ -26,17 +27,17 @@
 
         <x-slot:aside>
             <div class="rounded-md bg-white p-7 ring-1 ring-border">
-                <p class="eyebrow text-brass-dark">What happens next</p>
+                <p class="eyebrow text-brass-dark">{{ $c['aside']['steps_eyebrow'] }}</p>
                 <ol class="mt-5 space-y-4 text-sm text-ink/80">
-                    <li class="flex gap-3"><span class="font-semibold text-brass-dark">1</span> We call you to talk through the property and your goals.</li>
-                    <li class="flex gap-3"><span class="font-semibold text-brass-dark">2</span> We visit, review documents and agree how it will be marketed.</li>
-                    <li class="flex gap-3"><span class="font-semibold text-brass-dark">3</span> Your listing goes live with photographs taken for it.</li>
+                    @foreach (range(1, 3) as $n)
+                        <li class="flex gap-3"><span class="font-semibold text-brass-dark">{{ $n }}</span> {{ $c['aside']["step{$n}"] }}</li>
+                    @endforeach
                 </ol>
             </div>
             <div class="rounded-md bg-ink p-7 text-cream" data-surface="dark">
-                <p class="eyebrow text-brass">Photos and documents</p>
-                <p class="mt-3 text-sm text-cream/80">Please do not upload documents here. Our team will tell you how to share photographs and title documents securely once we have spoken.</p>
-                <a href="{{ \App\Support\WhatsApp::link('List your property') }}" target="_blank" rel="noopener" class="mt-5 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-brass"><x-ui.icon name="whatsapp" :size="18" /> WhatsApp the property team<span class="sr-only"> (opens in a new tab)</span></a>
+                <p class="eyebrow text-brass">{{ $c['aside']['docs_eyebrow'] }}</p>
+                <p class="mt-3 text-sm text-cream/80">{{ $c['aside']['docs_text'] }}</p>
+                <a href="{{ \App\Support\WhatsApp::link('List your property') }}" target="_blank" rel="noopener" class="mt-5 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-brass"><x-ui.icon name="whatsapp" :size="18" /> {{ $c['aside']['whatsapp'] }}<span class="sr-only"> (opens in a new tab)</span></a>
             </div>
         </x-slot:aside>
     </x-sections.form-page>

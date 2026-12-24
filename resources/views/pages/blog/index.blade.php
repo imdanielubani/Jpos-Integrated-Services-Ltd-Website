@@ -1,6 +1,7 @@
+@php($head = \App\Content\PageContent::section('blog.index', 'header'))
 <x-layouts.app :seo="$seo" page="Insights">
-    <x-sections.page-header :image="\App\Content\Banners::headerImage('insights_header', 'apartments/band-skylight-wide')" eyebrow="Insights" title="Notes on staying, pouring and building well."
-        intro="Practical guides from the Jpos team on serviced living, the hospitality trade and property."
+    <x-sections.page-header :image="\App\Content\Banners::headerImage('insights_header', $head['image']['src'])" :eyebrow="$head['eyebrow']" :title="$head['title']"
+        :intro="$head['intro']"
         :breadcrumbs="[['label' => 'Insights', 'url' => null]]" />
 
     <section class="bg-cream py-16 lg:py-24" aria-label="Articles">
@@ -16,7 +17,7 @@
                     </div>
                 @endif
             @else
-                <p class="text-lead text-ink/75">New articles are on the way.</p>
+                <p class="text-lead text-ink/75">{{ $head['empty'] }}</p>
             @endif
         </div>
     </section>

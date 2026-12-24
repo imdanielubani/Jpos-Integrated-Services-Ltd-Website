@@ -1,12 +1,8 @@
 @php
     $types = \App\Content\PropertyRepository::TYPES;
-    $services = [
-        ['type' => 'sale', 'image' => 'real-estate/for-sale-abuja-tower', 'alt' => 'Residential tower with curved balconies in Abuja', 'line' => 'Homes and apartments to own, from city flats to family houses.'],
-        ['type' => 'rent', 'image' => 'real-estate/for-rent-apartment-block', 'alt' => 'Apartment block with red balconies under a blue sky', 'line' => 'Long let homes and apartments, with clear lease terms.'],
-        ['type' => 'land', 'image' => 'real-estate/land-estate-plots', 'alt' => 'Aerial view of laid out plots and access roads in a new estate', 'line' => 'Plots for building or investment, with title details shared on enquiry.'],
-        ['type' => 'commercial', 'image' => 'real-estate/commercial-abuja-offices', 'alt' => 'Glass office buildings in Abuja beside a tree lined road', 'line' => 'Offices, shops and mixed use space for growing businesses.'],
-        ['type' => 'off-plan', 'image' => 'real-estate/off-plan-modern-home', 'alt' => 'Design visual of a modern two storey home with grey and yellow walls', 'line' => 'New developments you can secure before completion.'],
-    ];
+    $services = collect(['sale' => 'sale', 'rent' => 'rent', 'land' => 'land', 'commercial' => 'commercial', 'off-plan' => 'offplan'])
+        ->map(fn (string $field, string $type): array => ['type' => $type, 'image' => $text["{$field}_image"]['src'], 'alt' => $text["{$field}_image"]['alt'], 'line' => $text["{$field}_text"]])
+        ->values()->all();
 @endphp
 
 <section class="section-y bg-cream" aria-labelledby="real-estate-title">
@@ -58,17 +54,17 @@
         {{-- List your property --}}
         <div class="mt-3 grid items-center gap-8 rounded-md bg-white p-6 ring-1 ring-border sm:p-8 lg:grid-cols-12 lg:p-10" data-reveal>
             <div class="lg:col-span-7">
-                <p class="eyebrow text-brass-dark">Property owners</p>
-                <p class="mt-3 font-display text-title text-ink">Have a property to sell or let? List it with Jpos.</p>
+                <p class="eyebrow text-brass-dark">{{ $text['owners_eyebrow'] }}</p>
+                <p class="mt-3 font-display text-title text-ink">{{ $text['owners_title'] }}</p>
             </div>
             <div class="flex flex-wrap gap-3 lg:col-span-5 lg:justify-end">
-                <a href="{{ route('real-estate.list') }}" class="btn-ink">List your property <x-ui.icon name="arrow-right" :size="16" /></a>
-                <a href="{{ route('real-estate.listings') }}" class="btn-outline">Browse listings</a>
+                <a href="{{ route('real-estate.list') }}" class="btn-ink">{{ $text['owners_button'] }} <x-ui.icon name="arrow-right" :size="16" /></a>
+                <a href="{{ route('real-estate.listings') }}" class="btn-outline">{{ $text['owners_browse'] }}</a>
             </div>
         </div>
 
         @if ($featuredProperties->isEmpty())
-            <p class="mt-5 text-xs text-ink/70">Photographs show the kinds of property we handle and are not specific listings.</p>
+            <p class="mt-5 text-xs text-ink/70">{{ $text['photo_note'] }}</p>
         @endif
     </div>
 </section>

@@ -1,8 +1,9 @@
+@php($head = \App\Content\PageContent::section('spirits.forms', 'quote'))
 <x-layouts.app :seo="$seo" page="Spirits quote">
-    <x-sections.form-page image="spirits/band-neft-pour" eyebrow="Premium Spirits · Trade quote" title="Request a trade quote."
-        intro="Choose the brands you are interested in and tell us about your venue. We reply with pricing and supply terms."
+    <x-sections.form-page :image="$head['image']['src']" :eyebrow="$head['eyebrow']" :title="$head['title']"
+        :intro="$head['intro']"
         :breadcrumbs="[['label' => 'Spirits', 'url' => route('spirits.index')], ['label' => 'Request a quote', 'url' => null]]"
-        :action="route('spirits.quote.store')" :outcome="$outcome" outcome-title="Quote request" page="Spirits quote" submit="Send quote request">
+        :action="route('spirits.quote.store')" :outcome="$outcome" outcome-title="Quote request" page="Spirits quote" :submit="$head['submit']">
 
         @include('pages.spirits.trade._contact-fields', ['withType' => true])
 

@@ -19,8 +19,15 @@ export function photoList({ photos = [], library = [], max = 30 } = {}) {
             );
         },
         add(item) {
+            const photo = { src: item.src, alt: item.alt || this.photos[0]?.alt || '', thumb: item.thumb };
+            // A single picture is swapped for the new choice, keeping its description.
+            if (this.max === 1) {
+                this.photos = [photo];
+                this.picking = false;
+                return;
+            }
             if (this.photos.length >= this.max) return;
-            this.photos = [...this.photos, { src: item.src, alt: item.alt, thumb: item.thumb }];
+            this.photos = [...this.photos, photo];
         },
         remove(index) {
             this.photos = this.photos.filter((_, i) => i !== index);

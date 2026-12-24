@@ -1,10 +1,11 @@
+@php($head = \App\Content\PageContent::section('real-estate.listings', 'header'))
 @php($chip = fn (bool $active) => ['filter-chip', 'is-active' => $active])
 
 <x-layouts.app :seo="$seo" page="Property listings">
-    <x-sections.page-header image="real-estate/for-rent-apartment-block"
-        eyebrow="Jpos Real Estate"
-        title="Property listings."
-        intro="Homes, land and commercial space currently handled by our property team."
+    <x-sections.page-header :image="$head['image']['src']"
+        :eyebrow="$head['eyebrow']"
+        :title="$head['title']"
+        :intro="$head['intro']"
         :breadcrumbs="[['label' => 'Real estate', 'url' => route('real-estate.index')], ['label' => 'Listings', 'url' => null]]" />
 
     <section class="bg-cream pt-12 pb-24 lg:pb-32" aria-labelledby="results-title">

@@ -1,9 +1,10 @@
 {{-- Three trade routes. Optional $brandSlug preselects a brand on the quote form. --}}
 @php
+    $r = \App\Content\PageContent::section('spirits.index', 'routes');
     $routes = [
-        ['url' => route('spirits.quote', isset($brandSlug) ? ['brand' => $brandSlug] : []), 'icon' => 'clipboard', 'title' => 'Request a quote', 'text' => 'Tell us the brands, volumes and venue and our trade team will send pricing and supply terms.'],
-        ['url' => route('spirits.distributor'), 'icon' => 'briefcase', 'title' => 'Become a distributor', 'text' => 'For established distributors and wholesalers who want to carry the portfolio in their region.'],
-        ['url' => route('spirits.trade'), 'icon' => 'key', 'title' => 'Open a trade account', 'text' => 'For hotels, restaurants, bars and retailers who order regularly and want an account with us.'],
+        ['url' => route('spirits.quote', isset($brandSlug) ? ['brand' => $brandSlug] : []), 'icon' => 'clipboard', 'title' => $r['item1_title'], 'text' => $r['item1_text']],
+        ['url' => route('spirits.distributor'), 'icon' => 'briefcase', 'title' => $r['item2_title'], 'text' => $r['item2_text']],
+        ['url' => route('spirits.trade'), 'icon' => 'key', 'title' => $r['item3_title'], 'text' => $r['item3_text']],
     ];
 @endphp
 
@@ -14,7 +15,7 @@
                 <x-ui.icon :name="$route['icon']" :size="24" class="text-brass" />
                 <span class="mt-8 font-display text-2xl text-cream">{{ $route['title'] }}</span>
                 <span class="mt-2 text-sm text-cream/70">{{ $route['text'] }}</span>
-                <span class="mt-auto inline-flex items-center gap-2 pt-8 text-sm font-semibold text-brass">Start <x-ui.icon name="arrow-right" :size="16" class="transition-transform duration-500 group-hover:translate-x-1" /></span>
+                <span class="mt-auto inline-flex items-center gap-2 pt-8 text-sm font-semibold text-brass">{{ $r['start'] }} <x-ui.icon name="arrow-right" :size="16" class="transition-transform duration-500 group-hover:translate-x-1" /></span>
             </a>
         </li>
     @endforeach

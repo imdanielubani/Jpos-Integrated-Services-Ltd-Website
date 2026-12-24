@@ -1,8 +1,9 @@
+@php($head = \App\Content\PageContent::section('spirits.forms', 'distributor'))
 <x-layouts.app :seo="$seo" page="Spirits distributor">
-    <x-sections.form-page image="spirits/band-teeling-bar" eyebrow="Premium Spirits · Distribution" title="Distribute the portfolio in your region."
-        intro="For established distributors and wholesalers in Nigeria. Tell us about your company, your reach and the brands you already carry."
+    <x-sections.form-page :image="$head['image']['src']" :eyebrow="$head['eyebrow']" :title="$head['title']"
+        :intro="$head['intro']"
         :breadcrumbs="[['label' => 'Spirits', 'url' => route('spirits.index')], ['label' => 'Become a distributor', 'url' => null]]"
-        :action="route('spirits.distributor.store')" :outcome="$outcome" outcome-title="Distributor application" page="Spirits distributor" submit="Send application">
+        :action="route('spirits.distributor.store')" :outcome="$outcome" outcome-title="Distributor application" page="Spirits distributor" :submit="$head['submit']">
 
         @include('pages.spirits.trade._contact-fields', ['legend' => 'Your company', 'businessLabel' => 'Company name'])
 

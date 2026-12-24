@@ -15,6 +15,9 @@ use InvalidArgumentException;
  */
 final class PhotoInput
 {
+    /** Folders of photographs bundled with the website. */
+    private const WEBSITE_FOLDERS = ['apartments' => 'Apartments', 'spirits' => 'Spirits', 'real-estate' => 'Real estate'];
+
     /** @return array<string, mixed> */
     public static function rules(string $field = 'photos', int $max = 30): array
     {
@@ -55,9 +58,9 @@ final class PhotoInput
      *
      * @return list<array{src: string, thumb: string, alt: string, name: string}>
      */
-    public static function library(?string $folder = null): array
+    public static function library(?string $folder = null, bool $withWebsitePhotos = false): array
     {
-        return Media::query()->where('mime', 'like', 'image/%')
+        $uploads = Media::query()->where('mime', 'like', 'image/%')
             ->when($folder, fn ($q) => $q->orderByRaw('folder = ? desc', [$folder]))
             ->latest()->limit(300)->get()
             ->map(fn (Media $media): array => [
@@ -66,6 +69,33 @@ final class PhotoInput
                 'alt' => (string) $media->alt,
                 'name' => $media->original_name,
             ])->all();
+
+        return $withWebsitePhotos ? [...$uploads, ...self::websitePhotos()] : $uploads;
+    }
+
+    /**
+     * The photographs that come with the website, so an editor can switch
+     * back to one after trying an upload.
+     *
+     * @return list<array{src: string, thumb: string, alt: string, name: string}>
+     */
+    public static function websitePhotos(): array
+    {
+        $photos = [];
+        foreach (self::WEBSITE_FOLDERS as $folder => $label) {
+            $manifest = public_path("images/{$folder}/manifest.json");
+            if (! is_file($manifest)) {
+                continue;
+            }
+            foreach (array_keys((array) json_decode((string) file_get_contents($manifest), true)) as $name) {
+                $src = "{$folder}/{$name}";
+                if ($thumb = self::thumb($src)) {
+                    $photos[] = ['src' => $src, 'thumb' => $thumb, 'alt' => '', 'name' => "{$label}: ".str_replace('-', ' ', $name)];
+                }
+            }
+        }
+
+        return $photos;
     }
 
     /**

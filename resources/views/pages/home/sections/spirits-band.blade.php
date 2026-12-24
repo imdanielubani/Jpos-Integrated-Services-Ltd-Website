@@ -7,7 +7,7 @@
         <div class="container-site section-y relative">
             <div class="grid-site items-end gap-y-8">
                 <div class="col-span-full lg:col-span-7">
-                    <p class="eyebrow mb-6 text-brass" data-reveal>Premium Spirits <span class="mx-2 text-brass/50" aria-hidden="true">·</span> Trade only</p>
+                    <p class="eyebrow mb-6 text-brass" data-reveal>{{ $text['eyebrow'] }}</p>
                     <h2 id="spirits-title" class="text-display" data-reveal="lines">{{ $text['title'] }}</h2>
                 </div>
                 <div class="col-span-full lg:col-span-4 lg:col-start-9" data-reveal>
@@ -29,10 +29,10 @@
                 <div class="mt-16 flex flex-col gap-8 border-t border-cream/10 pt-8 lg:flex-row lg:items-center lg:justify-between" data-reveal>
                     <div class="flex flex-wrap gap-3">
                         <a href="{{ route('spirits.quote') }}" class="header-cta inline-flex">
-                            <span>Request a quote</span>
+                            <span>{{ $text['quote_button'] }}</span>
                             <span class="header-cta-tile" aria-hidden="true"><x-ui.icon name="arrow-right" :size="16" /></span>
                         </a>
-                        <a href="{{ route('spirits.distributor') }}" class="btn-outline-light min-h-14">Become a distributor</a>
+                        <a href="{{ route('spirits.distributor') }}" class="btn-outline-light min-h-14">{{ $text['distributor_button'] }}</a>
                     </div>
                     <p class="max-w-md text-xs leading-relaxed text-cream/70">{{ config('jpos.spirits.responsible_drinking') }} {{ config('jpos.spirits.trade_notice') }}</p>
                 </div>
@@ -51,7 +51,7 @@
                             @csrf
                             <input type="hidden" name="redirect" value="{{ route('home', absolute: false) }}#spirits">
                             <p class="eyebrow text-brass">Age confirmation</p>
-                            <p class="mt-4 font-display text-heading text-cream">Please confirm you are {{ config('jpos.spirits.minimum_age') }} or over to view our spirits portfolio.</p>
+                            <p class="mt-4 font-display text-heading text-cream">{{ $text['age_title'] }}</p>
                             <div class="mt-7 flex flex-wrap justify-center gap-3">
                                 <button type="submit" name="confirm" value="yes" class="btn-brass">I am {{ config('jpos.spirits.minimum_age') }} or over</button>
                                 <button type="submit" name="confirm" value="no" class="btn-outline-light">I am under {{ config('jpos.spirits.minimum_age') }}</button>

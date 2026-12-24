@@ -1,6 +1,7 @@
+@php($head = \App\Content\PageContent::section('faq', 'header'))
 <x-layouts.app :seo="$seo" page="FAQ">
-    <x-sections.page-header :image="\App\Content\Banners::headerImage('faq_header', 'apartments/dining-nook')" eyebrow="FAQ" title="Frequently asked questions."
-        intro="Quick answers about staying with us, trading with our spirits division and working with us on property."
+    <x-sections.page-header :image="\App\Content\Banners::headerImage('faq_header', $head['image']['src'])" :eyebrow="$head['eyebrow']" :title="$head['title']"
+        :intro="$head['intro']"
         :breadcrumbs="[['label' => 'FAQ', 'url' => null]]" />
 
     <section class="bg-cream py-16 lg:py-24">

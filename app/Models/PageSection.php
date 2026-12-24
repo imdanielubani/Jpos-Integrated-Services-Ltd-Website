@@ -17,7 +17,11 @@ final class PageSection extends Model
 
     protected static function booted(): void
     {
-        $flush = fn (PageSection $section) => ContentCache::flush("page.{$section->page}");
+        $flush = function (PageSection $section): void {
+            ContentCache::flush("page.{$section->page}");
+            ContentCache::flush("pages.{$section->page}");
+            ContentCache::flush("pages.{$section->page}.layout");
+        };
         self::saved($flush);
         self::deleted($flush);
     }

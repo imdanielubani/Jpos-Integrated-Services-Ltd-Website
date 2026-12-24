@@ -1,8 +1,8 @@
-@props(['name' => 'photos', 'photos' => [], 'folder' => null, 'max' => 30, 'label' => 'Photos'])
+@props(['name' => 'photos', 'photos' => [], 'folder' => null, 'max' => 30, 'label' => 'Photos', 'websitePhotos' => false, 'help' => 'The first photo is the main one. Each needs a short description.'])
 
 @php
     $current = old($name) ? \App\Media\PhotoInput::forForm(old($name)) : $photos;
-    $library = \App\Media\PhotoInput::library($folder);
+    $library = \App\Media\PhotoInput::library($folder, $websitePhotos);
 @endphp
 
 <div x-data="photoList(@js(['photos' => $current, 'library' => $library, 'max' => $max]))" {{ $attributes }}>
@@ -10,7 +10,7 @@
         <p class="field-label mb-0">{{ $label }} <span class="font-normal text-ink/60" x-text="`(${photos.length})`"></span></p>
         <button type="button" class="btn-light" x-on:click="picking = true"><x-ui.icon name="plus" :size="16" /> Add from the media library</button>
     </div>
-    <p class="field-help">The first photo is the main one. Each needs a short description.</p>
+    <p class="field-help">{{ $help }}</p>
     @error($name) <p class="field-error">{{ $message }}</p> @enderror
     @if ($errors->has($name.'.*'))
         <p class="field-error">{{ collect($errors->get($name.'.*'))->flatten()->first() }}</p>

@@ -2,13 +2,15 @@
     $phones = array_filter([config('jpos.contact.phone_primary'), config('jpos.contact.phone_secondary')]);
     $emails = array_unique(array_filter([config('jpos.contact.email'), config('jpos.contact.email_bookings')]));
     $tel = fn (string $p) => 'tel:'.preg_replace('/[^\d+]/', '', $p);
+    $content = \App\Content\PageContent::for('contact');
+    [$head, $aside] = [$content['header'], $content['aside']];
 @endphp
 
 <x-layouts.app :seo="$seo" page="Contact">
-    <x-sections.form-page :image="\App\Content\Banners::headerImage('contact_header', 'apartments/living-room-media-wall')" eyebrow="Contact us" title="Talk to the Jpos team."
-        intro="WhatsApp and phone are the quickest ways to reach us. You can also write to us below."
+    <x-sections.form-page :image="\App\Content\Banners::headerImage('contact_header', $head['image']['src'])" :eyebrow="$head['eyebrow']" :title="$head['title']"
+        :intro="$head['intro']"
         :breadcrumbs="[['label' => 'Contact us', 'url' => null]]"
-        :action="route('contact.store')" :outcome="$outcome" outcome-title="Message" page="Contact" submit="Send message">
+        :action="route('contact.store')" :outcome="$outcome" outcome-title="Message" page="Contact" :submit="$head['submit']">
 
         <fieldset class="grid gap-6 sm:grid-cols-2">
             <legend class="mb-6 font-display text-heading">Your message</legend>
@@ -21,9 +23,9 @@
 
         <x-slot:aside>
             <div class="rounded-md bg-ink p-7 text-cream" data-surface="dark">
-                <p class="eyebrow text-brass">Fastest reply</p>
+                <p class="eyebrow text-brass">{{ $aside['fastest'] }}</p>
                 <a href="{{ \App\Support\WhatsApp::link('Contact') }}" target="_blank" rel="noopener" class="mt-4 flex min-h-11 items-center gap-3 font-display text-2xl hover:text-brass">
-                    <x-ui.icon name="whatsapp" :size="24" /> WhatsApp us<span class="sr-only"> (opens in a new tab)</span>
+                    <x-ui.icon name="whatsapp" :size="24" /> {{ $aside['whatsapp'] }}<span class="sr-only"> (opens in a new tab)</span>
                 </a>
             </div>
             <dl class="space-y-6 rounded-md bg-white p-7 ring-1 ring-border">

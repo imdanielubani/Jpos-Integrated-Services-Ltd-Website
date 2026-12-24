@@ -1,9 +1,13 @@
+@php
+    $content = \App\Content\PageContent::for('apartments.index');
+    [$head, $perks] = [$content['header'], $content['perks']];
+@endphp
 <x-layouts.app :seo="$seo" page="Apartments">
     <x-sections.page-header
-        eyebrow="Jpos Apartments"
-        title="Serviced apartments for short lets and long stays."
-        intro="Fully furnished homes with 24/7 power backup, free WiFi and Netflix, hosted by a team that answers."
-        :image="\App\Content\Banners::headerImage('apartments_header', 'apartments/hero-grey-lounge-wide')"
+        :eyebrow="$head['eyebrow']"
+        :title="$head['title']"
+        :intro="$head['intro']"
+        :image="\App\Content\Banners::headerImage('apartments_header', $head['image']['src'])"
         :breadcrumbs="[['label' => 'Apartments', 'url' => null]]" />
 
     <section class="bg-cream pb-24 lg:pb-32" aria-labelledby="results-title">
@@ -97,10 +101,10 @@
             {{-- Why book direct --}}
             <div class="mt-24 grid gap-px overflow-hidden rounded-md bg-border sm:grid-cols-2 lg:grid-cols-4" data-stagger="0.08">
                 @foreach ([
-                    ['icon' => 'bolt', 'title' => '24/7 power backup', 'text' => 'Stay connected and comfortable through every outage.'],
-                    ['icon' => 'wifi', 'title' => 'Free WiFi', 'text' => 'Included in every apartment.'],
-                    ['icon' => 'tv', 'title' => 'Netflix ready', 'text' => 'Settle in with your favourite shows.'],
-                    ['icon' => 'key', 'title' => 'Book direct', 'text' => config('jpos.apartments.direct_booking_incentive')],
+                    ['icon' => 'bolt', 'title' => $perks['item1_title'], 'text' => $perks['item1_text']],
+                    ['icon' => 'wifi', 'title' => $perks['item2_title'], 'text' => $perks['item2_text']],
+                    ['icon' => 'tv', 'title' => $perks['item3_title'], 'text' => $perks['item3_text']],
+                    ['icon' => 'key', 'title' => $perks['item4_title'], 'text' => config('jpos.apartments.direct_booking_incentive')],
                 ] as $perk)
                     <div class="bg-white p-6 lg:p-8" data-reveal-item>
                         <x-ui.icon :name="$perk['icon']" :size="22" class="text-brass-dark" />

@@ -1,8 +1,9 @@
+@php($head = \App\Content\PageContent::section('spirits.brands', 'header'))
 <x-layouts.app :seo="$seo" page="Spirits catalogue">
-    <x-sections.page-header image="spirits/band-teeling-bar"
-        eyebrow="Premium Spirits · Catalogue"
-        title="The trade portfolio."
-        intro="Every brand we supply, with its style and origin. Pricing and pack sizes are shared with trade buyers on request."
+    <x-sections.page-header :image="$head['image']['src']"
+        :eyebrow="$head['eyebrow']"
+        :title="$head['title']"
+        :intro="$head['intro']"
         :breadcrumbs="[['label' => 'Spirits', 'url' => route('spirits.index')], ['label' => 'Catalogue', 'url' => null]]" />
 
     <section class="bg-cream px-2 pt-2 sm:px-3 sm:pt-3" aria-labelledby="catalogue-title">
