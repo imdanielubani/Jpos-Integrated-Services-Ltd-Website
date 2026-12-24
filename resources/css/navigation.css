@@ -1,0 +1,64 @@
+/* Header and navigation */
+
+.site-header {
+    transition: transform var(--duration-slow) var(--ease-out-soft),
+        background-color var(--duration-base) ease,
+        box-shadow var(--duration-base) ease;
+}
+
+/* Overlay header sits on the hero: a soft scrim keeps links legible. */
+.site-header.fixed:not(.is-scrolled) {
+    background: linear-gradient(to bottom, rgb(18 23 28 / 0.55), rgb(18 23 28 / 0));
+}
+
+.site-header.is-scrolled {
+    background-color: rgb(18 23 28 / 0.94);
+    box-shadow: 0 1px 0 rgb(246 242 234 / 0.08);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+.site-header.is-hidden {
+    transform: translateY(-100%);
+}
+
+.nav-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--spacing-tap);
+    padding-inline: 0.875rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    color: rgb(246 242 234 / 0.86);
+    transition: color var(--duration-base) ease;
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    left: 0.875rem;
+    right: 0.875rem;
+    bottom: 0.55rem;
+    height: 1px;
+    background: var(--color-brass);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform var(--duration-slow) var(--ease-out-soft);
+}
+
+.nav-link:hover,
+.nav-link.is-active {
+    color: var(--color-cream);
+}
+
+.nav-link:hover::after,
+.nav-link.is-active::after {
+    transform: scaleX(1);
+    transform-origin: left;
+}
+
+.nav-link.is-active {
+    color: var(--color-brass);
+}

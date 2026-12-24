@@ -9,7 +9,7 @@
 @endphp
 
 {{-- Vector recreation of the official Jpos Integrated Services logo. Colour follows currentColor. --}}
-<svg {{ $attributes->merge(['class' => 'block h-auto']) }}
+<svg {{ $attributes->merge(['class' => 'h-auto']) }}
      viewBox="{{ $viewBox }}" xmlns="http://www.w3.org/2000/svg"
      role="img" aria-labelledby="{{ $titleId }}" focusable="false">
     <title id="{{ $titleId }}">{{ $title }}</title>
