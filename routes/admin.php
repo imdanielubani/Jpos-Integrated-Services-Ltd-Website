@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Http\Controllers\Admin\ApartmentController;
+use App\Http\Controllers\Admin\AuditLogController;
 use App\Http\Controllers\Admin\BannerController;
 use App\Http\Controllers\Admin\BookingEnquiryController;
 use App\Http\Controllers\Admin\BrandController;
@@ -218,4 +219,10 @@ Route::middleware('permission:roles.manage')->prefix('settings/roles')->name('ro
     Route::post('/', [RoleController::class, 'store'])->name('store');
     Route::put('{role}', [RoleController::class, 'update'])->name('update');
     Route::delete('{role}', [RoleController::class, 'destroy'])->name('destroy');
+});
+
+Route::middleware('permission:audit.view')->prefix('settings/audit-log')->name('audit.')->group(function (): void {
+    Route::get('/', [AuditLogController::class, 'index'])->name('index');
+    Route::get('export', [AuditLogController::class, 'export'])->middleware('throttle:10,1')->name('export');
+    Route::get('{log}', [AuditLogController::class, 'show'])->whereNumber('log')->name('show');
 });
