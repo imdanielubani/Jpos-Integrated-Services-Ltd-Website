@@ -29,7 +29,7 @@
         <section class="bg-cream pb-24 lg:pb-32">
             <div class="container-site grid gap-14 lg:grid-cols-12 lg:gap-10">
                 <div class="lg:col-span-7">
-                    <p class="font-display text-title text-balance">{{ $apartment->summary }}</p>
+                    <p class="font-display text-heading text-balance sm:text-title">{{ $apartment->summary }}</p>
                     <div class="prose-jpos mt-8 space-y-5 text-ink/80">
                         @foreach ($apartment->description as $paragraph)
                             <p>{{ $paragraph }}</p>
@@ -93,14 +93,14 @@
     <div x-data="{ hidden: false }"
          x-init="new IntersectionObserver(([e]) => hidden = e.isIntersecting, { rootMargin: '0px 0px -30% 0px' }).observe(document.getElementById('stay-panel'))"
          :class="hidden && 'translate-y-full opacity-0 pointer-events-none'"
-         class="mobile-book-bar fixed inset-x-0 bottom-0 z-30 flex items-center justify-between gap-4 border-t border-border bg-white/95 px-5 py-3 backdrop-blur transition-all duration-300 lg:hidden">
-        <p class="font-display text-lg leading-tight">
+         class="mobile-book-bar fixed inset-x-0 bottom-0 z-30 flex items-center justify-between gap-3 border-t border-border bg-white/95 px-5 py-3 backdrop-blur transition-all duration-300 lg:hidden">
+        <p class="font-display text-lg leading-tight whitespace-nowrap">
             @if (! empty($apartment->rates['nightly']))
                 {{ \App\Support\Money::naira($apartment->rates['nightly']) }} <span class="font-sans text-xs text-ink/70">/ night</span>
             @else
                 Rates on request
             @endif
         </p>
-        <a href="#stay-panel" class="btn-ink min-h-11 shrink-0 px-5">Choose dates</a>
+        <a href="#stay-panel" class="btn-ink min-h-11 shrink-0 px-4 sm:px-5">Choose dates</a>
     </div>
 </x-layouts.app>
