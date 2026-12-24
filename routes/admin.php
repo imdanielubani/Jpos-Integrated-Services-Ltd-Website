@@ -9,6 +9,8 @@ use App\Http\Controllers\Admin\ContentController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\LeadController;
 use App\Http\Controllers\Admin\MediaController;
+use App\Http\Controllers\Admin\PropertyController;
+use App\Http\Controllers\Admin\PropertySubmissionController;
 use App\Http\Controllers\Admin\QuoteRequestController;
 use App\Http\Controllers\Admin\TradeAccountController;
 use Illuminate\Support\Facades\Route;
@@ -91,4 +93,28 @@ Route::middleware('permission:spirits.quotes')->prefix('spirits/quotes')->name('
     Route::get('/', [QuoteRequestController::class, 'index'])->name('index');
     Route::get('{quote}', [QuoteRequestController::class, 'show'])->name('show');
     Route::put('{quote}', [QuoteRequestController::class, 'update'])->name('update');
+});
+
+Route::get('real-estate', [PropertyController::class, 'home'])
+    ->middleware('permission:properties.view|properties.submissions')->name('properties.index');
+
+Route::prefix('real-estate/listings')->name('properties.')->group(function (): void {
+    Route::get('/', [PropertyController::class, 'index'])->middleware('permission:properties.view')->name('list');
+    Route::get('{property}/edit', [PropertyController::class, 'edit'])->middleware('permission:properties.view')->name('edit');
+    Route::middleware('permission:properties.manage')->group(function (): void {
+        Route::get('create', [PropertyController::class, 'create'])->name('create');
+        Route::post('/', [PropertyController::class, 'store'])->name('store');
+        Route::put('{property}', [PropertyController::class, 'update'])->name('update');
+    });
+    Route::middleware('permission:properties.delete')->group(function (): void {
+        Route::delete('{property}', [PropertyController::class, 'destroy'])->name('destroy');
+        Route::post('{id}/restore', [PropertyController::class, 'restore'])->whereNumber('id')->name('restore');
+    });
+});
+
+Route::middleware('permission:properties.submissions')->prefix('real-estate/submissions')->name('submissions.')->group(function (): void {
+    Route::get('/', [PropertySubmissionController::class, 'index'])->name('index');
+    Route::get('{submission}', [PropertySubmissionController::class, 'show'])->name('show');
+    Route::post('{submission}/review', [PropertySubmissionController::class, 'decide'])->name('decide');
+    Route::post('{submission}/convert', [PropertySubmissionController::class, 'convert'])->middleware('permission:properties.manage')->name('convert');
 });
