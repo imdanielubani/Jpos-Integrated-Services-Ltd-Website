@@ -4,11 +4,19 @@ declare(strict_types=1);
 
 namespace App\Models;
 
+use App\Models\Concerns\FlushesContentCache;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 
 final class Banner extends Model
 {
+    use FlushesContentCache;
+
+    public static function contentSources(): array
+    {
+        return ['banners'];
+    }
+
     public const PLACEMENTS = [
         'home_promo' => 'Homepage promotion strip',
         'apartments_header' => 'Apartments page header',

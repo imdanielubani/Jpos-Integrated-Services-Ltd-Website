@@ -3,7 +3,7 @@
         eyebrow="Jpos Real Estate"
         title="Property in Abuja, handled with care from first viewing to final key."
         intro="Homes, land and commercial space to buy or rent, and a straightforward way for owners to list with us."
-        image="real-estate/band-aerial-neighbourhood"
+        :image="\App\Content\Banners::headerImage('real_estate_header', 'real-estate/band-aerial-neighbourhood')"
         :breadcrumbs="[['label' => 'Real estate', 'url' => null]]">
         <div class="mt-10 flex flex-wrap gap-3" data-reveal>
             <a href="{{ route('real-estate.listings') }}" class="header-cta inline-flex"><span>Browse listings</span><span class="header-cta-tile" aria-hidden="true"><x-ui.icon name="arrow-right" :size="16" /></span></a>

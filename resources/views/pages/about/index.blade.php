@@ -15,7 +15,7 @@
 <x-layouts.app :seo="$seo" page="About">
     <x-sections.page-header eyebrow="About Jpos Integrated" title="Your comfort, our priority."
         intro="Jpos Integrated Services LTD is an Abuja based company curating luxury experiences across hospitality, property and trade."
-        image="apartments/band-green-lounge-wide" :breadcrumbs="[['label' => 'About', 'url' => null]]" />
+        :image="\App\Content\Banners::headerImage('about_header', 'apartments/band-green-lounge-wide')" :breadcrumbs="[['label' => 'About', 'url' => null]]" />
 
     <section class="bg-cream section-y" aria-labelledby="story-title">
         <div class="container-site grid-site gap-y-10">

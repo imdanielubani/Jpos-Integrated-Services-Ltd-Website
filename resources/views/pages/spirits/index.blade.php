@@ -3,7 +3,7 @@
         eyebrow="Premium Spirits · Trade only"
         title="Spirits for the bars, hotels and shelves we supply."
         intro="A focused portfolio of cognac, Champagne, tequila, mezcal, vodka and Irish whiskey, supplied to businesses across Nigeria."
-        image="spirits/band-neft-pour"
+        :image="\App\Content\Banners::headerImage('spirits_header', 'spirits/band-neft-pour')"
         :breadcrumbs="[['label' => 'Spirits', 'url' => null]]" />
 
     {{-- Trade statement --}}

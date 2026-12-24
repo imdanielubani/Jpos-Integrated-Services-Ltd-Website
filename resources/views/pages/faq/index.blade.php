@@ -1,5 +1,5 @@
 <x-layouts.app :seo="$seo" page="FAQ">
-    <x-sections.page-header image="apartments/dining-nook" eyebrow="FAQ" title="Frequently asked questions."
+    <x-sections.page-header :image="\App\Content\Banners::headerImage('faq_header', 'apartments/dining-nook')" eyebrow="FAQ" title="Frequently asked questions."
         intro="Quick answers about staying with us, trading with our spirits division and working with us on property."
         :breadcrumbs="[['label' => 'FAQ', 'url' => null]]" />
 

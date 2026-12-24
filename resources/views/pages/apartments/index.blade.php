@@ -3,7 +3,7 @@
         eyebrow="Jpos Apartments"
         title="Serviced apartments for short lets and long stays."
         intro="Fully furnished homes with 24/7 power backup, free WiFi and Netflix, hosted by a team that answers."
-        image="apartments/hero-grey-lounge-wide"
+        :image="\App\Content\Banners::headerImage('apartments_header', 'apartments/hero-grey-lounge-wide')"
         :breadcrumbs="[['label' => 'Apartments', 'url' => null]]" />
 
     <section class="bg-cream pb-24 lg:pb-32" aria-labelledby="results-title">

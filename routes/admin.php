@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Http\Controllers\Admin\ApartmentController;
+use App\Http\Controllers\Admin\BannerController;
 use App\Http\Controllers\Admin\BookingEnquiryController;
 use App\Http\Controllers\Admin\BrandController;
 use App\Http\Controllers\Admin\ContentController;
@@ -169,4 +170,8 @@ Route::middleware('permission:content.manage')->prefix('content/navigation')->na
     Route::delete('{item}', [NavigationController::class, 'destroy'])->name('destroy');
     Route::post('{item}/visibility', [NavigationController::class, 'toggle'])->name('toggle');
     Route::post('{item}/move', [NavigationController::class, 'move'])->name('move');
+});
+
+Route::middleware('permission:branding.manage')->prefix('content')->group(function (): void {
+    Route::resource('banners', BannerController::class)->except('show');
 });
