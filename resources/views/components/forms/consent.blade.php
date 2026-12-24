@@ -8,7 +8,7 @@
                @if ($error) aria-invalid="true" aria-describedby="f-{{ $name }}-error" @endif
                class="mt-0.5 size-5 shrink-0 accent-ink">
         <span>{{ $slot->isEmpty() ? 'I agree that Jpos Integrated Services may use these details to respond to my request, as described in the' : $slot }}
-            <a href="{{ route('privacy') }}" class="link-underline font-semibold text-ink">privacy policy</a>.</span>
+            <a href="{{ route('privacy') }}" class="link-underline inline-block py-1 font-semibold text-ink">privacy policy</a>.</span>
     </label>
     @if ($error)<p id="f-{{ $name }}-error" class="field-error">{{ $error }}</p>@endif
 </div>

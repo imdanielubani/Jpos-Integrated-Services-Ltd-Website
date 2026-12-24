@@ -92,7 +92,7 @@
                         </div>
 
                         @if ($brand->source)
-                            <p class="mt-8 text-xs text-cream/60">Product information is based on the producer's published details. <a href="{{ $brand->source }}" target="_blank" rel="noopener nofollow" class="link-underline text-cream/80">Source<span class="sr-only"> (opens in a new tab)</span></a></p>
+                            <p class="mt-8 text-xs text-cream/60">Product information is based on the producer's published details. <a href="{{ $brand->source }}" target="_blank" rel="noopener nofollow" class="link-underline inline-block py-1 text-cream/80">Source<span class="sr-only"> (opens in a new tab)</span></a></p>
                         @endif
                         <div class="mt-6">@include('pages.spirits._trade-notice')</div>
                     </div>

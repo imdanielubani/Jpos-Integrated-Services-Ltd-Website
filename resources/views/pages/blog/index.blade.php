@@ -5,6 +5,7 @@
 
     <section class="bg-cream py-16 lg:py-24" aria-label="Articles">
         <div class="container-site">
+            <h2 class="sr-only">Latest articles</h2>
             @if ($posts->isNotEmpty())
                 <x-cards.post :post="$posts->first()" large class="lg:max-w-4xl" />
                 @if ($posts->count() > 1)
