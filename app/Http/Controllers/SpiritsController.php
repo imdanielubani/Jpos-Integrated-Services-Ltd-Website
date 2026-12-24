@@ -89,7 +89,7 @@ final class SpiritsController extends Controller
 
         return view('pages.spirits.brand', [
             'seo' => (new Seo(
-                title: "{$brand->name} — {$brand->style}",
+                title: "{$brand->name} {$brand->style}",
                 description: Str::limit($brand->story, 155),
                 canonical: route('spirits.brand', $brand->slug),
                 type: 'product',

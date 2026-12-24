@@ -1,7 +1,7 @@
 @props([
     'seo',
     'page' => null,          // Human-readable page name, used in WhatsApp greetings
-    'surface' => 'light',    // light | dark — colour of the area directly under the header
+    'surface' => 'light',    // light | dark: colour of the area directly under the header
     'motion' => true,        // Load the motion system for this page
     'spirits' => false,      // Spirits pages carry the responsible-drinking notice
 ])

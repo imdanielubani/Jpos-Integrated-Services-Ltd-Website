@@ -153,15 +153,6 @@
     color: var(--color-brass);
 }
 
-.footer-ruler {
-    height: 10px;
-    border-bottom: 1px solid rgb(246 242 234 / 0.12);
-    background-image: repeating-linear-gradient(to right, rgb(246 242 234 / 0.16) 0 1px, transparent 1px 12px);
-    background-size: 100% 6px;
-    background-position: bottom;
-    background-repeat: no-repeat;
-}
-
 .footer-wordmark {
     opacity: 0.06;
     margin-bottom: -6%;

@@ -12,7 +12,7 @@
     <div class="container-site flex items-start justify-between gap-4 pt-5 lg:pt-7">
         {{-- Logo tile --}}
         <a href="{{ route('home') }}" class="header-tile pointer-events-auto flex h-14 items-center px-4 text-brass lg:h-[3.75rem] lg:px-5"
-           aria-label="{{ config('jpos.name') }} — home">
+           aria-label="{{ config('jpos.name') }} home page">
             <x-brand.logo class="hidden w-32 sm:block" />
             <x-brand.logo variant="mark" class="w-20 sm:hidden" />
         </a>
@@ -109,7 +109,7 @@
              :class="menuOpen && 'is-open'"
              role="dialog" aria-modal="true" aria-label="Site menu" data-surface="dark">
             <div class="container-site flex h-20 shrink-0 items-center justify-between">
-                <a href="{{ route('home') }}" class="tap flex items-center text-brass" aria-label="{{ config('jpos.name') }} — home">
+                <a href="{{ route('home') }}" class="tap flex items-center text-brass" aria-label="{{ config('jpos.name') }} home page">
                     <x-brand.logo variant="mark" class="w-24" />
                 </a>
                 <button type="button" class="tap -mr-2 flex items-center justify-center" x-on:click="menuOpen = false">

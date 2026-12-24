@@ -1,5 +1,5 @@
 /*
- * Jpos Integrated — design tokens
+ * Jpos Integrated design tokens
  *
  * The approved brand palette, type scale, spacing and layout values.
  * Every colour on the site derives from these seven tokens; tints are
@@ -59,7 +59,7 @@
     --spacing-section: clamp(4.5rem, 3rem + 6vw, 9rem);
     --spacing-tap: 2.75rem;           /* 44px minimum touch target */
 
-    /* Shape — restrained, architectural corners */
+    /* Shape: restrained corners */
     --radius-xs: 2px;
     --radius-sm: 4px;
     --radius-md: 6px;

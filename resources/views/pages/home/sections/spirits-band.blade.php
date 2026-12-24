@@ -9,7 +9,7 @@
             </div>
             <div class="col-span-full lg:col-span-5 lg:col-start-8" data-reveal>
                 <p class="text-lead text-cream/80">
-                    Cognac, Champagne, tequila, mezcal, vodka and Irish whiskey — selected for the hotels, restaurants, bars and retailers we supply across Nigeria.
+                    Cognac, Champagne, tequila, mezcal, vodka and Irish whiskey, selected for the hotels, restaurants, bars and retailers we supply across Nigeria.
                 </p>
             </div>
         </div>

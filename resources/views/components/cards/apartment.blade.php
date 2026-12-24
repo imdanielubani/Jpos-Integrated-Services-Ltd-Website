@@ -38,7 +38,7 @@
             </p>
             <a href="{{ $url }}" class="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-brass-dark">
                 View apartment <x-ui.icon name="arrow-right" :size="16" class="transition-transform duration-500 group-hover:translate-x-1" />
-                <span class="sr-only">— {{ $apartment->name }}</span>
+                <span class="sr-only">: {{ $apartment->name }}</span>
             </a>
         </div>
     </div>

@@ -29,7 +29,7 @@
                 </div>
                 <div class="col-span-full lg:col-span-4 lg:pb-2">
                     <p class="max-w-md text-lead text-cream/80" data-hero-item>
-                        Fully furnished homes with round-the-clock power, fast WiFi and a hosting team that answers — for a weekend, a month or longer.
+                        Fully furnished homes with round-the-clock power, fast WiFi and a hosting team that answers. Stay for a weekend, a month or longer.
                     </p>
                     <div class="mt-7 flex flex-wrap gap-3" data-hero-item>
                         <a href="#stay-search" class="btn-brass">Find your stay <x-ui.icon name="arrow-right" :size="16" /></a>

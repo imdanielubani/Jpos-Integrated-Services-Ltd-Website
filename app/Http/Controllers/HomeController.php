@@ -21,8 +21,8 @@ final class HomeController extends Controller
     ): View {
         return view('pages.home.index', [
             'seo' => new Seo(
-                title: 'Jpos Integrated — Serviced Apartments, Premium Spirits & Real Estate',
-                description: 'Serviced apartments in Abuja, Lagos and Benin City, premium spirits supply for the hospitality trade, and real estate for sale and rent — all from Jpos Integrated Services LTD.',
+                title: 'Jpos Integrated | Serviced Apartments, Premium Spirits & Real Estate',
+                description: 'Serviced apartments in Abuja, Lagos and Benin City, premium spirits supply for the hospitality trade, and real estate for sale and rent, all from Jpos Integrated Services LTD.',
                 canonical: route('home'),
             ),
             'featuredApartments' => $apartments->featured(),

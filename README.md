@@ -1,10 +1,10 @@
-# Jpos Integrated Services LTD — Website
+# Jpos Integrated Services LTD Website
 
 The public website for Jpos Integrated Services LTD, covering its three divisions:
 
-- **Serviced Apartments** — short-let and long-stay accommodation
-- **Premium Spirits** — B2B trade supply (no consumer sales)
-- **Real Estate** — sales, rentals, land, commercial and off-plan listings
+- **Serviced Apartments**: short-let and long-stay accommodation
+- **Premium Spirits**: B2B trade supply (no consumer sales)
+- **Real Estate**: sales, rentals, land, commercial and off-plan listings
 
 ## Stack
 

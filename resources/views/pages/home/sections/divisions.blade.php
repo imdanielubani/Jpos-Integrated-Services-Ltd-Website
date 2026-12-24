@@ -6,7 +6,7 @@
                 <h2 id="divisions-title" class="text-display" data-reveal="lines">Where you stay, what you serve and where you invest.</h2>
             </div>
             <p class="col-span-full text-lead text-ink/75 lg:col-span-4 lg:col-start-9" data-reveal>
-                Jpos Integrated Services brings hospitality, trade supply and property under one name — so the care you find in our apartments carries through everything we do.
+                Jpos Integrated Services brings hospitality, trade supply and property under one name, so the care you find in our apartments carries through everything we do.
             </p>
         </div>
 
@@ -22,7 +22,7 @@
                 </div>
                 <div class="absolute inset-0 -z-10 bg-linear-to-t from-ink/90 via-ink/30 to-transparent"></div>
                 <div class="p-7 lg:p-10">
-                    <p class="eyebrow mb-4 text-brass">01 — Serviced Apartments</p>
+                    <p class="eyebrow mb-4 text-brass">01 · Serviced Apartments</p>
                     <h3 class="max-w-md text-title text-cream">Short lets and long stays, hosted properly.</h3>
                     <p class="mt-4 max-w-md text-cream/80">Finished homes in Abuja, Lagos and Benin City with dependable power, fast WiFi and a team on hand from arrival to check-out.</p>
                     <span class="mt-7 inline-flex items-center gap-3 text-sm font-semibold text-brass">
@@ -39,7 +39,7 @@
                class="group grain relative isolate flex min-h-[22rem] flex-col justify-between overflow-hidden rounded-sm bg-cask p-7 text-cream lg:col-span-5 lg:p-10"
                data-reveal-item>
                 <div class="flex items-start justify-between gap-6">
-                    <p class="eyebrow text-brass">02 — Premium Spirits</p>
+                    <p class="eyebrow text-brass">02 · Premium Spirits</p>
                     <span class="rounded-full border border-brass/40 px-3 py-1 text-[0.6875rem] font-semibold tracking-wider text-brass uppercase">Trade · 18+</span>
                 </div>
                 <p aria-hidden="true" class="pointer-events-none absolute -right-6 bottom-10 font-display text-[7rem] leading-none text-cream/[0.04] italic transition-transform duration-1000 group-hover:-translate-x-4 lg:text-[9rem]">Spirits</p>
@@ -65,7 +65,7 @@
                                   sizes="(min-width: 1024px) 21vw, (min-width: 640px) 50vw, 100vw" class="absolute inset-0 h-full w-full object-cover" />
                 </div>
                 <div class="flex flex-col justify-between p-7 lg:p-8">
-                    <p class="eyebrow text-brass-dark">03 — Real Estate</p>
+                    <p class="eyebrow text-brass-dark">03 · Real Estate</p>
                     <div class="mt-10">
                         <h3 class="text-heading">Buy, rent, sell or list with confidence.</h3>
                         <p class="mt-3 text-sm text-ink/75">Homes, land and commercial property, with title details and a direct line to our team.</p>

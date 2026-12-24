@@ -41,14 +41,13 @@
             </div>
         </div>
 
-        {{-- Ruler detail, echoing the measured, architectural tone --}}
-        <div class="footer-ruler mx-5 sm:mx-8 lg:mx-12" aria-hidden="true"></div>
+        <div class="mx-5 border-t border-cream/10 sm:mx-8 lg:mx-12" aria-hidden="true"></div>
 
         <div class="container-site py-14 lg:py-16">
             <div class="grid-site gap-y-12">
                 {{-- Brand --}}
                 <div class="col-span-full sm:col-span-8 lg:col-span-4">
-                    <a href="{{ route('home') }}" class="inline-block text-brass" aria-label="{{ config('jpos.name') }} — home">
+                    <a href="{{ route('home') }}" class="inline-block text-brass" aria-label="{{ config('jpos.name') }} home page">
                         <x-brand.logo class="w-36" />
                     </a>
                     <p class="mt-6 max-w-sm text-sm leading-relaxed text-cream/75">{{ config('jpos.description') }}</p>

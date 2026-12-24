@@ -12,7 +12,7 @@ Update this register whenever an asset is added, replaced or removed.
 | App icon | `public/images/branding/icon-512.png`, `public/apple-touch-icon.png`, `public/favicon.ico`, `public/favicon.svg` | Rendered from the wordmark | Brass on ink |
 | Social sharing image | `public/images/branding/og-default.jpg` | Logo over company photograph `hero-grey-lounge-wide` | 1200 × 630 |
 
-## Photography — serviced apartments
+## Photography: serviced apartments
 
 All apartment photographs are company-owned images published by Jpos Integrated Services on Instagram
 (post of 4 December 2026, location tagged Abuja, Nigeria). Originals are stored outside the repository.
@@ -40,7 +40,7 @@ Derivatives are WebP at 480, 800, 1200 and 1800px wide (wide crops at 800, 1280,
 
 Photographs of guests and events published on the same account are **not** used on the website.
 
-## Photography — real estate and spirits
+## Photography: real estate and spirits
 
 No company photographs of property listings or spirits products have been supplied yet.
 Until they are, these sections use typographic and architectural treatments rather than
