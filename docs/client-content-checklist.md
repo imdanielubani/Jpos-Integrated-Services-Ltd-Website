@@ -30,7 +30,7 @@ out of search engine listing data.
 ## Premium spirits (`resources/data/brands.php`)
 
 - [ ] Written permission to use each producer's bottle photography (see `docs/asset-register.md`)
-- [ ] A bottle photograph for Lord Ascalon
+- [ ] A high resolution bottle photograph for Lord Ascalon (the current one is a small still from their Instagram)
 - [ ] Exact expressions and pack sizes available in Nigeria
 - [ ] Strength (ABV) where it is not yet shown
 - [ ] NAFDAC or other regulatory text to display (`JPOS_REGULATORY_NOTICE`)

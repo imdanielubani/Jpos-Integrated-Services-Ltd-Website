@@ -10,7 +10,7 @@
             <x-ui.picture :src="$brand->image" :alt="$brand->name.' bottle'" :sizes="$sizes"
                           class="bottle-image relative z-10 h-[88%] w-auto object-contain object-bottom" />
         @else
-            <span class="relative z-10 my-auto text-center font-display text-3xl leading-tight text-cream/90 italic">{{ $brand->name }}</span>
+            <x-ui.bottle-illustration :name="$brand->name" :style="$brand->category" class="bottle-image relative z-10 h-[88%] w-auto" />
         @endif
         <span class="absolute inset-x-4 bottom-0 h-px bg-linear-to-r from-transparent via-brass/50 to-transparent" aria-hidden="true"></span>
     </span>

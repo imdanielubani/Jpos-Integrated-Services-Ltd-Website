@@ -73,8 +73,11 @@ artwork. Files: `public/images/spirits/` (transparent WebP, trimmed to a common
 | band-teeling-bar | Teeling Small Batch bar scene (division card) | teelingwhiskey.com |
 | band-neft-pour | NEFT pour scene (reserved for the spirits landing page) | shop.neftvodka.com |
 
-Lord Ascalon: no image yet. Its website was unavailable; request a bottle
-photograph from the brand or the supply partner.
+Lord Ascalon: a still frame from the brand's own Instagram reel
+(instagram.com/lordascalon, reel CnpIHHXK_Iu, 20 January 2023), with the
+black background removed. The source is only 480 pixels square, so ask the
+brand or the supply partner for a high resolution bottle photograph and
+permission to use it.
 
 ## Video
 

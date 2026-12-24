@@ -27,7 +27,7 @@
                                 <x-ui.picture :src="$brand->image" :alt="$brand->name.' bottle'" sizes="(min-width: 1024px) 36vw, 90vw" loading="eager" fetchpriority="high"
                                               class="bottle-image relative z-10 h-[90%] w-auto object-contain object-bottom" />
                             @else
-                                <span class="my-auto text-center font-display text-5xl text-cream/90 italic">{{ $brand->name }}</span>
+                                <x-ui.bottle-illustration :name="$brand->name" :style="$brand->category" class="bottle-image relative z-10 h-[90%] w-auto" />
                             @endif
                             <span class="absolute inset-x-6 bottom-0 h-px bg-linear-to-r from-transparent via-brass/60 to-transparent" aria-hidden="true"></span>
                         </div>

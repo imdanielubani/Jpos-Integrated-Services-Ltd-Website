@@ -9,8 +9,7 @@
 | the producers' own published information (see 'source'); descriptions are
 | written for this site. Values left null have not been verified and are
 | left out of the page. Bottle photographs are the producers' official
-| product images (docs/asset-register.md); Lord Ascalon's is still to be
-| supplied. The exact expressions, pack sizes available in Nigeria, awards
+| product images (docs/asset-register.md). The exact expressions, pack sizes available in Nigeria, awards
 | and NAFDAC details must be confirmed by the spirits team before launch
 | (docs/client-content-checklist.md).
 |
@@ -57,7 +56,7 @@ return [
     ],
     [
         'slug' => 'lord-ascalon',
-        'image' => null,
+        'image' => 'spirits/lord-ascalon',
         'name' => 'Lord Ascalon',
         'house' => 'Lord Ascalon',
         'category' => 'Champagne',

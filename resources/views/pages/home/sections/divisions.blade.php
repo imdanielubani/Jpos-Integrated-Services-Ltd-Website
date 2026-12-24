@@ -60,23 +60,25 @@
 
             {{-- Real estate --}}
             <a href="{{ route('real-estate.index') }}"
-               class="group relative isolate grid min-h-[22rem] overflow-hidden rounded-sm border border-border bg-white sm:grid-cols-2 lg:col-span-5"
+               class="group relative isolate flex min-h-[22rem] flex-col justify-between overflow-hidden rounded-sm bg-ink p-7 text-cream lg:col-span-5 lg:p-10"
                data-reveal-item>
-                <div class="media-zoom relative min-h-56 sm:order-2 sm:min-h-0">
-                    <x-ui.picture src="apartments/stair-landing-skylight"
-                                  alt="Stair landing with sculpted wall panels beneath an illuminated canopy ceiling"
-                                  sizes="(min-width: 1024px) 21vw, (min-width: 640px) 50vw, 100vw" class="absolute inset-0 h-full w-full object-cover" />
+                <div class="media-zoom absolute inset-0 -z-10" aria-hidden="true">
+                    <x-ui.picture src="real-estate/for-sale-abuja-tower" alt="" sizes="(min-width: 1024px) 42vw, 100vw" class="h-full w-full object-cover" />
+                    <div class="absolute inset-0 bg-linear-to-t from-ink via-ink/65 to-ink/5"></div>
                 </div>
-                <div class="flex flex-col justify-between p-7 lg:p-8">
-                    <p class="eyebrow text-brass-dark">03 · Real Estate</p>
-                    <div class="mt-10">
-                        <h3 class="text-heading">Buy, rent, sell or list with confidence.</h3>
-                        <p class="mt-3 text-sm text-ink/75">Homes, land and commercial property, with title details and a direct line to our team.</p>
-                        <span class="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-brass-dark">
-                            View property
-                            <x-ui.icon name="arrow-right" :size="16" class="transition-transform duration-500 group-hover:translate-x-1" />
+                <div class="flex items-start justify-between gap-6">
+                    <p class="eyebrow text-brass">03 · Real Estate</p>
+                    <span class="rounded-full border border-brass/40 px-3 py-1 text-[0.6875rem] font-semibold tracking-wider text-brass uppercase">Buy · Rent · List</span>
+                </div>
+                <div>
+                    <h3 class="max-w-sm text-title text-cream">Buy, rent, sell or list with confidence.</h3>
+                    <p class="mt-4 max-w-sm text-cream/80">Homes, land and commercial property, with title details and a direct line to our team.</p>
+                    <span class="mt-7 inline-flex items-center gap-3 text-sm font-semibold text-brass">
+                        View property
+                        <span class="flex size-10 items-center justify-center rounded-full border border-brass/50 transition-all duration-500 group-hover:border-brass group-hover:bg-brass group-hover:text-ink">
+                            <x-ui.icon name="arrow-right" :size="16" />
                         </span>
-                    </div>
+                    </span>
                 </div>
             </a>
         </div>
