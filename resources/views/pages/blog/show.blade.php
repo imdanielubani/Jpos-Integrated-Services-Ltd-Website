@@ -1,4 +1,7 @@
 <x-layouts.app :seo="$seo" :page="$post->title">
+    @if ($previewing ?? false)
+        <p class="fixed inset-x-0 bottom-0 z-50 bg-brass px-4 py-3 text-center text-sm font-medium text-ink" role="status">Preview of the saved article. Visitors only see it once it is published and its date has arrived.</p>
+    @endif
     <article>
         <x-sections.page-header :eyebrow="$post->category.' · '.$post->reading_minutes.' min read'"
             :title="$post->title" :intro="$post->excerpt" :image="$post->image"

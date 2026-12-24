@@ -10,6 +10,7 @@ use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\FaqController;
 use App\Http\Controllers\Admin\LeadController;
 use App\Http\Controllers\Admin\MediaController;
+use App\Http\Controllers\Admin\PostController;
 use App\Http\Controllers\Admin\PropertyController;
 use App\Http\Controllers\Admin\PropertySubmissionController;
 use App\Http\Controllers\Admin\QuoteRequestController;
@@ -129,4 +130,10 @@ Route::middleware('permission:faqs.manage')->prefix('content')->group(function (
 Route::middleware('permission:testimonials.manage')->prefix('content')->group(function (): void {
     Route::post('testimonials/order', [TestimonialController::class, 'reorder'])->name('testimonials.reorder');
     Route::resource('testimonials', TestimonialController::class)->except('show');
+});
+
+Route::middleware('permission:insights.manage')->prefix('content')->group(function (): void {
+    Route::get('insights/{post}/preview', [PostController::class, 'preview'])->name('posts.preview');
+    Route::post('insights/{id}/restore', [PostController::class, 'restore'])->whereNumber('id')->name('posts.restore');
+    Route::resource('insights', PostController::class)->except('show')->parameters(['insights' => 'post'])->names('posts');
 });
