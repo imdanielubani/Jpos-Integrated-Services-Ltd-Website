@@ -7,11 +7,13 @@ use App\Http\Controllers\Admin\BookingEnquiryController;
 use App\Http\Controllers\Admin\BrandController;
 use App\Http\Controllers\Admin\ContentController;
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\FaqController;
 use App\Http\Controllers\Admin\LeadController;
 use App\Http\Controllers\Admin\MediaController;
 use App\Http\Controllers\Admin\PropertyController;
 use App\Http\Controllers\Admin\PropertySubmissionController;
 use App\Http\Controllers\Admin\QuoteRequestController;
+use App\Http\Controllers\Admin\TestimonialController;
 use App\Http\Controllers\Admin\TradeAccountController;
 use Illuminate\Support\Facades\Route;
 
@@ -117,4 +119,14 @@ Route::middleware('permission:properties.submissions')->prefix('real-estate/subm
     Route::get('{submission}', [PropertySubmissionController::class, 'show'])->name('show');
     Route::post('{submission}/review', [PropertySubmissionController::class, 'decide'])->name('decide');
     Route::post('{submission}/convert', [PropertySubmissionController::class, 'convert'])->middleware('permission:properties.manage')->name('convert');
+});
+
+Route::middleware('permission:faqs.manage')->prefix('content')->group(function (): void {
+    Route::post('faqs/order', [FaqController::class, 'reorder'])->name('faqs.reorder');
+    Route::resource('faqs', FaqController::class)->except('show');
+});
+
+Route::middleware('permission:testimonials.manage')->prefix('content')->group(function (): void {
+    Route::post('testimonials/order', [TestimonialController::class, 'reorder'])->name('testimonials.reorder');
+    Route::resource('testimonials', TestimonialController::class)->except('show');
 });
