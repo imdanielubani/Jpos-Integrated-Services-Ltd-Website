@@ -4,9 +4,11 @@ declare(strict_types=1);
 
 namespace App\Providers;
 
+use App\Listeners\RecordAuthenticationActivity;
 use App\Settings\Settings;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
 
@@ -23,6 +25,7 @@ final class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         $this->app->make(Settings::class)->apply();
+        Event::subscribe(RecordAuthenticationActivity::class);
 
         RateLimiter::for('forms', fn (Request $request): Limit => Limit::perMinute(self::FORM_SUBMISSIONS_PER_MINUTE)
             ->by($request->ip() ?? 'unknown'));
