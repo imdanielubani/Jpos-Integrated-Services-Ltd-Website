@@ -27,6 +27,15 @@ final class TeamAdminTest extends TestCase
     }
 
     #[Test]
+    public function the_team_and_roles_pages_open(): void
+    {
+        $this->actingAs(User::factory()->create()->assignRole('Super Admin'));
+
+        $this->get('/team-desk/settings/team')->assertOk()->assertSee('Invite someone');
+        $this->get('/team-desk/settings/roles')->assertOk()->assertSee('Create a role');
+    }
+
+    #[Test]
     public function deactivated_people_are_signed_out_on_their_next_request(): void
     {
         $this->actingAs(User::factory()->create()->assignRole('Super Admin'));

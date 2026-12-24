@@ -63,5 +63,6 @@ final class SettingsAdminTest extends TestCase
         $this->get('/team-desk/settings/whatsapp')->assertOk();
         $this->get('/team-desk/settings/contact')->assertForbidden();
         $this->get('/team-desk/settings/mail-passwords')->assertNotFound();
+        $this->get('/team-desk/settings/team')->assertForbidden();
     }
 }

@@ -24,6 +24,7 @@ use App\Http\Controllers\Admin\SettingsController;
 use App\Http\Controllers\Admin\TestimonialController;
 use App\Http\Controllers\Admin\TradeAccountController;
 use App\Http\Controllers\Admin\UserController;
+use App\Settings\SettingsRegistry;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -195,10 +196,12 @@ Route::post('content/branding/preview/end', [BrandingController::class, 'stopPre
 
 // Each settings group checks its own permission (see SettingsRegistry).
 Route::prefix('settings')->name('settings.')->group(function (): void {
+    // {group} matches registry groups only, so team, roles and the audit log keep their own routes.
+    $groups = array_keys(SettingsRegistry::groups());
     Route::get('/', [SettingsController::class, 'index'])->name('index');
-    Route::get('{group}', [SettingsController::class, 'edit'])->name('edit');
-    Route::put('{group}', [SettingsController::class, 'update'])->name('update');
-    Route::post('{group}/restore/{revision}', [SettingsController::class, 'restore'])->name('restore');
+    Route::get('{group}', [SettingsController::class, 'edit'])->whereIn('group', $groups)->name('edit');
+    Route::put('{group}', [SettingsController::class, 'update'])->whereIn('group', $groups)->name('update');
+    Route::post('{group}/restore/{revision}', [SettingsController::class, 'restore'])->whereIn('group', $groups)->name('restore');
 });
 
 Route::middleware('permission:users.manage')->prefix('settings/team')->name('users.')->group(function (): void {
