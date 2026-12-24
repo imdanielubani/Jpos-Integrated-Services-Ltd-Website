@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Http\Controllers\Admin\AccountController;
+use App\Http\Controllers\Admin\AnalyticsController;
 use App\Http\Controllers\Admin\ApartmentController;
 use App\Http\Controllers\Admin\AuditLogController;
 use App\Http\Controllers\Admin\BannerController;
@@ -40,6 +41,7 @@ use Illuminate\Support\Facades\Route;
 */
 
 Route::get('/', DashboardController::class)->middleware('permission:dashboard.view')->name('dashboard');
+Route::get('analytics', AnalyticsController::class)->middleware('permission:analytics.view')->name('analytics');
 
 Route::middleware('permission:leads.view')->prefix('leads')->name('leads.')->group(function (): void {
     Route::get('/', [LeadController::class, 'index'])->name('index');

@@ -1,4 +1,10 @@
 <x-admin.layout title="Overview" section="overview">
+    @can('analytics.view')
+        <x-slot:subnav>
+            <li><a href="{{ route('admin.dashboard') }}" class="subtab-link" aria-current="page">Overview</a></li>
+            <li><a href="{{ route('admin.analytics') }}" class="subtab-link">Analytics</a></li>
+        </x-slot:subnav>
+    @endcan
     <x-slot:bannerActions>
         @foreach ($catalogue as $label => $value)
             <span class="chip bg-cream/14 text-cream backdrop-blur-md"><span class="font-semibold">{{ $value }}</span> {{ $label }}</span>
