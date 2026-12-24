@@ -79,6 +79,9 @@ return [
     | nothing is stored or sent. Visitors are told this clearly and offered a
     | direct contact route instead.
     */
+    // Date the privacy policy and terms were last revised.
+    'legal_updated' => '2026-12-24',
+
     'preview_mode' => env('JPOS_PREVIEW_MODE', true),
 
 ];

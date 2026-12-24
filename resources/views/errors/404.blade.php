@@ -1,0 +1,1 @@
+@include('errors._page', ['code' => 404, 'heading' => 'This page has checked out.', 'text' => 'The page you are looking for has moved or no longer exists. Try one of the links below, or tell us what you were looking for.'])

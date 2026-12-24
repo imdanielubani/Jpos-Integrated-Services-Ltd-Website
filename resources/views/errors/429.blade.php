@@ -1,0 +1,1 @@
+@include('errors._page', ['code' => 429, 'heading' => 'Please slow down a little.', 'text' => 'We received several requests in a short time. Please wait a minute and try again, or reach us on WhatsApp.'])

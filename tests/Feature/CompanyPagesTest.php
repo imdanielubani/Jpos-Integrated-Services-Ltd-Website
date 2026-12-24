@@ -1,0 +1,73 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Tests\Feature;
+
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Test;
+use Tests\TestCase;
+
+final class CompanyPagesTest extends TestCase
+{
+    /** @return array<string, array{string, string}> */
+    public static function pages(): array
+    {
+        return [
+            'about' => ['/about', 'Your comfort, our priority.'],
+            'contact' => ['/contact', 'Talk to the Jpos team.'],
+            'faq' => ['/faq', 'Frequently asked questions.'],
+            'journal' => ['/journal', 'Notes on staying, pouring and building well.'],
+            'article' => ['/journal/questions-to-ask-before-buying-land', 'Questions to ask before you buy land or property'],
+            'privacy' => ['/privacy-policy', 'Nigeria Data Protection Act 2023'],
+            'terms' => ['/terms', 'Federal Republic of Nigeria'],
+        ];
+    }
+
+    #[Test]
+    #[DataProvider('pages')]
+    public function each_page_renders(string $path, string $text): void
+    {
+        $this->get($path)->assertOk()->assertSee($text);
+    }
+
+    #[Test]
+    public function the_faq_publishes_faq_schema(): void
+    {
+        $this->get('/faq')->assertSee('"@type":"FAQPage"', false)->assertSee('Can I buy a bottle for myself?');
+    }
+
+    #[Test]
+    public function articles_publish_article_schema(): void
+    {
+        $this->get('/journal/building-a-spirits-list-for-your-venue')->assertSee('"@type":"Article"', false);
+    }
+
+    #[Test]
+    public function the_contact_topic_can_be_preselected(): void
+    {
+        $this->get('/contact?topic=property')->assertSee('<option value="property" selected', false);
+    }
+
+    #[Test]
+    public function the_contact_form_validates_and_reports_honestly(): void
+    {
+        $this->post('/contact', [])->assertSessionHasErrors(['topic', 'name', 'email', 'message', 'consent']);
+
+        $this->followingRedirects()->post('/contact', [
+            'topic' => 'general', 'name' => 'Test Visitor', 'email' => 'visitor@example.com', 'message' => 'A test message for the team.', 'consent' => '1',
+        ])->assertOk()->assertSee('has not been sent');
+    }
+
+    #[Test]
+    public function the_privacy_policy_lists_the_real_cookies(): void
+    {
+        $this->get('/privacy-policy')->assertSee('jpos_age_verified')->assertSee('jpos_cookie_consent');
+    }
+
+    #[Test]
+    public function missing_pages_show_the_branded_404(): void
+    {
+        $this->get('/no-such-page')->assertNotFound()->assertSee('This page has checked out.')->assertSee('noindex', false);
+    }
+}
