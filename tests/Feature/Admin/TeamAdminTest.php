@@ -12,6 +12,13 @@ use Tests\TestCase;
 
 final class TeamAdminTest extends TestCase
 {
+    protected function setUp(): void
+    {
+        parent::setUp();
+        // These screens ask for the password again; treat it as just confirmed.
+        $this->withSession(['auth.password_confirmed_at' => time()]);
+    }
+
     #[Test]
     public function invitations_create_an_account_and_email_a_link(): void
     {

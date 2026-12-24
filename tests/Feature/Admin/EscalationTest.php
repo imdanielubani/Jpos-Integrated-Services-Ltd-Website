@@ -70,4 +70,15 @@ final class EscalationTest extends TestCase
         $this->put("/team-desk/settings/team/{$person->id}", ['role' => 'Viewer', 'job_title' => 'Assistant'])->assertRedirect();
         $this->assertSame('Assistant', $person->fresh()->job_title);
     }
+
+    #[Test]
+    public function team_roles_and_backups_ask_for_the_password_again(): void
+    {
+        $this->flushSession();
+        $owner = User::factory()->create()->assignRole('Super Admin');
+
+        foreach (['/team-desk/settings/team', '/team-desk/settings/roles', '/team-desk/settings/system'] as $page) {
+            $this->actingAs($owner)->get($page)->assertRedirect(route('password.confirm'));
+        }
+    }
 }

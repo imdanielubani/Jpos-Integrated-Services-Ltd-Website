@@ -16,6 +16,8 @@ final class SystemAdminTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
+        // These screens ask for the password again; treat it as just confirmed.
+        $this->withSession(['auth.password_confirmed_at' => time()]);
         Storage::fake('local');
         Storage::fake('public');
     }

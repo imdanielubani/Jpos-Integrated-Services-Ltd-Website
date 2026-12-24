@@ -212,7 +212,9 @@ Route::prefix('settings')->name('settings.')->group(function (): void {
     Route::post('{group}/restore/{revision}', [SettingsController::class, 'restore'])->whereIn('group', $groups)->name('restore');
 });
 
-Route::middleware('permission:users.manage')->prefix('settings/team')->name('users.')->group(function (): void {
+// Team, roles and backups ask for the password again, so a borrowed or stolen
+// session cannot add administrators, widen access or take a copy of the data.
+Route::middleware(['permission:users.manage', 'password.confirm'])->prefix('settings/team')->name('users.')->group(function (): void {
     Route::get('/', [UserController::class, 'index'])->name('index');
     Route::post('/', [UserController::class, 'store'])->middleware('throttle:10,1')->name('store');
     Route::put('{user}', [UserController::class, 'update'])->name('update');
@@ -221,7 +223,7 @@ Route::middleware('permission:users.manage')->prefix('settings/team')->name('use
     Route::post('{user}/invitation', [UserController::class, 'resend'])->middleware('throttle:10,1')->name('resend');
 });
 
-Route::middleware('permission:roles.manage')->prefix('settings/roles')->name('roles.')->group(function (): void {
+Route::middleware(['permission:roles.manage', 'password.confirm'])->prefix('settings/roles')->name('roles.')->group(function (): void {
     Route::get('/', [RoleController::class, 'index'])->name('index');
     Route::post('/', [RoleController::class, 'store'])->name('store');
     Route::put('{role}', [RoleController::class, 'update'])->name('update');
@@ -263,7 +265,7 @@ Route::prefix('notifications')->name('notifications.')->group(function (): void 
     Route::get('{id}', [NotificationController::class, 'open'])->whereUuid('id')->name('open');
 });
 
-Route::prefix('settings/system')->name('system.')->middleware('permission:backups.manage')->group(function (): void {
+Route::prefix('settings/system')->name('system.')->middleware(['permission:backups.manage', 'password.confirm'])->group(function (): void {
     Route::get('/', [SystemController::class, 'index'])->name('index');
     Route::post('backups', [SystemController::class, 'backup'])->middleware('throttle:3,10')->name('backup');
     Route::get('backups/{name}', [SystemController::class, 'download'])->name('download');

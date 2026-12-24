@@ -14,6 +14,8 @@ final class RolesAdminTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
+        // These screens ask for the password again; treat it as just confirmed.
+        $this->withSession(['auth.password_confirmed_at' => time()]);
         $this->actingAs(User::factory()->create()->assignRole('Super Admin'));
     }
 
