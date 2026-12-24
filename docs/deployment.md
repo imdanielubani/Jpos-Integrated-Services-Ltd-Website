@@ -1,0 +1,206 @@
+# Deploying the website
+
+This guide covers deploying the website and its dashboard to shared or cloud
+hosting with SSH access. The company's chosen host is HostBeak. Its control
+panel labels are not reproduced here: where a step says "in the control
+panel", use the matching HostBeak option, and confirm the items in section 1
+with HostBeak support before starting.
+
+## 1. Confirm with the host
+
+| Item | Needed |
+|------|--------|
+| PHP | The version required in `composer.json`, selectable per domain |
+| PHP extensions | ctype, curl, fileinfo, gd, mbstring, openssl, pdo_mysql, tokenizer, xml, zip |
+| Database | One MySQL or MariaDB database and user |
+| SSH | Shell access, with `composer` available or installable |
+| Cron | A cron job that can run every minute |
+| Email | SMTP host, port, username and password for a company mailbox |
+| SSL | A certificate for the domain, with HTTPS forced |
+| Document root | The ability to point the domain at a folder, or to replace `public_html` with a link |
+
+Note each answer before going on. If cron cannot run every minute, emails are
+still saved and logged but are sent only when the scheduler runs.
+
+## 2. Build the front end on your computer
+
+Hosting plans rarely include Node.js, and `public/build` is not stored in Git.
+
+```bash
+npm ci
+npm run build
+```
+
+## 3. Put the code on the server
+
+Clone the repository next to the web root, never inside it, so application
+files cannot be reached from the web:
+
+```bash
+cd ~                      # or the folder that holds public_html
+git clone <repository url> jpos
+cd jpos
+composer install --no-dev --optimize-autoloader
+```
+
+Upload the `public/build` folder from step 2 to `jpos/public/build` with SFTP.
+
+## 4. Serve the `public` folder only
+
+The web server must serve `jpos/public`, never the project root. Either set
+the domain's document root to that folder in the control panel, or keep a
+copy of `public_html` and replace it with a link:
+
+```bash
+mv public_html public_html_backup
+ln -s ~/jpos/public public_html
+```
+
+## 5. Configure the environment
+
+```bash
+cd ~/jpos
+cp .env.example .env
+php artisan key:generate
+```
+
+Edit `.env` on the server. It must never be committed or shared.
+
+```dotenv
+APP_ENV=production
+APP_DEBUG=false
+APP_URL=https://YOUR-DOMAIN
+LOG_LEVEL=warning
+
+DB_CONNECTION=mysql
+DB_HOST=localhost
+DB_PORT=3306
+DB_DATABASE=...
+DB_USERNAME=...
+DB_PASSWORD=...
+
+SESSION_DRIVER=database
+SESSION_SECURE_COOKIE=true
+QUEUE_CONNECTION=database
+CACHE_STORE=file
+
+MAIL_MAILER=smtp
+MAIL_SCHEME=smtps            # or leave null for STARTTLS on port 587
+MAIL_HOST=...
+MAIL_PORT=465
+MAIL_USERNAME=...
+MAIL_PASSWORD=...
+MAIL_FROM_ADDRESS=...        # a mailbox on the company domain
+
+JPOS_ADMIN_PATH=...          # long and unguessable, see below
+JPOS_REQUIRE_TWO_FACTOR=false
+JPOS_PREVIEW_MODE=true
+```
+
+Create the private dashboard address with:
+
+```bash
+php -r "echo 'office-'.bin2hex(random_bytes(6)), PHP_EOL;"
+```
+
+Share it only with the team. The dashboard is not linked from the website,
+and its pages tell search engines not to index them.
+
+The SMTP password lives only in `.env`. The dashboard never stores it; the
+sender name, reply address and the inbox for each division are set in
+**Settings → Email delivery** once you can sign in.
+
+## 6. Database, storage and caches
+
+```bash
+php artisan migrate --force
+php artisan db:seed --force          # roles, permissions and the starting content
+php artisan storage:link
+chmod -R 775 storage bootstrap/cache
+php artisan optimize
+```
+
+The seeders only add what is missing, so running them again after an update
+does not overwrite anything edited in the dashboard.
+
+## 7. The scheduler
+
+Add one cron job in the control panel, running every minute:
+
+```
+* * * * * cd ~/jpos && php artisan schedule:run >> /dev/null 2>&1
+```
+
+It sends queued emails, takes the nightly backup at 02:30 Lagos time and
+clears old failed jobs. The system page in the dashboard shows when it last
+ran.
+
+## 8. The first Super Admin
+
+```bash
+php artisan jpos:invite-admin owner@YOUR-DOMAIN "Full Name"
+```
+
+The invitation email has a link to choose a password. If email is not
+working yet, add `--show-link` to print the link instead, and open it within
+the time shown. After signing in, open **Your account**, turn on two step
+sign in, then set `JPOS_REQUIRE_TWO_FACTOR=true` and run
+`php artisan optimize` so everyone must use it.
+
+## 9. Check the deployment
+
+```bash
+php artisan jpos:check
+```
+
+Then in a browser:
+
+- [ ] The homepage loads over `https://` with styles and the hero video.
+- [ ] `https://YOUR-DOMAIN/.env` returns 403 or 404.
+- [ ] `https://YOUR-DOMAIN/up` returns a success page.
+- [ ] Spirits pages ask for age confirmation first.
+- [ ] A test message from the contact page appears in the dashboard inbox,
+      the division inbox receives an email, and the sender gets a confirmation.
+- [ ] Emails → Delivery log shows both emails as sent.
+- [ ] Settings → System shows every check as fine, and **Back up now** works.
+- [ ] Response headers include `Content-Security-Policy` and `X-Content-Type-Options`.
+
+## 10. Updating the site
+
+```bash
+cd ~/jpos
+php artisan down
+git pull
+composer install --no-dev --optimize-autoloader
+# upload the new public/build folder from a local npm run build
+php artisan migrate --force
+php artisan db:seed --force
+php artisan optimize
+php artisan up
+```
+
+## 11. Backups and restoring
+
+A backup of the database and uploaded media runs every night and the newest
+fourteen are kept in `storage/app/private/backups`. Download one regularly
+from **Settings → System** and keep it somewhere private: backups include
+team accounts with their encrypted passwords.
+
+To restore, upload the backup to that folder and run:
+
+```bash
+php artisan down
+php artisan jpos:restore-backup jpos-backup-YYYYMMDD-HHMMSS.zip
+php artisan up
+```
+
+The restore replaces every record in one step; if it fails, nothing in the
+database is changed.
+
+## 12. Going live with search engines
+
+When the content checklist (`docs/client-content-checklist.md`) is complete,
+set `JPOS_PREVIEW_MODE=false`, run `php artisan optimize`, then submit
+`https://YOUR-DOMAIN/sitemap.xml` in Google Search Console. While preview
+mode is on, `robots.txt` keeps the site out of search results; the forms and
+dashboard work either way.
