@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Database\Seeders;
 
 use App\Content\HomeSections;
+use App\Content\SiteMenus;
 use App\Models\Apartment;
 use App\Models\Brand;
 use App\Models\Faq;
@@ -34,6 +35,7 @@ final class ContentSeeder extends Seeder
             $this->testimonials();
             $this->legal();
             app(HomeSections::class)->sync();
+            app(SiteMenus::class)->seed();
         });
     }
 

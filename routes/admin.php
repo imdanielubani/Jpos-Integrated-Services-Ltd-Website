@@ -12,6 +12,7 @@ use App\Http\Controllers\Admin\HomepageController;
 use App\Http\Controllers\Admin\LeadController;
 use App\Http\Controllers\Admin\LegalPageController;
 use App\Http\Controllers\Admin\MediaController;
+use App\Http\Controllers\Admin\NavigationController;
 use App\Http\Controllers\Admin\PostController;
 use App\Http\Controllers\Admin\PropertyController;
 use App\Http\Controllers\Admin\PropertySubmissionController;
@@ -159,4 +160,13 @@ Route::middleware('permission:content.manage')->prefix('content/homepage')->name
     Route::put('{section}', [HomepageController::class, 'update'])->name('update');
     Route::post('{section}/visibility', [HomepageController::class, 'toggle'])->name('toggle');
     Route::post('{section}/discard', [HomepageController::class, 'discard'])->name('discard');
+});
+
+Route::middleware('permission:content.manage')->prefix('content/navigation')->name('navigation.')->group(function (): void {
+    Route::get('/', [NavigationController::class, 'index'])->name('index');
+    Route::post('/', [NavigationController::class, 'store'])->name('store');
+    Route::put('{item}', [NavigationController::class, 'update'])->name('update');
+    Route::delete('{item}', [NavigationController::class, 'destroy'])->name('destroy');
+    Route::post('{item}/visibility', [NavigationController::class, 'toggle'])->name('toggle');
+    Route::post('{item}/move', [NavigationController::class, 'move'])->name('move');
 });

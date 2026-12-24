@@ -3,19 +3,8 @@
 @php
     $contact = config('jpos.contact');
     $tel = fn (string $number): string => 'tel:'.preg_replace('/\s+/', '', $number);
-    $divisions = [
-        ['label' => 'Serviced Apartments', 'url' => route('apartments.index')],
-        ['label' => 'Premium Spirits', 'url' => route('spirits.index')],
-        ['label' => 'Real Estate', 'url' => route('real-estate.index')],
-        ['label' => 'List your property', 'url' => route('real-estate.list')],
-        ['label' => 'Trade account', 'url' => route('spirits.trade')],
-    ];
-    $company = [
-        ['label' => 'About us', 'url' => route('about')],
-        ['label' => 'Insights', 'url' => route('blog.index')],
-        ['label' => 'FAQ', 'url' => route('faq')],
-        ['label' => 'Contact us', 'url' => route('contact')],
-    ];
+    // Footer columns are managed in the dashboard (Content, Navigation).
+    $columns = \App\Support\Navigation::footer();
 @endphp
 
 <footer class="px-2 pt-3 pb-2 sm:px-3 sm:pt-4 sm:pb-3" aria-labelledby="footer-heading">
@@ -53,23 +42,16 @@
                     <p class="mt-6 max-w-sm text-sm leading-relaxed text-cream/75">{{ config('jpos.description') }}</p>
                 </div>
 
-                <nav class="col-span-2 sm:col-span-3 lg:col-span-2 lg:col-start-6" aria-labelledby="footer-divisions">
-                    <h3 id="footer-divisions" class="footer-label">Divisions</h3>
-                    <ul class="mt-4">
-                        @foreach ($divisions as $link)
-                            <li><a href="{{ $link['url'] }}" class="footer-link">{{ $link['label'] }}</a></li>
-                        @endforeach
-                    </ul>
-                </nav>
-
-                <nav class="col-span-2 sm:col-span-2 lg:col-span-2" aria-labelledby="footer-company">
-                    <h3 id="footer-company" class="footer-label">Company</h3>
-                    <ul class="mt-4">
-                        @foreach ($company as $link)
-                            <li><a href="{{ $link['url'] }}" class="footer-link">{{ $link['label'] }}</a></li>
-                        @endforeach
-                    </ul>
-                </nav>
+                @foreach (array_values($columns) as $i => $column)
+                    <nav @class(['col-span-2 lg:col-span-2', 'sm:col-span-3 lg:col-start-6' => $i === 0, 'sm:col-span-2' => $i > 0]) aria-labelledby="footer-col-{{ $i }}">
+                        <h3 id="footer-col-{{ $i }}" class="footer-label">{{ $column['label'] }}</h3>
+                        <ul class="mt-4">
+                            @foreach ($column['children'] as $link)
+                                <li><a href="{{ $link['url'] }}" class="footer-link">{{ $link['label'] }}</a></li>
+                            @endforeach
+                        </ul>
+                    </nav>
+                @endforeach
 
                 <div class="col-span-full sm:col-span-3 lg:col-span-3">
                     <h3 class="footer-label">Get in touch</h3>

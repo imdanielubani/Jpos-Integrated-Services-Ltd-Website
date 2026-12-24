@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Models;
 
+use App\Content\ContentCache;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -17,7 +18,14 @@ final class NavigationItem extends Model
 {
     public const MENUS = ['main' => 'Main menu', 'footer' => 'Footer'];
 
-    protected $fillable = ['menu', 'parent_id', 'label', 'route_name', 'url', 'is_enabled', 'is_system', 'sort_order'];
+    protected $fillable = ['menu', 'group_key', 'parent_id', 'label', 'note', 'route_name', 'url', 'is_enabled', 'is_system', 'sort_order'];
+
+    protected static function booted(): void
+    {
+        $flush = fn (NavigationItem $item) => ContentCache::flush("navigation.{$item->menu}");
+        self::saved($flush);
+        self::deleted($flush);
+    }
 
     protected function casts(): array
     {

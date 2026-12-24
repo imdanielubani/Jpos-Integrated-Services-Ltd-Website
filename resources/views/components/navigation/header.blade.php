@@ -22,11 +22,11 @@
             <nav aria-label="Main" class="header-tile hidden p-1.5 lg:block" x-on:click.outside="closeAll()">
                 <ul class="flex h-full items-center gap-0.5">
                     @foreach ($items as $index => $item)
-                        @php($active = request()->routeIs($item['active']))
+                        @php($active = $item['active'] && request()->routeIs($item['active']))
                         <li class="relative h-full"
                             @if ($item['children']) x-on:mouseenter="openMenu({{ $index }})" x-on:mouseleave="closeMenu({{ $index }})" @endif>
                             <div @class(['nav-pill', 'is-active' => $active])>
-                                <a href="{{ route($item['route']) }}" @if ($active) aria-current="page" @endif class="flex h-full items-center gap-2 whitespace-nowrap pl-3 xl:pl-4 {{ $item['children'] ? 'pr-1' : 'pr-3 xl:pr-4' }}">
+                                <a href="{{ $item['url'] }}" @if ($active) aria-current="page" @endif class="flex h-full items-center gap-2 whitespace-nowrap pl-3 xl:pl-4 {{ $item['children'] ? 'pr-1' : 'pr-3 xl:pr-4' }}">
                                     {{ $item['label'] }}
                                     @if (! empty($item['count']))
                                         <span class="nav-count hidden xl:inline" aria-label="{{ $item['count'] }} listed">{{ str_pad((string) $item['count'], 2, '0', STR_PAD_LEFT) }}</span>
@@ -121,7 +121,7 @@
             <nav aria-label="Main" class="container-site flex-1 pt-6 pb-10">
                 <ul class="divide-y divide-cream/10 border-y border-cream/10" x-data="{ section: null }">
                     @foreach ($items as $index => $item)
-                        @php($active = request()->routeIs($item['active']))
+                        @php($active = $item['active'] && request()->routeIs($item['active']))
                         <li class="mobile-menu-item" style="--i: {{ $index }}">
                             @if ($item['children'])
                                 <button type="button"
@@ -133,9 +133,9 @@
                                     <x-ui.icon name="plus" :size="22" class="text-brass transition-transform duration-300" ::class="section === {{ $index }} && 'rotate-45'" />
                                 </button>
                                 <ul id="mobile-section-{{ $index }}" x-show="section === {{ $index }}" x-collapse.duration.400ms x-cloak class="pb-5">
-                                    @unless (collect($item['children'])->contains('url', route($item['route'])))
+                                    @unless (collect($item['children'])->contains('url', $item['url']))
                                         <li>
-                                            <a href="{{ route($item['route']) }}" class="flex min-h-11 items-center gap-2 text-base font-medium text-brass">
+                                            <a href="{{ $item['url'] }}" class="flex min-h-11 items-center gap-2 text-base font-medium text-brass">
                                                 {{ $item['label'] }} overview <x-ui.icon name="arrow-right" :size="16" />
                                             </a>
                                         </li>
@@ -145,7 +145,7 @@
                                     @endforeach
                                 </ul>
                             @else
-                                <a href="{{ route($item['route']) }}"
+                                <a href="{{ $item['url'] }}"
                                    @if ($active) aria-current="page" @endif
                                    @class(['flex items-center justify-between py-5 font-display text-[1.75rem] leading-none', 'text-brass' => $active])>
                                     {{ $item['label'] }}

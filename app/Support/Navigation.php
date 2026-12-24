@@ -7,59 +7,46 @@ namespace App\Support;
 use App\Content\ApartmentRepository;
 use App\Content\BrandRepository;
 use App\Content\PropertyRepository;
+use App\Content\SiteMenus;
 
 /**
- * Primary site navigation shared by the header, mobile menu and footer.
+ * Primary site navigation shared by the header and mobile menu, built from
+ * the menu editors manage in the dashboard.
  */
 final class Navigation
 {
+    /** Listing counts shown beside these top level items. */
+    private const COUNTS = [
+        'apartments.index' => ApartmentRepository::class,
+        'spirits.index' => BrandRepository::class,
+        'real-estate.index' => PropertyRepository::class,
+    ];
+
     /**
-     * @return list<array{label: string, route: string, active: string, count?: int, children: list<array{label: string, url: string, note?: string}>}>
+     * @return list<array{label: string, url: string, active: ?string, count?: int, children: list<array{label: string, url: string, note?: ?string}>}>
      */
     public static function primary(): array
     {
-        return [
-            [
-                'label' => 'Apartments',
-                'route' => 'apartments.index',
-                'active' => 'apartments.*',
-                'count' => app(ApartmentRepository::class)->all()->count(),
-                'children' => [
-                    ['label' => 'All apartments', 'url' => route('apartments.index'), 'note' => 'Short lets and long stays'],
-                    ...collect(config('jpos.locations'))
-                        ->map(fn (string $city, string $key): array => [
-                            'label' => "Stay in {$city}",
-                            'url' => route('apartments.index', ['location' => $key]),
-                        ])->values()->all(),
-                ],
-            ],
-            [
-                'label' => 'Spirits',
-                'route' => 'spirits.index',
-                'active' => 'spirits.*',
-                'count' => app(BrandRepository::class)->all()->count(),
-                'children' => [
-                    ['label' => 'Our brands', 'url' => route('spirits.brands'), 'note' => 'The full trade portfolio'],
-                    ['label' => 'Request a quote', 'url' => route('spirits.quote')],
-                    ['label' => 'Become a distributor', 'url' => route('spirits.distributor')],
-                    ['label' => 'Open a trade account', 'url' => route('spirits.trade')],
-                ],
-            ],
-            [
-                'label' => 'Real Estate',
-                'route' => 'real-estate.index',
-                'active' => 'real-estate.*',
-                'count' => app(PropertyRepository::class)->all()->count(),
-                'children' => [
-                    ['label' => 'All listings', 'url' => route('real-estate.listings'), 'note' => 'Homes, land and commercial'],
-                    ['label' => 'For sale', 'url' => route('real-estate.listings', ['type' => 'sale'])],
-                    ['label' => 'For rent', 'url' => route('real-estate.listings', ['type' => 'rent'])],
-                    ['label' => 'Land', 'url' => route('real-estate.listings', ['type' => 'land'])],
-                    ['label' => 'List your property', 'url' => route('real-estate.list')],
-                ],
-            ],
-            ['label' => 'About', 'route' => 'about', 'active' => 'about', 'children' => []],
-            ['label' => 'Contact us', 'route' => 'contact', 'active' => 'contact', 'children' => []],
-        ];
+        return collect(app(SiteMenus::class)->tree('main'))->map(function (array $item): array {
+            $route = $item['route'];
+            $counter = self::COUNTS[$route] ?? null;
+
+            return [
+                'label' => $item['label'],
+                'url' => $item['url'],
+                // apartments.index highlights every apartments.* page.
+                'active' => $route ? (str_contains($route, '.') ? strtok($route, '.').'.*' : $route) : null,
+                'count' => $counter ? app($counter)->all()->count() : null,
+                'children' => $item['children'],
+            ];
+        })->all();
+    }
+
+    /** @return array<string, array{label: string, children: list<array{label: string, url: string}>}> footer columns by key */
+    public static function footer(): array
+    {
+        return collect(app(SiteMenus::class)->tree('footer'))
+            ->mapWithKeys(fn (array $group): array => [$group['group_key'] ?? $group['label'] => ['label' => $group['label'], 'children' => $group['children']]])
+            ->all();
     }
 }
