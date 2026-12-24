@@ -32,7 +32,7 @@
             <section class="border-t border-border bg-cream py-20" aria-labelledby="more-title">
                 <div class="container-site">
                     <h2 id="more-title" class="text-title">More insights</h2>
-                    <div class="mt-10 grid gap-x-6 gap-y-14 sm:grid-cols-2">
+                    <div class="mt-10 grid gap-x-6 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
                         @foreach ($related as $other)<x-cards.post :post="$other" />@endforeach
                     </div>
                 </div>

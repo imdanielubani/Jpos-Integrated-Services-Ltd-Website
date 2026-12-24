@@ -45,7 +45,7 @@ final class BlogController extends Controller
                 'mainEntityOfPage' => route('blog.show', $post->slug),
             ]]),
             'post' => $post,
-            'related' => $this->posts->related($post, 2),
+            'related' => $this->posts->related($post, 3),
         ]);
     }
 }

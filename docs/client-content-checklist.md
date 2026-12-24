@@ -47,7 +47,7 @@ out of search engine listing data.
 
 ## Insights (`resources/data/posts.php`)
 
-- [ ] Review the three guides, then approve, edit or remove them
+- [ ] Review the four guides, then approve, edit or remove them
 
 ## Going live
 

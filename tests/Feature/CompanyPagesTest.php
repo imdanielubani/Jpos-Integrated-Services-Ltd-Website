@@ -32,6 +32,17 @@ final class CompanyPagesTest extends TestCase
     }
 
     #[Test]
+    public function insights_list_every_guide_and_articles_suggest_three_more(): void
+    {
+        $this->get('/insights')->assertOk()->assertSee('Making a long stay feel like home');
+
+        $this->get('/insights/making-a-long-stay-feel-like-home')
+            ->assertOk()
+            ->assertViewHas('related', fn ($related) => $related->count() === 3
+                && $related->doesntContain('slug', 'making-a-long-stay-feel-like-home'));
+    }
+
+    #[Test]
     public function old_journal_links_redirect_to_insights(): void
     {
         $this->get('/journal')->assertRedirect('/insights');

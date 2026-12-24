@@ -7,7 +7,7 @@
         <div class="container-site">
             <h2 class="sr-only">Latest articles</h2>
             @if ($posts->isNotEmpty())
-                <x-cards.post :post="$posts->first()" large class="lg:max-w-4xl" />
+                <x-cards.post :post="$posts->first()" large />
                 @if ($posts->count() > 1)
                     <div class="mt-20 grid gap-x-6 gap-y-14 border-t border-border pt-14 sm:grid-cols-2 lg:grid-cols-3" data-stagger="0.1">
                         @foreach ($posts->skip(1) as $post)
