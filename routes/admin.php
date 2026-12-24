@@ -19,6 +19,7 @@ use App\Http\Controllers\Admin\PostController;
 use App\Http\Controllers\Admin\PropertyController;
 use App\Http\Controllers\Admin\PropertySubmissionController;
 use App\Http\Controllers\Admin\QuoteRequestController;
+use App\Http\Controllers\Admin\RoleController;
 use App\Http\Controllers\Admin\SettingsController;
 use App\Http\Controllers\Admin\TestimonialController;
 use App\Http\Controllers\Admin\TradeAccountController;
@@ -207,4 +208,11 @@ Route::middleware('permission:users.manage')->prefix('settings/team')->name('use
     Route::post('{user}/deactivate', [UserController::class, 'deactivate'])->name('deactivate');
     Route::post('{user}/reactivate', [UserController::class, 'reactivate'])->name('reactivate');
     Route::post('{user}/invitation', [UserController::class, 'resend'])->middleware('throttle:10,1')->name('resend');
+});
+
+Route::middleware('permission:roles.manage')->prefix('settings/roles')->name('roles.')->group(function (): void {
+    Route::get('/', [RoleController::class, 'index'])->name('index');
+    Route::post('/', [RoleController::class, 'store'])->name('store');
+    Route::put('{role}', [RoleController::class, 'update'])->name('update');
+    Route::delete('{role}', [RoleController::class, 'destroy'])->name('destroy');
 });
