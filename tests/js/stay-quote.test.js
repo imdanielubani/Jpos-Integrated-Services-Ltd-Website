@@ -44,3 +44,25 @@ describe('bookingMessage', () => {
         expect(text).toBe('Hello Jpos, I would like to book the Two Bedroom Duplex for 1 guest. Which dates are available?');
     });
 });
+
+describe('bookingMessage templates', () => {
+    it('fills a custom template from the dashboard', () => {
+        const text = bookingMessage({
+            apartment: 'Studio', guests: 2, checkin: '2027-02-10', checkout: '2027-02-11', nights: 1, estimate: null,
+            template: 'Hi, {apartment}{stay}, {guests}.{question}',
+        });
+        expect(text).toBe('Hi, Studio from 10 February 2027 to 11 February 2027 (1 night), 2 guests. Is it available?');
+    });
+
+    it('falls back to the standard wording when the template is empty', () => {
+        const text = bookingMessage({ apartment: 'Studio', guests: 1, nights: 0, estimate: null, template: '' });
+        expect(text).toBe('Hello Jpos, I would like to book the Studio for 1 guest. Which dates are available?');
+    });
+});
+
+describe('trackBooking', () => {
+    it('does nothing without a tracking address', async () => {
+        const { trackBooking } = await import('../../resources/js/stay-quote.js');
+        expect(trackBooking('', 't', {})).toBe(false);
+    });
+});

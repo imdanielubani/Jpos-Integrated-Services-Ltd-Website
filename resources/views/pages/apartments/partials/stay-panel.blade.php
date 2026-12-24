@@ -10,8 +10,11 @@
         'max' => $apartment->max_guests ?? config('jpos.apartments.max_guests'),
         'apartment' => $apartment->name,
         'whatsapp' => preg_replace('/\D+/', '', (string) config('jpos.whatsapp.number')),
+        'template' => $apartment->whatsapp_message ?: config('jpos.whatsapp.booking_message'),
+        'track' => route('apartments.whatsapp', $apartment->slug),
+        'token' => csrf_token(),
     ];
-    $fallback = \App\Support\WhatsApp::link($apartment->name, "Hello Jpos, I would like to book the {$apartment->name}. Which dates are available?");
+    $fallback = \App\Support\WhatsApp::link($apartment->name, \App\Support\WhatsApp::bookingMessage($apartment->name, $initial['template']));
 @endphp
 
 <div x-data="stayQuote(@js($initial))"

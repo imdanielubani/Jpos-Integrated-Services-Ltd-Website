@@ -17,6 +17,9 @@ final class AppServiceProvider extends ServiceProvider
     /** Maximum form submissions per visitor per minute. */
     private const FORM_SUBMISSIONS_PER_MINUTE = 8;
 
+    /** Maximum recorded WhatsApp booking taps per visitor per minute. */
+    private const WHATSAPP_TAPS_PER_MINUTE = 20;
+
     public function register(): void
     {
         $this->app->singleton(Settings::class);
@@ -28,6 +31,8 @@ final class AppServiceProvider extends ServiceProvider
         Event::subscribe(RecordAuthenticationActivity::class);
 
         RateLimiter::for('forms', fn (Request $request): Limit => Limit::perMinute(self::FORM_SUBMISSIONS_PER_MINUTE)
+            ->by($request->ip() ?? 'unknown'));
+        RateLimiter::for('whatsapp', fn (Request $request): Limit => Limit::perMinute(self::WHATSAPP_TAPS_PER_MINUTE)
             ->by($request->ip() ?? 'unknown'));
     }
 }

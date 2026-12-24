@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\ApartmentController;
+use App\Http\Controllers\ApartmentWhatsAppController;
 use App\Http\Controllers\BlogController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\HomeController;
@@ -20,6 +21,8 @@ Route::get('/', HomeController::class)->name('home');
 Route::prefix('apartments')->name('apartments.')->group(function (): void {
     Route::get('/', [ApartmentController::class, 'index'])->name('index');
     Route::get('{slug}', [ApartmentController::class, 'show'])->name('show');
+    Route::post('{slug}/whatsapp', ApartmentWhatsAppController::class)
+        ->middleware('throttle:whatsapp')->name('whatsapp');
 
     // Bookings are arranged on WhatsApp; old booking links lead back to the apartment.
     Route::get('{slug}/book/{step?}', fn (string $slug) => redirect()->route('apartments.show', $slug, 301))
