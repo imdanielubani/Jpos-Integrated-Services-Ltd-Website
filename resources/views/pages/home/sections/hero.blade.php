@@ -5,8 +5,8 @@
 @endpush
 
 <section class="relative isolate bg-cream text-cream" data-hero data-surface="dark" aria-labelledby="hero-title">
-    <div class="relative flex min-h-[86svh] flex-col justify-end overflow-hidden bg-ink lg:min-h-[100svh]">
-        <div class="absolute inset-0 -z-10" data-hero-media>
+    <div class="relative flex min-h-[86svh] flex-col justify-end overflow-hidden lg:min-h-[100svh]">
+        <div class="absolute inset-0 -z-10 bg-ink" data-hero-media>
             <x-ui.picture src="apartments/hero-grey-lounge-wide"
                           alt="Living room in a Jpos serviced apartment in Abuja, with a modular grey sofa, sculpted wall panels and warm cove lighting"
                           sizes="100vw" loading="eager" fetchpriority="high"
