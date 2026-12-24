@@ -1,11 +1,13 @@
 @props(['page'])
 
 {{-- Floating WhatsApp button and the cookie notice share one corner, so
-     the button steps aside while the notice is open. --}}
+     the button steps aside while the notice is open. It also waits until
+     the home hero, which has its own WhatsApp button, scrolls away. --}}
 <div x-data="cookieConsent" x-on:jpos:cookie-settings.window="reopen()" class="contents">
-    <a href="{{ \App\Support\WhatsApp::link($page) }}" target="_blank" rel="noopener"
-       class="whatsapp-float fixed right-4 bottom-4 z-40 flex size-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_10px_30px_-8px_rgb(37_211_102_/_0.6)] hover:bg-[#1ebe5b] transition-transform duration-300 hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink sm:right-6 sm:bottom-6"
-       :class="open && 'max-sm:hidden'"
+    <a href="{{ \App\Support\WhatsApp::link($page) }}" target="_blank" rel="noopener" x-data="whatsappFloat"
+       :tabindex="overHero ? -1 : null" :aria-hidden="overHero ? 'true' : null"
+       class="whatsapp-float fixed right-4 bottom-4 z-40 flex size-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_10px_30px_-8px_rgb(37_211_102_/_0.6)] hover:bg-[#1ebe5b] transition-all duration-300 hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink sm:right-6 sm:bottom-6"
+       :class="[open && 'max-sm:hidden', overHero && 'pointer-events-none translate-y-4 opacity-0']"
        aria-label="Chat with Jpos on WhatsApp (opens in a new tab)">
         <x-ui.icon name="whatsapp" :size="26" />
     </a>

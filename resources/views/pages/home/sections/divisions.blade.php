@@ -40,11 +40,11 @@
                data-reveal-item>
                 <div class="media-zoom absolute inset-0 -z-10" aria-hidden="true">
                     <x-ui.picture src="spirits/band-teeling-bar" alt="" sizes="(min-width: 1024px) 42vw, 100vw" class="h-full w-full object-cover object-[60%_center]" />
-                    <div class="absolute inset-0 bg-linear-to-t from-cask via-cask/65 to-cask/5"></div>
+                    <div class="absolute inset-0 bg-linear-to-t from-cask via-cask/65 to-cask/45"></div>
                 </div>
-                <div class="flex items-start justify-between gap-6">
-                    <p class="eyebrow text-brass">02 · Premium Spirits</p>
-                    <span class="rounded-full border border-brass/40 px-3 py-1 text-[0.6875rem] font-semibold tracking-wider text-brass uppercase">Trade · 18+</span>
+                <div class="flex items-center justify-between gap-3">
+                    <p class="eyebrow whitespace-nowrap text-brass">02 · Premium Spirits</p>
+                    <span class="shrink-0 rounded-full border border-brass/40 bg-cask/60 px-3 py-1 text-[0.6875rem] font-semibold tracking-wider whitespace-nowrap text-brass uppercase backdrop-blur-sm">Trade · 18+</span>
                 </div>
                 <div>
                     <h3 class="max-w-sm text-title text-cream">A considered portfolio for the hospitality trade.</h3>
@@ -64,11 +64,11 @@
                data-reveal-item>
                 <div class="media-zoom absolute inset-0 -z-10" aria-hidden="true">
                     <x-ui.picture src="real-estate/for-sale-abuja-tower" alt="" sizes="(min-width: 1024px) 42vw, 100vw" class="h-full w-full object-cover" />
-                    <div class="absolute inset-0 bg-linear-to-t from-ink via-ink/65 to-ink/5"></div>
+                    <div class="absolute inset-0 bg-linear-to-t from-ink via-ink/65 to-ink/45"></div>
                 </div>
-                <div class="flex items-start justify-between gap-6">
-                    <p class="eyebrow text-brass">03 · Real Estate</p>
-                    <span class="rounded-full border border-brass/40 px-3 py-1 text-[0.6875rem] font-semibold tracking-wider text-brass uppercase">Buy · Rent · List</span>
+                <div class="flex items-center justify-between gap-3">
+                    <p class="eyebrow whitespace-nowrap text-brass">03 · Real Estate</p>
+                    <span class="shrink-0 rounded-full border border-brass/40 bg-ink/60 px-3 py-1 text-[0.6875rem] font-semibold tracking-wider whitespace-nowrap text-brass uppercase backdrop-blur-sm">Buy · Rent · List</span>
                 </div>
                 <div>
                     <h3 class="max-w-sm text-title text-cream">Buy, rent, sell or list with confidence.</h3>

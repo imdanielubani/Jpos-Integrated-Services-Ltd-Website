@@ -16,7 +16,7 @@
     </span>
     <span class="mt-4 flex items-start justify-between gap-3">
         <span>
-            <span class="block font-display text-xl leading-snug text-cream transition-colors duration-500 group-hover:text-brass">{{ $brand->name }}</span>
+            <span class="block font-display text-lg leading-snug sm:text-xl text-cream transition-colors duration-500 group-hover:text-brass">{{ $brand->name }}</span>
             <span class="mt-1 block text-sm text-cream/70">{{ $brand->style }}@if ($detail && $brand->origin) <span aria-hidden="true">·</span> {{ $brand->origin }}@endif</span>
         </span>
         <x-ui.icon name="arrow-up-right" :size="16" class="mt-1.5 shrink-0 text-brass opacity-0 transition-opacity duration-500 group-hover:opacity-100" />

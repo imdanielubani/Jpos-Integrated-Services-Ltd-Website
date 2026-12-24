@@ -107,7 +107,7 @@
                 <ul class="flex flex-wrap gap-x-6">
                     <li><a href="{{ route('privacy') }}" class="inline-flex min-h-10 items-center hover:text-cream">Privacy Policy</a></li>
                     <li><a href="{{ route('terms') }}" class="inline-flex min-h-10 items-center hover:text-cream">Terms &amp; Conditions</a></li>
-                    <li><button type="button" x-data x-on:click="$dispatch('jpos:cookie-settings')" class="inline-flex min-h-10 cursor-pointer items-center hover:text-cream">Cookie settings</button></li>
+                    <li><button type="button" x-data x-on:click="$dispatch('jpos:cookie-settings')" class="inline-flex min-h-10 cursor-pointer items-center font-semibold tracking-[0.14em] uppercase hover:text-cream">Cookie settings</button></li>
                 </ul>
                 <ul class="flex flex-wrap gap-x-6" aria-label="Social media">
                     <li><a href="{{ config('jpos.social.instagram') }}" target="_blank" rel="noopener" class="inline-flex min-h-10 items-center hover:text-brass">Instagram<span class="sr-only"> (opens in a new tab)</span></a></li>

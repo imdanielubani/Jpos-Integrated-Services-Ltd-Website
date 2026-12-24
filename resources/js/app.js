@@ -6,6 +6,7 @@ import { heroVideo, heroVideoToggle } from './hero-video.js';
 import { stayQuote } from './stay-quote.js';
 import { gallery } from './gallery.js';
 import { cookieConsent, consentAllows } from './consent.js';
+import { whatsappFloat } from './whatsapp-float.js';
 
 window.Alpine = Alpine;
 Alpine.plugin(focus);
@@ -16,6 +17,7 @@ Alpine.data('heroVideoToggle', heroVideoToggle);
 Alpine.data('stayQuote', stayQuote);
 Alpine.data('gallery', gallery);
 Alpine.data('cookieConsent', cookieConsent);
+Alpine.data('whatsappFloat', whatsappFloat);
 window.jposConsentAllows = consentAllows;
 
 // Motion is loaded on demand so pages without animated sections stay light.
