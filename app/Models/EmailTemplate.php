@@ -13,7 +13,7 @@ final class EmailTemplate extends Model
 
     protected $fillable = [
         'key', 'name', 'audience', 'subject', 'heading', 'intro', 'body', 'button_label', 'button_url',
-        'footer', 'variables', 'is_enabled', 'updated_by',
+        'footer', 'banner', 'variables', 'is_enabled', 'updated_by',
     ];
 
     protected function casts(): array

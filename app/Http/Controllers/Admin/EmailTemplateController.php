@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Http\Controllers\Admin;
 
 use App\Audit\Audit;
+use App\Console\Commands\EmailBannersCommand;
 use App\Http\Controllers\Controller;
 use App\Mail\EmailTemplates;
 use App\Mail\Mailer;
@@ -13,6 +14,7 @@ use App\Models\EmailTemplate;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
+use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
 final class EmailTemplateController extends Controller
@@ -46,8 +48,11 @@ final class EmailTemplateController extends Controller
             'body' => ['required', 'string', 'max:6000'],
             'button_label' => ['nullable', 'string', 'max:60'],
             'footer' => ['nullable', 'string', 'max:500'],
+            'banner' => ['nullable', Rule::in(EmailBannersCommand::keys())],
             'is_enabled' => ['boolean'],
         ]);
+        // Leaving the banner out keeps the one already chosen.
+        $data['banner'] ??= $template->banner ?: $template->key;
         // Invitations must always go out, or nobody new could ever sign in.
         if ($template->audience === 'account') {
             $data['is_enabled'] = true;
@@ -88,6 +93,7 @@ final class EmailTemplateController extends Controller
         $default = EmailTemplates::default($template->key) ?? abort(404);
         $template->fill([
             ...collect($default)->only(['subject', 'heading', 'intro', 'body', 'button_label', 'button_url', 'footer'])->all(),
+            'banner' => $template->key,
             'updated_by' => $request->user()->id,
         ]);
         Audit::save('emails', $template, "Restored the standard wording of {$template->name}");

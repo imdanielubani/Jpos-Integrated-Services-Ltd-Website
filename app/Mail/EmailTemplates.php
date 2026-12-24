@@ -28,10 +28,11 @@ final class EmailTemplates
             $existing = EmailTemplate::where('key', $template['key'])->first();
             if ($existing) {
                 $existing->variables === $template['variables'] || $existing->update(['variables' => $template['variables']]);
+                $existing->banner || $existing->update(['banner' => $template['key']]);
 
                 continue;
             }
-            EmailTemplate::create([...$template, 'is_enabled' => true]);
+            EmailTemplate::create([...$template, 'banner' => $template['key'], 'is_enabled' => true]);
         }
     }
 }

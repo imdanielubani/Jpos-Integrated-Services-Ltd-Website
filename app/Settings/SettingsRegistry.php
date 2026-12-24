@@ -90,6 +90,9 @@ final class SettingsRegistry
                     'mail.notify_spirits' => ['label' => 'Spirits enquiries go to', 'type' => 'email', 'rules' => ['nullable', 'email:rfc', 'max:190']],
                     'mail.notify_real_estate' => ['label' => 'Property enquiries go to', 'type' => 'email', 'rules' => ['nullable', 'email:rfc', 'max:190']],
                     'mail.notify_general' => ['label' => 'General messages go to', 'type' => 'email', 'rules' => ['nullable', 'email:rfc', 'max:190']],
+                    'mail.color_background' => ['label' => 'Email page colour', 'type' => 'color', 'rules' => ['required', 'regex:/^#[0-9a-fA-F]{6}$/'], 'help' => 'Behind the logo and around the message.'],
+                    'mail.color_accent' => ['label' => 'Email accent colour', 'type' => 'color', 'rules' => ['required', 'regex:/^#[0-9a-fA-F]{6}$/'], 'help' => 'The stripe under the banner, links and buttons.'],
+                    'mail.color_footer' => ['label' => 'Email footer colour', 'type' => 'color', 'rules' => ['required', 'regex:/^#[0-9a-fA-F]{6}$/'], 'help' => 'The block with the company details. Text colours adjust automatically so they stay readable.'],
                 ],
             ],
         ];

@@ -14,6 +14,16 @@
                 <x-admin.field name="button_label" label="Button text" :value="$template->button_label" help="The button link is set by the website." />
             @endif
             <x-admin.field name="footer" label="Small print" type="textarea" rows="2" :value="$template->footer" />
+            @php
+                $banners = collect(\App\Console\Commands\EmailBannersCommand::keys())
+                    ->mapWithKeys(fn (string $key): array => [$key => \App\Console\Commands\EmailBannersCommand::altText($key)])
+                    ->sort()->all();
+            @endphp
+            <div>
+                <x-admin.field name="banner" label="Banner picture" type="select" :options="$banners" :value="$template->banner ?: $template->key"
+                               help="Save to see it in the preview. Colours are set in Settings, Email delivery." />
+                <img src="{{ asset('images/email/banners/'.($template->banner ?: $template->key).'.jpg') }}" alt="" class="mt-2 w-full rounded-xl border border-mist" loading="lazy">
+            </div>
             @if ($template->audience === 'account')
                 <p class="text-sm text-ink/65">Invitations are always sent so new team members can sign in.</p>
             @else
@@ -40,7 +50,7 @@
                 <h3 class="text-lg">Preview with sample details</h3>
                 <span class="text-xs text-ink/60">Save to refresh</span>
             </div>
-            <iframe src="{{ route('admin.emails.preview', $template) }}" title="Preview of {{ $template->name }}" class="h-[38rem] w-full rounded-xl border border-mist bg-cream" sandbox></iframe>
+            <iframe src="{{ route('admin.emails.preview', $template) }}" title="Preview of {{ $template->name }}" class="h-[48rem] w-full rounded-xl border border-mist bg-cream" sandbox></iframe>
         </section>
     </div>
     <form id="test-form" method="POST" action="{{ route('admin.emails.test', $template) }}">@csrf</form>

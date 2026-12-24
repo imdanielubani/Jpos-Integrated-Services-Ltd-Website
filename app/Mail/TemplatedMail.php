@@ -69,7 +69,7 @@ final class TemplatedMail extends Mailable implements ShouldQueue
         return new Content(
             view: 'emails.templated',
             text: 'emails.templated-text',
-            with: ['email' => $this->rendered()],
+            with: ['email' => $this->rendered(), 'recipient' => $this->to[0]['address'] ?? null],
         );
     }
 

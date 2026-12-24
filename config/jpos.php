@@ -99,6 +99,10 @@ return [
         'notify_spirits' => null,
         'notify_real_estate' => null,
         'notify_general' => null,
+        // Email colours, changed in Settings → Email delivery.
+        'color_background' => '#f3efe7',
+        'color_accent' => '#c9a25a',
+        'color_footer' => '#12171c',
     ],
 
     'admin' => [
