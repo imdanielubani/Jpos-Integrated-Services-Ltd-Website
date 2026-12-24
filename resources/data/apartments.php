@@ -41,7 +41,6 @@ return [
         'amenities' => ['24/7 power backup', 'Free high speed WiFi', 'Smart TVs with Netflix', 'Fully fitted kitchen', 'Air conditioning throughout', 'Washing machine', 'Upper lounge with games table', 'Dedicated parking'],
         'house_rules' => ['Check in from 2:00 pm, check out by 12:00 noon', 'No smoking indoors', 'No parties or events without prior approval', 'Valid government ID required for every adult guest', 'Quiet hours from 10:00 pm to 7:00 am'],
         'rates' => ['nightly' => 165000, 'weekly' => 1050000, 'monthly' => 3900000, 'cleaning_fee' => 15000, 'caution_deposit' => 100000],
-        'unavailable' => [['from' => '+12 days', 'to' => '+15 days'], ['from' => '+30 days', 'to' => '+34 days']],
         'photos' => [
             $photo('living-room-green-lounge', 'Full height lounge with a green modular sofa, abstract artwork and a geometric pendant light'),
             $photo('living-room-green-media-wall', 'Lounge seating facing a dark timber media wall with a wall mounted television'),
@@ -72,7 +71,6 @@ return [
         'amenities' => ['24/7 power backup', 'Free high speed WiFi', 'Smart TVs with Netflix', 'Fully fitted kitchen', 'Washing machine', 'Air conditioning throughout', 'Walk in showers', 'Dedicated parking'],
         'house_rules' => ['Check in from 2:00 pm, check out by 12:00 noon', 'No smoking indoors', 'No parties or events without prior approval', 'Valid government ID required for every adult guest', 'Quiet hours from 10:00 pm to 7:00 am'],
         'rates' => ['nightly' => 220000, 'weekly' => 1400000, 'monthly' => 5200000, 'cleaning_fee' => 20000, 'caution_deposit' => 150000],
-        'unavailable' => [['from' => '+5 days', 'to' => '+8 days'], ['from' => '+21 days', 'to' => '+27 days']],
         'photos' => [
             $photo('living-room-grey-lounge', 'Living room with a grey modular sofa, leather lounge chair and gold abstract artwork'),
             $photo('living-room-media-wall', 'Living room with a stone effect media wall, display shelving and soft grey seating'),
@@ -102,7 +100,6 @@ return [
         'amenities' => ['24/7 power backup', 'Free high speed WiFi', 'Smart TV with Netflix', 'Kitchenette', 'Air conditioning', 'Walk in shower', 'Workspace'],
         'house_rules' => ['Check in from 2:00 pm, check out by 12:00 noon', 'No smoking indoors', 'Maximum of two guests', 'Valid government ID required for every adult guest'],
         'rates' => ['nightly' => 95000, 'weekly' => 600000, 'monthly' => 2250000, 'cleaning_fee' => 10000, 'caution_deposit' => 50000],
-        'unavailable' => [['from' => '+3 days', 'to' => '+5 days']],
         'photos' => [
             $photo('bedroom-burgundy-suite', 'Bedroom with a burgundy upholstered bed, white bedding and warm wall panelling'),
             $photo('dining-nook', 'Dining nook with a round black table, rattan chairs and a kitchenette counter'),
