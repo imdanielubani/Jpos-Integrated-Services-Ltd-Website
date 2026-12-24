@@ -32,6 +32,20 @@ abstract class ContentRepository
         return $this->records ??= $this->load();
     }
 
+    /**
+     * A copy of this repository serving the given rows instead of the data
+     * file. Used by tests and previews; the original is left unchanged.
+     *
+     * @param  list<array<string, mixed>>  $rows
+     */
+    public function withRecords(array $rows): static
+    {
+        $copy = clone $this;
+        $copy->records = collect($rows)->map(fn (array $row): Fluent => new Fluent($row))->values();
+
+        return $copy;
+    }
+
     public function find(string $slug): ?Fluent
     {
         return $this->all()->first(fn (Fluent $record): bool => $record->slug === $slug);

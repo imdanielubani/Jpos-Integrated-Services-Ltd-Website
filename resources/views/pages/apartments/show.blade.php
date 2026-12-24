@@ -27,7 +27,7 @@
                     </ul>
                 </div>
 
-                @include('pages.apartments.partials.gallery')
+                @include('partials.gallery', ['photos' => $apartment->photos, 'label' => $apartment->name])
             </div>
         </section>
 

@@ -1,5 +1,5 @@
-{{-- Photo mosaic with a full screen lightbox. Expects $apartment. --}}
-@php($photos = collect($apartment->photos))
+{{-- Photo mosaic with a full screen lightbox. Expects $photos (src, alt) and $label. --}}
+@php($photos = collect($photos))
 
 <div x-data="gallery({{ $photos->count() }})" x-on:keydown.escape.window="close()" class="relative">
     <div class="grid gap-2 sm:grid-cols-4 sm:grid-rows-2 lg:h-[34rem]">
@@ -28,7 +28,7 @@
     <template x-teleport="body">
         <div x-show="open" x-cloak x-transition.opacity x-trap.noscroll.inert="open"
              class="fixed inset-0 z-[80] flex flex-col bg-ink/95 text-cream"
-             role="dialog" aria-modal="true" aria-label="Photos of {{ $apartment->name }}"
+             role="dialog" aria-modal="true" aria-label="Photos of {{ $label }}"
              x-on:keydown.arrow-right="next()" x-on:keydown.arrow-left="prev()"
              x-on:touchstart.passive="onTouchStart($event)" x-on:touchend="onTouchEnd($event)">
             <div class="flex items-center justify-between px-5 py-4 sm:px-8">

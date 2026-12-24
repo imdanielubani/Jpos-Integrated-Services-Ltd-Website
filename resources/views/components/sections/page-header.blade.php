@@ -26,7 +26,7 @@
         @endif
 
         <div class="grid-site">
-            <div class="col-span-full lg:col-span-8">
+            <div class="col-span-full lg:col-span-7">
                 @if ($eyebrow)
                     <p @class(['eyebrow mb-5', 'text-brass' => $tone === 'dark', 'text-brass-dark' => $tone === 'light']) data-reveal>{{ $eyebrow }}</p>
                 @endif
@@ -34,7 +34,7 @@
             </div>
             @if ($intro)
                 <p @class([
-                    'col-span-full mt-6 text-lead lg:col-span-5 lg:col-start-8 lg:mt-0 lg:self-end',
+                    'col-span-full mt-6 text-lead lg:col-span-4 lg:col-start-9 lg:mt-0 lg:self-end',
                     'text-cream/75' => $tone === 'dark',
                     'text-ink/75' => $tone === 'light',
                 ]) data-reveal>{{ $intro }}</p>
