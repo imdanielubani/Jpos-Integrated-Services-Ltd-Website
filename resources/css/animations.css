@@ -1,10 +1,40 @@
 /*
  * Motion primitives.
  *
- * Elements marked with [data-reveal] start hidden only once JavaScript has
- * confirmed motion is allowed (html.motion-ok). Without JavaScript, or with
- * reduced motion requested, content is always visible.
+ * With JavaScript available, elements marked for reveal start hidden and
+ * the motion system animates them in. If the script never runs, a CSS
+ * fallback reveals them after a short delay. With reduced motion requested,
+ * everything is visible immediately.
  */
+
+@media (prefers-reduced-motion: no-preference) {
+    html {
+        scroll-behavior: smooth;
+    }
+
+    .js [data-reveal],
+    .js [data-stagger] > [data-reveal-item],
+    .js [data-hero-item] {
+        visibility: hidden;
+        animation: motion-fallback 0s 2.4s forwards;
+    }
+
+    .js.motion-ok [data-reveal],
+    .js.motion-ok [data-stagger] > [data-reveal-item],
+    .js.motion-ok [data-hero-item] {
+        animation: none;
+    }
+}
+
+@keyframes motion-fallback {
+    to { visibility: visible; }
+}
+
+/* Lines produced by SplitText keep descenders inside their mask. */
+.split-line {
+    padding-bottom: 0.08em;
+    margin-bottom: -0.08em;
+}
 
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
@@ -12,11 +42,5 @@
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
         scroll-behavior: auto !important;
-    }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-    html {
-        scroll-behavior: smooth;
     }
 }
