@@ -32,17 +32,17 @@
     @vite(['resources/css/admin.css', 'resources/js/admin.js'])
     @stack('head')
 </head>
-<body class="min-h-dvh">
+<body class="min-h-dvh bg-cream">
 <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-cream">Skip to content</a>
 
-<div class="mx-auto max-w-[90rem] p-2 sm:p-4 lg:p-6">
-    <div class="overflow-hidden rounded-panel bg-cream shadow-[0_30px_80px_-50px_rgb(18_23_28/0.5)]">
+<div class="flex min-h-dvh flex-col">
+    <div class="flex-1">
         {{-- Photo banner header --}}
         <header class="relative isolate overflow-hidden bg-ink text-cream">
-            <x-ui.picture :src="$banner" alt="" sizes="(min-width: 90rem) 1440px, 100vw" loading="eager" class="absolute inset-0 -z-10 size-full object-cover opacity-80" />
+            <x-ui.picture :src="$banner" alt="" sizes="100vw" loading="eager" class="absolute inset-0 -z-10 size-full object-cover opacity-80" />
             <div class="absolute inset-0 -z-10 bg-gradient-to-r from-ink/90 via-ink/60 to-ink/25"></div>
 
-            <div class="flex items-start justify-between gap-4 px-4 pt-4 sm:px-8 sm:pt-6">
+            <div class="mx-auto flex max-w-[90rem] items-start justify-between gap-4 px-4 pt-4 sm:px-8 sm:pt-6">
                 <a href="{{ route('admin.dashboard') }}" class="inline-flex items-center text-brass" aria-label="Dashboard home">
                     <x-brand.logo variant="mark" class="w-12 sm:w-14" />
                 </a>
@@ -91,7 +91,7 @@
                 </div>
             </div>
 
-            <div class="px-4 pt-6 pb-5 sm:px-8 sm:pt-10 sm:pb-7">
+            <div class="mx-auto max-w-[90rem] px-4 pt-6 pb-5 sm:px-8 sm:pt-10 sm:pb-7">
                 <p class="text-sm text-cream/75">{{ $now->format('l, j F Y') }}</p>
                 <h1 class="mt-1 text-[1.875rem] leading-tight sm:text-[2.75rem]">
                     @if ($heading)
@@ -108,7 +108,7 @@
                 @endisset
             </div>
 
-            <nav aria-label="Dashboard sections" class="scrollbar-none overflow-x-auto px-2 sm:px-5">
+            <nav aria-label="Dashboard sections" class="scrollbar-none mx-auto max-w-[90rem] overflow-x-auto px-2 sm:px-5">
                 <ul class="flex min-w-max">
                     @foreach ($tabs as $tab)
                         <li>
@@ -120,18 +120,20 @@
         </header>
 
         @isset($subnav)
-            <nav aria-label="{{ $title }} pages" class="scrollbar-none overflow-x-auto border-b border-mist bg-mist/50 px-3 py-2.5 sm:px-7">
-                <ul class="flex min-w-max gap-1">{{ $subnav }}</ul>
+            <nav aria-label="{{ $title }} pages" class="border-b border-mist bg-mist/50">
+                <div class="scrollbar-none mx-auto max-w-[90rem] overflow-x-auto px-3 py-2.5 sm:px-7">
+                    <ul class="flex min-w-max gap-1">{{ $subnav }}</ul>
+                </div>
             </nav>
         @endisset
 
-        <main id="main" class="px-3 py-5 sm:px-7 sm:py-8">
+        <main id="main" class="mx-auto max-w-[90rem] px-3 py-5 sm:px-7 sm:py-8">
             <x-admin.flash />
             {{ $slot }}
         </main>
     </div>
 
-    <p class="px-2 py-4 text-center text-xs text-ink/55">&copy; {{ now()->year }} {{ config('jpos.name') }}</p>
+    <p class="border-t border-mist px-2 py-4 text-center text-xs text-ink/55">&copy; {{ now()->year }} {{ config('jpos.name') }}</p>
 </div>
 
 @stack('scripts')

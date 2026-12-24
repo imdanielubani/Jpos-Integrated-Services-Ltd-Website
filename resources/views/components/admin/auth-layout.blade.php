@@ -12,15 +12,14 @@
     <link rel="preload" href="{{ asset('fonts/inter-latin-400-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
     @vite(['resources/css/admin.css', 'resources/js/admin.js'])
 </head>
-<body class="min-h-dvh">
-<main class="flex min-h-dvh items-center justify-center p-3 sm:p-6 lg:p-10">
-    <div class="grid w-full max-w-[68rem] overflow-hidden rounded-panel bg-white p-2.5 shadow-[0_30px_80px_-40px_rgb(18_23_28/0.45)] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)]">
-        <section class="flex flex-col rounded-[16px] bg-cream px-5 py-8 sm:px-10 sm:py-10 lg:min-h-[38rem] lg:px-14">
+<body class="min-h-dvh bg-cream">
+<main class="grid min-h-dvh lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)]">
+        <section class="flex min-h-dvh flex-col bg-cream px-5 py-8 sm:px-10 sm:py-10 lg:px-14">
             <a href="{{ route('home') }}" class="mx-auto inline-flex items-center gap-2 text-ink" aria-label="{{ config('jpos.name') }} website">
                 <x-brand.logo variant="mark" class="w-14" />
             </a>
 
-            <div class="mx-auto mt-8 w-full max-w-sm flex-1 sm:mt-10">
+            <div class="mx-auto my-auto w-full max-w-sm pt-8 sm:pt-10">
                 <h1 class="text-center text-[1.875rem] leading-tight sm:text-[2.25rem]">
                     {{ $heading }}@if ($accent) <span class="text-brass-dark">{{ $accent }}</span>@endif
                 </h1>
@@ -42,19 +41,18 @@
             </p>
         </section>
 
-        <aside class="relative hidden overflow-hidden rounded-[16px] lg:block" aria-hidden="true">
-            <x-ui.picture src="apartments/hero-grey-lounge-wide" alt="" sizes="560px" class="absolute inset-0 size-full object-cover" />
+        <aside class="sticky top-0 hidden h-dvh overflow-hidden lg:block" aria-hidden="true">
+            <x-ui.picture src="apartments/hero-grey-lounge-wide" alt="" sizes="52vw" class="absolute inset-0 size-full object-cover" />
             <div class="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/20 to-ink/10"></div>
-            <div class="absolute top-6 right-6 rounded-2xl bg-ink/45 px-4 py-3 text-cream backdrop-blur-md">
+            <div class="absolute top-8 right-8 rounded-2xl bg-ink/45 px-4 py-3 text-cream backdrop-blur-md">
                 <p class="text-xs tracking-[0.14em] text-brass uppercase">Three divisions</p>
                 <p class="mt-1 text-sm">Apartments · Spirits · Real estate</p>
             </div>
-            <div class="absolute inset-x-8 bottom-8 text-cream">
+            <div class="absolute inset-x-10 bottom-10 text-cream">
                 <p class="font-display text-[1.75rem] leading-snug">{{ config('jpos.tagline') }}</p>
                 <p class="mt-2 text-sm text-cream/75">{{ config('jpos.name') }}</p>
             </div>
         </aside>
-    </div>
 </main>
 </body>
 </html>
