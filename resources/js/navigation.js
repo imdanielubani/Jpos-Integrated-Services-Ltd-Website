@@ -1,18 +1,14 @@
 /**
- * Site header: scroll state, hide-on-scroll and dropdown menus.
+ * Site header: scroll state and dropdown menus.
  */
 const SCROLLED_AT = 24;
-const HIDE_AFTER = 320;
 
-export function siteHeader({ overlay = false } = {}) {
+export function siteHeader() {
     return {
-        overlay,
         scrolled: false,
-        hidden: false,
         open: null,
         openedBy: null,
         menuOpen: false,
-        lastY: 0,
         closeTimer: null,
 
         init() {
@@ -20,11 +16,7 @@ export function siteHeader({ overlay = false } = {}) {
         },
 
         onScroll() {
-            const y = window.scrollY;
-            this.scrolled = y > SCROLLED_AT;
-            // Hide while scrolling down past the fold, reveal as soon as the visitor scrolls up.
-            this.hidden = y > HIDE_AFTER && y > this.lastY && this.open === null;
-            this.lastY = Math.max(y, 0);
+            this.scrolled = window.scrollY > SCROLLED_AT;
         },
 
         openMenu(index) {

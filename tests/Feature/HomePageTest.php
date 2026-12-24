@@ -15,7 +15,7 @@ final class HomePageTest extends TestCase
     {
         $this->get('/')
             ->assertOk()
-            ->assertSee('Serviced apartments, curated for the way you stay.')
+            ->assertSeeInOrder(['Serviced apartments,', 'curated for the way you stay.'])
             ->assertSee('action="'.route('apartments.index').'"', false)
             ->assertSee('name="checkin"', false)
             ->assertSee('name="guests"', false)

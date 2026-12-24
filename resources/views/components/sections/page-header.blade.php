@@ -7,10 +7,11 @@
     'image' => null,     // optional background image stem from public/images
 ])
 
+<div class="bg-cream px-2 pt-2 sm:px-3 sm:pt-3">
 <section @class([
-    'relative overflow-hidden',
+    'relative isolate overflow-hidden rounded-frame',
     'bg-ink text-cream grain' => $tone === 'dark',
-    'bg-cream text-ink' => $tone === 'light',
+    'bg-white text-ink ring-1 ring-border' => $tone === 'light',
 ]) @if ($tone === 'dark') data-surface="dark" @endif aria-labelledby="page-title">
     @if ($image)
         <div class="absolute inset-0" aria-hidden="true">
@@ -19,7 +20,7 @@
         </div>
     @endif
 
-    <div class="container-site relative pt-12 pb-16 lg:pt-16 lg:pb-24">
+    <div class="container-site relative pt-32 pb-16 lg:pt-44 lg:pb-24">
         @if ($breadcrumbs)
             <x-ui.breadcrumbs :items="$breadcrumbs" :tone="$tone" class="mb-10 lg:mb-14" data-reveal />
         @endif
@@ -43,3 +44,4 @@
         {{ $slot }}
     </div>
 </section>
+</div>
