@@ -58,3 +58,49 @@ describe('photo list', () => {
         expect(list.photos.map((p) => p.src)).toEqual(['media/1']);
     });
 });
+
+import { confirmAction } from '../../resources/js/admin/confirm.js';
+
+describe('confirming a destructive action', () => {
+    const buttonIn = (form) => ({ target: { closest: (selector) => (selector === 'form' ? form : null) } });
+
+    it('submits only the form that asked, and only after the person agrees', () => {
+        let submitted = 0;
+        const form = { submit: () => submitted++ };
+        const dialog = confirmAction();
+
+        dialog.ask(buttonIn(form));
+        expect(dialog.open).toBe(true);
+        expect(submitted).toBe(0);
+
+        dialog.proceed();
+        expect(submitted).toBe(1);
+        expect(dialog.open).toBe(false);
+    });
+
+    it('sends nothing when cancelled, even if proceed is pressed afterwards', () => {
+        let submitted = 0;
+        const dialog = confirmAction();
+
+        dialog.ask(buttonIn({ submit: () => submitted++ }));
+        dialog.cancel();
+        dialog.proceed();
+
+        expect(submitted).toBe(0);
+        expect(dialog.form).toBeNull();
+    });
+});
+
+describe('reordering at the edges', () => {
+    it('leaves the list unchanged when an item cannot move further', () => {
+        expect(moveItem(['a', 'b'], 0, -1)).toEqual(['a', 'b']);
+        expect(moveItem(['a', 'b'], 1, 1)).toEqual(['a', 'b']);
+    });
+
+    it('returns a new list rather than changing the original', () => {
+        const original = ['a', 'b', 'c'];
+        const moved = moveItem(original, 2, -1);
+        expect(moved).toEqual(['a', 'c', 'b']);
+        expect(original).toEqual(['a', 'b', 'c']);
+    });
+});
