@@ -23,8 +23,8 @@
             <div class="mt-16 flex flex-col items-start justify-between gap-6 border-t border-border pt-8 sm:flex-row sm:items-center" data-reveal>
                 <p class="max-w-xl text-sm text-ink/75">
                     Ask us for current rates and availability on
-                    <a href="{{ \App\Support\WhatsApp::link('Home') }}" target="_blank" rel="noopener" class="link-underline font-semibold text-ink">WhatsApp</a>
-                    or call <a href="tel:{{ preg_replace('/\s+/', '', config('jpos.contact.phone_primary')) }}" class="link-underline font-semibold text-ink">{{ config('jpos.contact.phone_primary') }}</a>.
+                    <a href="{{ \App\Support\WhatsApp::link('Home') }}" target="_blank" rel="noopener" class="link-underline -my-2 inline-block py-2 font-semibold text-ink">WhatsApp</a>
+                    or call <a href="tel:{{ preg_replace('/\s+/', '', config('jpos.contact.phone_primary')) }}" class="link-underline -my-2 inline-block py-2 font-semibold text-ink">{{ config('jpos.contact.phone_primary') }}</a>.
                 </p>
                 <a href="{{ route('apartments.index') }}" class="btn-outline shrink-0">View all apartments <x-ui.icon name="arrow-right" :size="16" /></a>
             </div>

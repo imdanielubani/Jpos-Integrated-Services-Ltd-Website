@@ -26,7 +26,7 @@
     <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-[1.15fr_1fr_1fr_0.9fr_auto] lg:gap-0">
         <div class="lg:border-r lg:border-border lg:px-4 lg:py-2">
             <label for="{{ $uid }}-location" class="field-label">Location</label>
-            <select id="{{ $uid }}-location" name="location" x-model="location" class="field lg:min-h-0 lg:border-0 lg:px-0 lg:shadow-none lg:focus:shadow-none">
+            <select id="{{ $uid }}-location" name="location" x-model="location" class="field lg:min-h-11 lg:border-0 lg:px-0 lg:shadow-none lg:focus:shadow-none">
                 <option value="">All locations</option>
                 @foreach (config('jpos.locations') as $key => $city)
                     <option value="{{ $key }}" @selected($initial['location'] === $key)>{{ $city }}</option>
@@ -39,7 +39,7 @@
             <input id="{{ $uid }}-checkin" type="date" name="checkin" x-model="checkin" x-on:change="onCheckin()"
                    :min="today" value="{{ $initial['checkin'] }}"
                    :aria-invalid="errors.checkin ? 'true' : 'false'" aria-describedby="{{ $uid }}-checkin-error"
-                   class="field lg:min-h-0 lg:border-0 lg:px-0 lg:shadow-none lg:focus:shadow-none">
+                   class="field lg:min-h-11 lg:border-0 lg:px-0 lg:shadow-none lg:focus:shadow-none">
             <p id="{{ $uid }}-checkin-error" class="field-error" x-show="errors.checkin" x-text="errors.checkin" x-cloak role="alert"></p>
         </div>
 
@@ -48,7 +48,7 @@
             <input id="{{ $uid }}-checkout" type="date" name="checkout" x-model="checkout"
                    :min="minCheckout" value="{{ $initial['checkout'] }}"
                    :aria-invalid="errors.checkout ? 'true' : 'false'" aria-describedby="{{ $uid }}-checkout-error"
-                   class="field lg:min-h-0 lg:border-0 lg:px-0 lg:shadow-none lg:focus:shadow-none">
+                   class="field lg:min-h-11 lg:border-0 lg:px-0 lg:shadow-none lg:focus:shadow-none">
             <p id="{{ $uid }}-checkout-error" class="field-error" x-show="errors.checkout" x-text="errors.checkout" x-cloak role="alert"></p>
         </div>
 

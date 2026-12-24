@@ -28,14 +28,15 @@
                 @endforeach
             </div>
         @else
-            <ul class="grid gap-3 sm:grid-cols-2 lg:grid-cols-12 lg:grid-rows-[repeat(2,minmax(17rem,auto))]" data-stagger="0.1">
+            <ul class="scrollbar-none -mx-5 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-5 px-5 pb-1 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-12 lg:grid-rows-[repeat(2,minmax(17rem,auto))]" data-stagger="0.1" aria-label="Property services">
                 @foreach ($services as $service)
                     <li data-reveal-item @class([
-                        'lg:col-span-6 lg:row-span-2' => $loop->first,
+                        'w-[80%] shrink-0 snap-start sm:w-auto',
+                        'sm:col-span-2 lg:col-span-6 lg:row-span-2' => $loop->first,
                         'lg:col-span-3' => ! $loop->first,
                     ])>
                         <a href="{{ route('real-estate.listings', ['type' => $service['type']]) }}"
-                           class="group relative isolate flex h-full min-h-72 flex-col justify-end overflow-hidden rounded-md bg-ink p-6 text-cream lg:p-8">
+                           class="group relative isolate flex h-full min-h-80 flex-col justify-end overflow-hidden rounded-md bg-ink p-6 text-cream lg:p-8">
                             <div class="media-zoom absolute inset-0 -z-10" aria-hidden="true">
                                 <x-ui.picture :src="$service['image']" :alt="$service['alt']"
                                               :sizes="$loop->first ? '(min-width: 1024px) 50vw, 100vw' : '(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw'"

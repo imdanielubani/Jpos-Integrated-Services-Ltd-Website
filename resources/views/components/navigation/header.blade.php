@@ -26,14 +26,14 @@
                         <li class="relative h-full"
                             @if ($item['children']) x-on:mouseenter="openMenu({{ $index }})" x-on:mouseleave="closeMenu({{ $index }})" @endif>
                             <div @class(['nav-pill', 'is-active' => $active])>
-                                <a href="{{ route($item['route']) }}" @if ($active) aria-current="page" @endif class="flex h-full items-center gap-2 pl-4 {{ $item['children'] ? 'pr-1' : 'pr-4' }}">
+                                <a href="{{ route($item['route']) }}" @if ($active) aria-current="page" @endif class="flex h-full items-center gap-2 whitespace-nowrap pl-3 xl:pl-4 {{ $item['children'] ? 'pr-1' : 'pr-3 xl:pr-4' }}">
                                     {{ $item['label'] }}
                                     @if (! empty($item['count']))
-                                        <span class="nav-count" aria-label="{{ $item['count'] }} listed">{{ str_pad((string) $item['count'], 2, '0', STR_PAD_LEFT) }}</span>
+                                        <span class="nav-count hidden xl:inline" aria-label="{{ $item['count'] }} listed">{{ str_pad((string) $item['count'], 2, '0', STR_PAD_LEFT) }}</span>
                                     @endif
                                 </a>
                                 @if ($item['children'])
-                                    <button type="button" class="flex h-full w-8 items-center justify-center pr-1 text-cream/70 transition-colors hover:text-brass"
+                                    <button type="button" class="flex h-full w-8 shrink-0 items-center justify-center pr-1 text-cream/70 transition-colors hover:text-brass"
                                             x-on:click="toggleMenu({{ $index }})"
                                             :aria-expanded="(open === {{ $index }}).toString()"
                                             aria-controls="nav-panel-{{ $index }}">
@@ -78,7 +78,7 @@
 
             {{-- Primary action with its arrow tile --}}
             <a href="{{ route('apartments.index') }}" class="header-cta hidden sm:inline-flex">
-                <span>Book a Stay</span>
+                <span class="whitespace-nowrap">Book a Stay</span>
                 <span class="header-cta-tile" aria-hidden="true"><x-ui.icon name="arrow-right" :size="16" /></span>
             </a>
 

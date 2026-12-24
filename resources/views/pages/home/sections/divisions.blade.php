@@ -24,7 +24,7 @@
                 <div class="p-7 lg:p-10">
                     <p class="eyebrow mb-4 text-brass">01 · Serviced Apartments</p>
                     <h3 class="max-w-md text-title text-cream">Short lets and long stays, hosted properly.</h3>
-                    <p class="mt-4 max-w-md text-cream/80">Finished homes in Abuja, Lagos and Benin City with dependable power, fast WiFi and a team on hand from arrival to check-out.</p>
+                    <p class="mt-4 max-w-md text-cream/80">Finished homes in Abuja, Lagos and Benin City with dependable power, fast WiFi and a team on hand from arrival to departure.</p>
                     <span class="mt-7 inline-flex items-center gap-3 text-sm font-semibold text-brass">
                         Explore apartments
                         <span class="flex size-10 items-center justify-center rounded-full border border-brass/50 transition-all duration-500 group-hover:border-brass group-hover:bg-brass group-hover:text-ink">

@@ -20,11 +20,11 @@
             <x-ui.icon name="map-pin" :size="14" /> {{ $property->area ? "{$property->area}, {$property->city}" : $property->city }}
         </p>
         <h3 class="mt-2 text-heading"><a href="{{ $url }}" class="link-underline">{{ $property->title }}</a></h3>
-        <div class="mt-5 flex items-end justify-between gap-4 border-t border-border pt-4">
+        <div class="mt-5 flex flex-wrap items-end justify-between gap-x-4 gap-y-2 border-t border-border pt-4">
             <p class="font-display text-xl font-medium text-ink">
                 {{ $property->price ? \App\Support\Money::naira($property->price) : 'Price on request' }}
             </p>
-            <a href="{{ $url }}" class="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-brass-dark">
+            <a href="{{ $url }}" class="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold whitespace-nowrap text-brass-dark">
                 View property <x-ui.icon name="arrow-right" :size="16" class="transition-transform duration-500 group-hover:translate-x-1" />
                 <span class="sr-only">: {{ $property->title }}</span>
             </a>
