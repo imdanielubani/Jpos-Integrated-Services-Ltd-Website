@@ -21,6 +21,13 @@ const EASE = 'expo.out';
 // clamp() keeps triggers reachable on short pages, so nothing stays hidden.
 const START = 'clamp(top 86%)';
 
+// A clamped start resolves to 0 for content near the top of the page, and a
+// trigger at 0 only fires after the first scroll. Content already on screen
+// is therefore animated straight away instead of waiting for a trigger.
+const FOLD = 0.86;
+const onScreen = (el) => el.getBoundingClientRect().top < window.innerHeight * FOLD;
+const trigger = (el, start = START) => (onScreen(el) ? undefined : { trigger: el, start, once: true });
+
 export function initMotion() {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         document.documentElement.classList.add('motion-reduced');
@@ -88,28 +95,31 @@ function initLines() {
             duration: 1.15,
             stagger: 0.08,
             ease: EASE,
-            scrollTrigger: { trigger: el, start: START, once: true },
+            scrollTrigger: trigger(el),
         });
     });
 }
 
 function initReveals() {
-    const items = gsap.utils.toArray('[data-reveal=""], [data-reveal="up"], [data-reveal="fade"]')
-        .filter((el) => !el.closest('[data-stagger]'));
+    // Blade renders a bare attribute passed to a component as data-reveal="data-reveal".
+    const items = gsap.utils.toArray('[data-reveal]')
+        .filter((el) => !['lines', 'mask'].includes(el.dataset.reveal) && !el.closest('[data-stagger]'));
 
-    ScrollTrigger.batch(items, {
-        start: START,
-        once: true,
-        onEnter: (batch) => gsap.fromTo(batch,
-            { autoAlpha: 0, y: (i, el) => (el.dataset.reveal === 'fade' ? 0 : 28) },
-            { autoAlpha: 1, y: 0, duration: 1.05, ease: EASE, stagger: 0.08, overwrite: true }),
-    });
+    const reveal = (batch) => gsap.fromTo(batch,
+        { autoAlpha: 0, y: (i, el) => (el.dataset.reveal === 'fade' ? 0 : 28) },
+        { autoAlpha: 1, y: 0, duration: 1.05, ease: EASE, stagger: 0.08, overwrite: true });
+
+    // ScrollTrigger.batch only reports on scroll, so reveal what is already on screen now.
+    const inView = items.filter(onScreen);
+    if (inView.length) reveal(inView);
+
+    ScrollTrigger.batch(items.filter((el) => !inView.includes(el)), { start: START, once: true, onEnter: reveal });
 }
 
 function initMasks() {
     gsap.utils.toArray('[data-reveal="mask"]').forEach((el) => {
         const img = el.querySelector('img');
-        const tl = gsap.timeline({ scrollTrigger: { trigger: el, start: 'clamp(top 88%)', once: true } });
+        const tl = gsap.timeline({ scrollTrigger: trigger(el, 'clamp(top 88%)') });
 
         tl.fromTo(el, { autoAlpha: 1, clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.4, ease: 'expo.inOut' });
         if (img) tl.fromTo(img, { scale: 1.18 }, { scale: 1, duration: 1.8, ease: EASE }, 0);
@@ -127,7 +137,7 @@ function initStaggers() {
             duration: 1.1,
             ease: EASE,
             stagger: Number(group.dataset.stagger) || 0.12,
-            scrollTrigger: { trigger: group, start: START, once: true },
+            scrollTrigger: trigger(group),
         });
     });
 }
