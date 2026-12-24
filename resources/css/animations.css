@@ -1,0 +1,22 @@
+/*
+ * Motion primitives.
+ *
+ * Elements marked with [data-reveal] start hidden only once JavaScript has
+ * confirmed motion is allowed (html.motion-ok). Without JavaScript, or with
+ * reduced motion requested, content is always visible.
+ */
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    html {
+        scroll-behavior: smooth;
+    }
+}
