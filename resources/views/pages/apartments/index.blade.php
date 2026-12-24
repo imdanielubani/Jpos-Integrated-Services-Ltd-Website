@@ -29,7 +29,7 @@
                     </nav>
                     <nav aria-label="Filter by bedrooms">
                         <ul class="flex flex-wrap gap-2">
-                            @foreach ([null => 'Any size', 1 => '1+ bedroom', 2 => '2+ bedrooms', 3 => '3+ bedrooms'] as $count => $label)
+                            @foreach (['' => 'Any size', 1 => '1+ bedroom', 2 => '2+ bedrooms', 3 => '3+ bedrooms'] as $count => $label)
                                 @php($value = $count === '' ? null : $count)
                                 <li>
                                     <a href="{{ route('apartments.index', $search->with(['bedrooms' => $value])) }}"
