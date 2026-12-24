@@ -3,4 +3,5 @@
     @include('pages.home.sections.divisions')
     @include('pages.home.sections.featured-apartments')
     @include('pages.home.sections.spirits-band')
+    @include('pages.home.sections.real-estate')
 </x-layouts.app>

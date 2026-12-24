@@ -44,4 +44,16 @@ final class HomePageTest extends TestCase
     {
         $this->get('/')->assertOk()->assertSee('₦165,000')->assertDontSee('Sample listing');
     }
+
+    #[Test]
+    public function it_shows_the_property_services_and_list_your_property(): void
+    {
+        $response = $this->get('/')->assertOk()
+            ->assertSee(route('real-estate.list'))
+            ->assertSee('List your property');
+
+        foreach (['sale', 'rent', 'land', 'commercial', 'off-plan'] as $type) {
+            $response->assertSee(route('real-estate.listings', ['type' => $type]), false);
+        }
+    }
 }

@@ -84,3 +84,20 @@ photograph from the brand or the supply partner.
 
 The reel is portrait, so desktop screens show a cropped view. A landscape
 1080p walkthrough from the apartments team would give a sharper desktop hero.
+
+## Real estate photography (representative)
+
+Free photos from Unsplash under the Unsplash License (commercial use allowed,
+attribution not required). They illustrate the property services only and
+are not specific listings; the homepage says so under the section. Replace
+them with photographs of real Jpos listings as they arrive. Files:
+`public/images/real-estate/`. Originals: `jpos-source-assets/unsplash-real-estate/`.
+
+| File stem | Shows | Unsplash page |
+|---|---|---|
+| for-sale-abuja-tower | Residential tower with curved balconies, Abuja | unsplash.com/photos/4tNLIlHD9Yw |
+| for-rent-apartment-block | Apartment block with red balconies | unsplash.com/photos/-W9baa2VIBU |
+| land-estate-plots | Laid out estate plots, Ibadan | unsplash.com/photos/wy6mtEJ_qeE |
+| commercial-abuja-offices | Office buildings, Abuja | unsplash.com/photos/-n9_5JHoLyg |
+| off-plan-modern-home | Design visual of a modern two storey home | unsplash.com/photos/7W6O8y7U30s |
+| band-aerial-neighbourhood | Aerial view of Bodija, Ibadan (reserved for the real estate landing page) | unsplash.com/photos/Cur3u-P22Uo |

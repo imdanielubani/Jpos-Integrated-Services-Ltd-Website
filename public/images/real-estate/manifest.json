@@ -1,0 +1,61 @@
+{
+ "band-aerial-neighbourhood": {
+  "w": 2400,
+  "h": 1137,
+  "sizes": [
+   800,
+   1280,
+   1920
+  ]
+ },
+ "commercial-abuja-offices": {
+  "w": 2400,
+  "h": 3200,
+  "sizes": [
+   480,
+   800,
+   1200,
+   1800
+  ]
+ },
+ "for-rent-apartment-block": {
+  "w": 2400,
+  "h": 2815,
+  "sizes": [
+   480,
+   800,
+   1200,
+   1800
+  ]
+ },
+ "for-sale-abuja-tower": {
+  "w": 2400,
+  "h": 3001,
+  "sizes": [
+   480,
+   800,
+   1200,
+   1800
+  ]
+ },
+ "land-estate-plots": {
+  "w": 2400,
+  "h": 1800,
+  "sizes": [
+   480,
+   800,
+   1200,
+   1800
+  ]
+ },
+ "off-plan-modern-home": {
+  "w": 2400,
+  "h": 1350,
+  "sizes": [
+   480,
+   800,
+   1200,
+   1800
+  ]
+ }
+}

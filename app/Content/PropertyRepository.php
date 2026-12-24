@@ -15,7 +15,7 @@ final class PropertyRepository extends ContentRepository
         'rent' => 'For rent',
         'land' => 'Land',
         'commercial' => 'Commercial',
-        'off-plan' => 'Off-plan',
+        'off-plan' => 'Off plan',
     ];
 
     protected function source(): string
