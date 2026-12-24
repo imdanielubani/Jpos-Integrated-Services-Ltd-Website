@@ -75,3 +75,12 @@ artwork. Files: `public/images/spirits/` (transparent WebP, trimmed to a common
 
 Lord Ascalon: no image yet. Its website was unavailable; request a bottle
 photograph from the brand or the supply partner.
+
+## Video
+
+| File | Source | Use |
+|---|---|---|
+| public/videos/jpos-apartment-walkthrough.mp4 | Jpos Instagram reel DRxFLKDjNUL (@jpos_apartments, company walkthrough). Two segments (0.2 to 8.2 s and 19 to 26.6 s), re-encoded silent H.264, 720 × 1280, 2.4 MB | Homepage hero background. Paused for reduced motion and data saver; a pause button is provided |
+
+The reel is portrait, so desktop screens show a cropped view. A landscape
+1080p walkthrough from the apartments team would give a sharper desktop hero.

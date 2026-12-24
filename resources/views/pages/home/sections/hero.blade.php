@@ -11,9 +11,22 @@
                           alt="Living room in a Jpos serviced apartment in Abuja, with a modular grey sofa, sculpted wall panels and warm cove lighting"
                           sizes="100vw" loading="eager" fetchpriority="high"
                           class="h-full w-full scale-105 object-cover object-[60%_center]" />
+            {{-- Walkthrough of a Jpos apartment; starts after the poster image has loaded. --}}
+            <video x-data="heroVideo" x-ref="video" class="hero-video absolute inset-0 h-full w-full object-cover"
+                   muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"
+                   poster="{{ $hero->url(1280) }}">
+                <source src="{{ asset('videos/jpos-apartment-walkthrough.mp4') }}" type="video/mp4">
+            </video>
             <div class="absolute inset-0 bg-linear-to-t from-ink via-ink/55 to-ink/25"></div>
             <div class="absolute inset-0 bg-linear-to-r from-ink/70 via-ink/10 to-transparent"></div>
         </div>
+
+        <button type="button" x-data="heroVideoToggle" x-show="available" x-cloak x-on:click="toggle()"
+                class="absolute right-4 bottom-4 z-10 flex size-11 items-center justify-center rounded-full bg-ink/60 text-cream backdrop-blur transition-colors hover:bg-ink lg:right-8 lg:bottom-24"
+                :aria-label="playing ? 'Pause background video' : 'Play background video'">
+            <x-ui.icon name="pause" :size="16" x-show="playing" />
+            <x-ui.icon name="play" :size="16" x-show="!playing" />
+        </button>
 
         <div class="container-site pt-40 pb-10 lg:pb-32">
             <div class="grid-site items-end gap-y-8">

@@ -67,3 +67,13 @@
 .group:hover .bottle-image {
     transform: translateY(-6px) scale(1.02);
 }
+
+/* Hero video fades in over its poster once it is actually playing. */
+.hero-video {
+    opacity: 0;
+    transition: opacity 1.2s ease;
+}
+
+.hero-video.is-playing {
+    opacity: 1;
+}

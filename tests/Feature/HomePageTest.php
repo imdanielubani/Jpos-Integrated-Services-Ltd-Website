@@ -18,6 +18,7 @@ final class HomePageTest extends TestCase
             ->assertSeeInOrder(['Serviced apartments,', 'curated for the way you stay.'])
             ->assertSee('action="'.route('apartments.index').'"', false)
             ->assertSee('name="checkin"', false)
+            ->assertSee('videos/jpos-apartment-walkthrough.mp4', false)
             ->assertSee('name="guests"', false)
             ->assertSee(route('spirits.index'))
             ->assertSee(route('real-estate.index'));
