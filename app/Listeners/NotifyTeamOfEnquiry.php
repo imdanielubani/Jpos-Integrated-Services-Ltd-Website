@@ -6,6 +6,7 @@ namespace App\Listeners;
 
 use App\Events\BookingEnquiryReceived;
 use App\Events\LeadReceived;
+use App\Leads\LeadAccess;
 use App\Models\User;
 use App\Notifications\NewEnquiry;
 use Illuminate\Events\Dispatcher;
@@ -18,14 +19,6 @@ use Illuminate\Support\Facades\Notification;
  */
 final class NotifyTeamOfEnquiry
 {
-    /** The permission that marks someone as handling a division's enquiries. */
-    private const DIVISION_PERMISSIONS = [
-        'apartments' => 'apartments.bookings',
-        'spirits' => 'spirits.view',
-        'real_estate' => 'properties.view',
-        'general' => 'leads.manage',
-    ];
-
     public function lead(LeadReceived $event): void
     {
         $lead = $event->lead;
@@ -56,7 +49,7 @@ final class NotifyTeamOfEnquiry
     /** @return Collection<int, User> */
     private function recipients(string $division, string $required): Collection
     {
-        $permission = self::DIVISION_PERMISSIONS[$division] ?? 'leads.manage';
+        $permission = LeadAccess::DIVISION_PERMISSIONS[$division] ?? 'leads.manage';
 
         return User::query()->where('is_active', true)->with('roles.permissions', 'permissions')->get()
             ->filter(fn (User $user): bool => $user->can($required) && $user->can($permission))

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Admin\Dashboard;
 
+use App\Leads\LeadAccess;
 use App\Models\Apartment;
 use App\Models\BookingEnquiry;
 use App\Models\Brand;
@@ -33,7 +34,7 @@ final class DashboardStats
         $cards = [];
 
         if ($user->can('leads.view')) {
-            $cards[] = $this->card('leads', 'Enquiries received', $this->inPeriod(Lead::query()), $this->inPrevious(Lead::query()), 'All website forms', 'admin.leads.index');
+            $cards[] = $this->card('leads', 'Enquiries received', $this->inPeriod(LeadAccess::scope(Lead::query(), $user)), $this->inPrevious(LeadAccess::scope(Lead::query(), $user)), 'All website forms', 'admin.leads.index');
         }
         if ($user->can('apartments.bookings')) {
             $cards[] = $this->card('bookings', 'WhatsApp booking taps', $this->inPeriod(BookingEnquiry::query()), $this->inPrevious(BookingEnquiry::query()),
@@ -61,7 +62,7 @@ final class DashboardStats
         $tz = $this->period->from->getTimezone();
         $dates = collect();
         if ($user->can('leads.view')) {
-            $dates = $dates->merge($this->createdDates(Lead::query()));
+            $dates = $dates->merge($this->createdDates(LeadAccess::scope(Lead::query(), $user)));
         }
         if ($user->can('apartments.bookings')) {
             $dates = $dates->merge($this->createdDates(BookingEnquiry::query()));
@@ -104,14 +105,14 @@ final class DashboardStats
             return [];
         }
 
-        $counts = Lead::query()->whereBetween('created_at', $this->period->utc())
+        $counts = LeadAccess::scope(Lead::query(), $user)->whereBetween('created_at', $this->period->utc())
             ->selectRaw('division, count(*) as total')->groupBy('division')->pluck('total', 'division');
 
         if ($user->can('apartments.bookings')) {
             $counts['apartments'] = ($counts['apartments'] ?? 0) + $this->inPeriod(BookingEnquiry::query());
         }
 
-        return collect(Lead::DIVISIONS)
+        return collect(Lead::DIVISIONS)->only(LeadAccess::divisions($user))
             ->map(fn (string $label, string $key): array => ['label' => $label, 'value' => (int) ($counts[$key] ?? 0)])
             ->sortByDesc('value')->values()->all();
     }
@@ -123,7 +124,7 @@ final class DashboardStats
             return collect();
         }
 
-        return Lead::query()->with('assignee:id,name')->latest()->limit($limit)->get();
+        return LeadAccess::scope(Lead::query(), $user)->with('assignee:id,name')->latest()->limit($limit)->get();
     }
 
     /** @return array<string, int> what is live on the website right now */
@@ -133,7 +134,7 @@ final class DashboardStats
             'Apartments live' => $user->can('apartments.view') ? Apartment::published()->count() : null,
             'Brands live' => $user->can('spirits.view') ? Brand::published()->count() : null,
             'Listings live' => $user->can('properties.view') ? Property::published()->count() : null,
-            'Open enquiries' => $user->can('leads.view') ? Lead::open()->count() : null,
+            'Open enquiries' => $user->can('leads.view') ? LeadAccess::scope(Lead::open(), $user)->count() : null,
         ], fn (?int $value): bool => $value !== null);
     }
 
