@@ -10,6 +10,8 @@ use App\Http\Controllers\Admin\BrandController;
 use App\Http\Controllers\Admin\BrandingController;
 use App\Http\Controllers\Admin\ContentController;
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\EmailLogController;
+use App\Http\Controllers\Admin\EmailTemplateController;
 use App\Http\Controllers\Admin\FaqController;
 use App\Http\Controllers\Admin\HomepageController;
 use App\Http\Controllers\Admin\LeadController;
@@ -225,4 +227,18 @@ Route::middleware('permission:audit.view')->prefix('settings/audit-log')->name('
     Route::get('/', [AuditLogController::class, 'index'])->name('index');
     Route::get('export', [AuditLogController::class, 'export'])->middleware('throttle:10,1')->name('export');
     Route::get('{log}', [AuditLogController::class, 'show'])->whereNumber('log')->name('show');
+});
+
+Route::prefix('emails')->name('emails.')->group(function (): void {
+    Route::get('/', [EmailTemplateController::class, 'home'])->middleware('permission:emails.manage|emails.logs')->name('index');
+    Route::get('log', [EmailLogController::class, 'index'])->middleware('permission:emails.logs')->name('logs');
+    Route::post('log/retry', [EmailLogController::class, 'retry'])->middleware('permission:emails.manage')->name('retry');
+    Route::middleware('permission:emails.manage')->group(function (): void {
+        Route::get('templates', [EmailTemplateController::class, 'index'])->name('templates');
+        Route::get('templates/{template}', [EmailTemplateController::class, 'edit'])->name('edit');
+        Route::put('templates/{template}', [EmailTemplateController::class, 'update'])->name('update');
+        Route::get('templates/{template}/preview', [EmailTemplateController::class, 'preview'])->name('preview');
+        Route::post('templates/{template}/test', [EmailTemplateController::class, 'test'])->middleware('throttle:6,1')->name('test');
+        Route::post('templates/{template}/restore', [EmailTemplateController::class, 'restore'])->name('restore');
+    });
 });

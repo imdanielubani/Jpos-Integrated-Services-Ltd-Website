@@ -43,6 +43,12 @@ final class RenderedEmail
         return self::make($template, array_intersect_key($samples, array_flip($template->variables ?? [])));
     }
 
+    /** @return array<string, string> */
+    public function values(): array
+    {
+        return $this->values;
+    }
+
     public function subject(): string
     {
         // Subjects are plain text headers, not HTML.
