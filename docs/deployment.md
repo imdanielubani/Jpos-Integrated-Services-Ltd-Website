@@ -11,7 +11,7 @@ with HostBeak support before starting.
 | Item | Needed |
 |------|--------|
 | SSH | SSH access switched on, plus the SSH host, port and username (in the HostBeak control panel, or ask support) |
-| PHP | The version required in `composer.json`, for the website **and** for `php` on the command line |
+| PHP | 8.4 or newer (the version required in `composer.json`), for the website **and** for `php` on the command line |
 | PHP extensions | ctype, curl, fileinfo, gd, mbstring, openssl, pdo_mysql, tokenizer, xml, zip |
 | Composer | Available over SSH, or installable in your home folder |
 | Git | Available over SSH |
@@ -48,10 +48,22 @@ composer -V
 git --version
 ```
 
-If `php -v` shows an older version than the website uses, ask HostBeak for the
-path of the matching PHP binary and use that path wherever this guide says
-`php`, including the cron job. If `composer` is missing, install it in your
-home folder from getcomposer.org and run it as `php ~/composer.phar`.
+The website needs PHP 8.4 or newer. If `php -v` shows 8.3 or older, choose
+PHP 8.4 for the domain in the HostBeak control panel and connect again. If the
+command line still shows the old version, ask HostBeak for the path of the
+8.4 binary and use that path wherever this guide says `php`, including the
+cron job.
+
+If `composer -V` fails, install Composer in your home folder:
+
+```bash
+cd ~
+php -r "copy('https://getcomposer.org/installer', 'composer-setup.php');"
+php composer-setup.php --install-dir=$HOME --filename=composer.phar
+rm composer-setup.php
+```
+
+Then use `php ~/composer.phar` wherever this guide says `composer`.
 
 ## 3. Get the code onto the server
 

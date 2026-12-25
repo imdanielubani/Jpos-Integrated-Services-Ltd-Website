@@ -15,12 +15,22 @@ if [ ! -f public/build/manifest.json ]; then
     exit 1
 fi
 
+# Composer may be installed system wide or in the home folder.
+if command -v composer >/dev/null 2>&1 && composer -V >/dev/null 2>&1; then
+    COMPOSER=(composer)
+elif [ -f "$HOME/composer.phar" ]; then
+    COMPOSER=(php "$HOME/composer.phar")
+else
+    echo "Composer was not found. Install it in your home folder (docs/deployment.md, section 2)." >&2
+    exit 1
+fi
+
 # Whatever happens below, bring the site back up.
 trap 'php artisan up >/dev/null 2>&1 || true' EXIT
 
 php artisan down --retry=15
 git pull --ff-only
-composer install --no-dev --optimize-autoloader --no-interaction
+"${COMPOSER[@]}" install --no-dev --optimize-autoloader --no-interaction
 php artisan migrate --force
 php artisan db:seed --force
 php artisan optimize
