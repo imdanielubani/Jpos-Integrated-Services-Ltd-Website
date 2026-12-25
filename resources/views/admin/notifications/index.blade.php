@@ -37,21 +37,44 @@
     @if ($notifications->isEmpty())
         <x-admin.empty title="Nothing here">{{ $filter === 'unread' ? 'You are up to date.' : 'Notifications appear when a new enquiry arrives for your division, when a colleague passes you an enquiry, or when an email could not be sent.' }}</x-admin.empty>
     @else
-        <ul class="card divide-y divide-mist p-2 sm:p-2">
-            @foreach ($notifications as $notification)
-                <li>
-                    <a href="{{ route('admin.notifications.open', $notification->id) }}" class="flex items-start gap-3 rounded-xl px-3 py-3 hover:bg-cream">
-                        <span @class(['mt-1.5 size-2 shrink-0 rounded-full', 'bg-brass' => ! $notification->read_at, 'bg-transparent' => $notification->read_at]) aria-hidden="true"></span>
-                        <span class="min-w-0 flex-1">
-                            <span @class(['block text-sm', 'font-semibold' => ! $notification->read_at])>{{ $notification->data['title'] ?? 'Notification' }}</span>
-                            <span class="block text-sm text-ink/70">{{ $notification->data['body'] ?? '' }}</span>
-                        </span>
-                        <span class="shrink-0 text-xs text-ink/60" title="{{ $notification->created_at->timezone($tz)->format('j M Y, H:i') }}">{{ $notification->created_at->diffForHumans() }}</span>
-                        @unless ($notification->read_at)<span class="sr-only">Unread</span>@endunless
-                    </a>
-                </li>
+        @php
+            $days = $notifications->getCollection()->groupBy(fn ($n) => $n->created_at->timezone($tz)->toDateString());
+            $today = now($tz);
+        @endphp
+        <div class="space-y-5">
+            @foreach ($days as $date => $items)
+                @php
+                    $day = \Carbon\Carbon::parse($date, $tz);
+                    $label = match (true) {
+                        $day->isSameDay($today) => 'Today',
+                        $day->isSameDay($today->copy()->subDay()) => 'Yesterday',
+                        default => $day->format($day->isSameYear($today) ? 'l j F' : 'l j F Y'),
+                    };
+                @endphp
+                <section aria-labelledby="day-{{ $date }}">
+                    <h2 id="day-{{ $date }}" class="mb-2 px-1 text-sm font-semibold text-ink/70">{{ $label }}</h2>
+                    <ul class="card divide-y divide-mist p-2 sm:p-2">
+                        @foreach ($items as $notification)
+                            @php $at = $notification->created_at->timezone($tz); @endphp
+                            <li>
+                                <a href="{{ route('admin.notifications.open', $notification->id) }}" class="flex items-start gap-3 rounded-xl px-3 py-3 hover:bg-cream">
+                                    <span @class(['mt-1.5 size-2 shrink-0 rounded-full', 'bg-brass' => ! $notification->read_at, 'bg-transparent' => $notification->read_at]) aria-hidden="true"></span>
+                                    <span class="min-w-0 flex-1">
+                                        <span @class(['block text-sm', 'font-semibold' => ! $notification->read_at])>{{ $notification->data['title'] ?? 'Notification' }}</span>
+                                        <span class="block text-sm text-ink/70">{{ $notification->data['body'] ?? '' }}</span>
+                                    </span>
+                                    <span class="shrink-0 text-right text-xs text-ink/60">
+                                        <time datetime="{{ $at->toIso8601String() }}" class="block font-medium text-ink/75">{{ $at->format('j M Y, H:i') }}</time>
+                                        <span class="block">{{ $at->diffForHumans() }}</span>
+                                    </span>
+                                    @unless ($notification->read_at)<span class="sr-only">Unread</span>@endunless
+                                </a>
+                            </li>
+                        @endforeach
+                    </ul>
+                </section>
             @endforeach
-        </ul>
+        </div>
         <x-admin.pagination :paginator="$notifications" />
         <form method="POST" action="{{ route('admin.notifications.clear') }}" class="mt-4 text-right">@csrf<button type="submit" class="btn-ghost text-sm">Clear read notifications older than 30 days</button></form>
     @endif

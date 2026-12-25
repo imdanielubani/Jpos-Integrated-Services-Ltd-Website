@@ -6,6 +6,7 @@ import { sortableList } from './admin/sortable.js';
 import { contrastChecker } from './admin/contrast.js';
 import { photoList } from './admin/photo-list.js';
 import { liveAlerts } from './admin/live-alerts.js';
+import { notificationMenu } from './admin/notification-menu.js';
 import { installSubmitLoading } from './submit-loading.js';
 
 window.Alpine = Alpine;
@@ -16,5 +17,6 @@ Alpine.data('sortableList', sortableList);
 Alpine.data('contrastChecker', contrastChecker);
 Alpine.data('photoList', photoList);
 Alpine.data('liveAlerts', liveAlerts);
+Alpine.data('notificationMenu', notificationMenu);
 Alpine.start();
 installSubmitLoading();

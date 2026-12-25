@@ -176,4 +176,40 @@ final class LiveAlertsTest extends TestCase
         $this->actingAs(User::factory()->create()->assignRole('Super Admin'))
             ->get('/team-desk')->assertOk()->assertSee('liveAlerts(', false)->assertSee('feedUrl', false)->assertSee('Notifications, 0 unread');
     }
+
+    #[Test]
+    public function the_bell_menu_lists_the_newest_notifications_with_their_date(): void
+    {
+        $me = User::factory()->create()->assignRole('Super Admin');
+        $other = User::factory()->create()->assignRole('Super Admin');
+        $this->travelTo(now()->subDays(3));
+        $me->notify(new NewEnquiry('Older one', 'From three days ago', 'admin.leads.show', 1, 'general'));
+        $this->travelBack();
+        $me->notify(new NewEnquiry('Fresh one', 'Just arrived', 'admin.leads.show', 1, 'general'));
+        $me->notifications()->where('data->title', 'Older one')->update(['read_at' => now()]);
+        $other->notify(new NewEnquiry('Not mine', 'Someone else', 'admin.leads.show', 1, 'general'));
+
+        $this->actingAs($me)->getJson('/team-desk/notifications/latest')
+            ->assertOk()
+            ->assertJsonPath('unread', 1)
+            ->assertJsonCount(2, 'items')
+            ->assertJsonPath('items.0.title', 'Fresh one')
+            ->assertJsonPath('items.0.read', false)
+            ->assertJsonPath('items.1.read', true)
+            ->assertJson(['items' => [['when' => 'Today, '.now('Africa/Lagos')->format('H:i')]]]);
+
+        $this->get('/team-desk')->assertSee('View all notifications')->assertSee('notifications\/latest', false);
+    }
+
+    #[Test]
+    public function the_notifications_page_groups_by_day_and_shows_the_date(): void
+    {
+        $me = User::factory()->create()->assignRole('Super Admin');
+        $me->notify(new NewEnquiry('Fresh one', 'Just arrived', 'admin.leads.show', 1, 'general'));
+
+        $this->actingAs($me)->get('/team-desk/notifications')
+            ->assertOk()
+            ->assertSee('Today')
+            ->assertSee(now('Africa/Lagos')->format('j M Y, H:i'));
+    }
 }

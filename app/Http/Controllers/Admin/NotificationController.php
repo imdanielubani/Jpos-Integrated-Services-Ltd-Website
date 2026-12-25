@@ -7,6 +7,7 @@ namespace App\Http\Controllers\Admin;
 use App\Audit\Audit;
 use App\Http\Controllers\Controller;
 use Carbon\CarbonImmutable;
+use Carbon\CarbonInterface;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -20,6 +21,9 @@ final class NotificationController extends Controller
 {
     /** How many new alerts one check returns, so a busy morning never floods the screen. */
     private const FEED_LIMIT = 5;
+
+    /** How many notifications the menu under the bell lists. */
+    private const MENU_LIMIT = 8;
 
     public function index(Request $request): View
     {
@@ -64,12 +68,7 @@ final class NotificationController extends Controller
         $items = $user->unreadNotifications()->where('created_at', '>=', $since)
             ->reorder()->latest('created_at')->limit(self::FEED_LIMIT)->get()
             ->reverse()->values()
-            ->map(fn (DatabaseNotification $n): array => [
-                'id' => $n->id,
-                'title' => (string) ($n->data['title'] ?? 'Notification'),
-                'body' => (string) ($n->data['body'] ?? ''),
-                'url' => route('admin.notifications.open', $n->id),
-            ]);
+            ->map(fn (DatabaseNotification $n): array => self::present($n));
 
         return response()->json([
             'now' => $now->toIso8601String(),
@@ -77,6 +76,52 @@ final class NotificationController extends Controller
             'sound' => (bool) $user->alert_sound,
             'items' => $items,
         ]);
+    }
+
+    /** The newest notifications, read or not, for the menu under the bell. */
+    public function latest(Request $request): JsonResponse
+    {
+        $user = $request->user();
+
+        return response()->json([
+            'unread' => $user->unreadNotifications()->count(),
+            'items' => $user->notifications()->limit(self::MENU_LIMIT)->get()
+                ->map(fn (DatabaseNotification $n): array => self::present($n))->values(),
+        ]);
+    }
+
+    /**
+     * One notification as the page shows it: what happened, where it leads,
+     * and when, both as a date in Lagos time and as "5 minutes ago".
+     *
+     * @return array{id: string, title: string, body: string, url: string, read: bool, when: string, ago: string}
+     */
+    public static function present(DatabaseNotification $n): array
+    {
+        $at = $n->created_at->timezone((string) config('jpos.admin.timezone', 'Africa/Lagos'));
+
+        return [
+            'id' => $n->id,
+            'title' => (string) ($n->data['title'] ?? 'Notification'),
+            'body' => (string) ($n->data['body'] ?? ''),
+            'url' => route('admin.notifications.open', $n->id),
+            'read' => $n->read_at !== null,
+            'when' => self::when($at),
+            'ago' => $at->diffForHumans(),
+        ];
+    }
+
+    /** "Today, 14:05", "Yesterday, 09:30", "Mon 21 Dec, 18:00" or with the year when it is not this year. */
+    public static function when(CarbonInterface $at): string
+    {
+        $now = now($at->getTimezone());
+
+        return match (true) {
+            $at->isSameDay($now) => 'Today, '.$at->format('H:i'),
+            $at->isSameDay($now->copy()->subDay()) => 'Yesterday, '.$at->format('H:i'),
+            $at->isSameYear($now) => $at->format('D j M, H:i'),
+            default => $at->format('D j M Y, H:i'),
+        };
     }
 
     /** Whether enquiries also reach this person's inbox, and whether alerts make a sound. */

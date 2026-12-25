@@ -48,9 +48,11 @@
 <div class="flex min-h-dvh flex-col">
     <div class="flex-1">
         {{-- Photo banner header --}}
-        <header class="relative isolate overflow-hidden bg-ink text-cream">
-            <x-ui.picture :src="$banner" alt="" sizes="100vw" loading="eager" class="absolute inset-0 -z-10 size-full object-cover opacity-80" />
-            <div class="absolute inset-0 -z-10 bg-gradient-to-r from-ink/90 via-ink/60 to-ink/25"></div>
+        <header class="relative isolate z-30 bg-ink text-cream">
+            <div class="absolute inset-0 -z-10 overflow-hidden" aria-hidden="true">
+                <x-ui.picture :src="$banner" alt="" sizes="100vw" loading="eager" class="absolute inset-0 size-full object-cover opacity-80" />
+                <div class="absolute inset-0 bg-gradient-to-r from-ink/90 via-ink/60 to-ink/25"></div>
+            </div>
 
             <div class="mx-auto flex max-w-[90rem] items-start justify-between gap-4 px-4 pt-4 sm:px-8 sm:pt-6">
                 <a href="{{ route('admin.dashboard') }}" class="inline-flex items-center text-brass" aria-label="Dashboard home">
@@ -63,12 +65,51 @@
                         <span class="sr-only">View website (opens in a new tab)</span>
                     </a>
                     @if (Route::has('admin.notifications.index'))
-                        <a href="{{ route('admin.notifications.index') }}" class="relative grid size-10 place-items-center rounded-full bg-cream/12 backdrop-blur-md transition-colors hover:bg-cream/22" title="Notifications">
-                            <x-ui.icon name="bell" :size="18" />
-                            <span class="absolute -top-0.5 -right-0.5 grid min-w-5 place-items-center rounded-full bg-brass px-1 text-[0.6875rem] font-semibold text-ink"
-                                  x-show="unread > 0" x-text="badge" @if ($unread === 0) style="display: none" @endif>{{ $unread > 99 ? '99+' : $unread }}</span>
-                            <span class="sr-only" x-text="'Notifications, ' + unread + ' unread'">Notifications, {{ $unread }} unread</span>
-                        </a>
+                        <div class="relative" x-data="notificationMenu({ latestUrl: @js(route('admin.notifications.latest')) })"
+                             x-on:pointerenter="hover($event)" x-on:pointerleave="leave($event)"
+                             x-on:keydown.escape.window="hide()" x-on:click.outside="hide()">
+                            <a href="{{ route('admin.notifications.index') }}" class="relative grid size-10 place-items-center rounded-full bg-cream/12 backdrop-blur-md transition-colors hover:bg-cream/22" title="Notifications"
+                               x-on:click.prevent="toggle()" aria-haspopup="true" x-bind:aria-expanded="open">
+                                <x-ui.icon name="bell" :size="18" />
+                                <span class="absolute -top-0.5 -right-0.5 grid min-w-5 place-items-center rounded-full bg-brass px-1 text-[0.6875rem] font-semibold text-ink"
+                                      x-show="unread > 0" x-text="badge" @if ($unread === 0) style="display: none" @endif>{{ $unread > 99 ? '99+' : $unread }}</span>
+                                <span class="sr-only" x-text="'Notifications, ' + unread + ' unread'">Notifications, {{ $unread }} unread</span>
+                            </a>
+
+                            <div x-show="open" x-cloak x-transition.origin.top.right
+                                 class="absolute right-0 z-40 mt-2 w-[22rem] max-w-[calc(100vw-1.5rem)] overflow-hidden rounded-2xl bg-white text-ink shadow-[0_20px_50px_-20px_rgb(18_23_28/0.45)]">
+                                <div class="flex items-center justify-between gap-3 border-b border-mist px-4 py-3">
+                                    <p class="font-semibold">Notifications</p>
+                                    <form method="POST" action="{{ route('admin.notifications.read-all') }}" x-show="unread > 0">
+                                        @csrf
+                                        <button type="submit" class="text-sm font-medium text-brass-dark hover:underline">Mark all as read</button>
+                                    </form>
+                                </div>
+
+                                <div class="max-h-[22rem] overflow-y-auto">
+                                    <p class="px-4 py-6 text-center text-sm text-ink/60" x-show="loading && items.length === 0">Loading…</p>
+                                    <p class="px-4 py-6 text-center text-sm text-ink/60" x-show="failed">Could not load notifications. Try again in a moment.</p>
+                                    <p class="px-4 py-6 text-center text-sm text-ink/60" x-show="! loading && ! failed && items.length === 0">You have no notifications yet.</p>
+                                    <ul class="divide-y divide-mist">
+                                        <template x-for="item in items" x-bind:key="item.id">
+                                            <li>
+                                                <a x-bind:href="item.url" class="flex items-start gap-3 px-4 py-3 hover:bg-cream">
+                                                    <span class="mt-1.5 size-2 shrink-0 rounded-full" x-bind:class="item.read ? 'bg-transparent' : 'bg-brass'" aria-hidden="true"></span>
+                                                    <span class="min-w-0 flex-1">
+                                                        <span class="block text-sm" x-bind:class="item.read ? '' : 'font-semibold'" x-text="item.title"></span>
+                                                        <span class="block text-sm text-ink/70" x-text="item.body"></span>
+                                                        <span class="mt-1 block text-xs text-ink/55"><span x-text="item.when"></span> · <span x-text="item.ago"></span></span>
+                                                    </span>
+                                                    <span class="sr-only" x-show="! item.read">Unread</span>
+                                                </a>
+                                            </li>
+                                        </template>
+                                    </ul>
+                                </div>
+
+                                <a href="{{ route('admin.notifications.index') }}" class="block border-t border-mist px-4 py-3 text-center text-sm font-semibold text-ink hover:bg-cream">View all notifications</a>
+                            </div>
+                        </div>
                     @endif
 
                     <div class="relative" x-data="{ open: false }" x-on:keydown.escape.window="open = false" x-on:click.outside="open = false">

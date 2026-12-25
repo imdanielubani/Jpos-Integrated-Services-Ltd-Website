@@ -266,6 +266,7 @@ Route::middleware('password.confirm')->prefix('account')->name('account.')->grou
 Route::prefix('notifications')->name('notifications.')->group(function (): void {
     Route::get('/', [NotificationController::class, 'index'])->name('index');
     Route::get('feed', [NotificationController::class, 'feed'])->middleware('throttle:12,1')->name('feed');
+    Route::get('latest', [NotificationController::class, 'latest'])->middleware('throttle:30,1')->name('latest');
     Route::put('preferences', [NotificationController::class, 'preferences'])->name('preferences');
     Route::post('read', [NotificationController::class, 'readAll'])->name('read-all');
     Route::post('clear', [NotificationController::class, 'clearRead'])->name('clear');
