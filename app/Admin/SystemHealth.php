@@ -23,8 +23,7 @@ final class SystemHealth
                 app()->isProduction() ? (config('app.debug') ? 'Debug is on. Set APP_DEBUG=false.' : 'Production, debug off.') : 'Environment is '.app()->environment().'.'),
             $this->check('Secure address', str_starts_with((string) config('app.url'), 'https://'), (string) config('app.url')),
             $this->check('Database', $this->databaseWorks(), ucfirst((string) config('database.default'))),
-            $this->check('Uploads folder', is_writable(Storage::disk('public')->path('')) && is_link(public_path('storage')),
-                is_link(public_path('storage')) ? 'Writable and linked.' : 'Run php artisan storage:link.'),
+            $this->uploadsCheck(),
             $this->check('Email sending', ! in_array(config('mail.default'), ['log', 'array'], true),
                 in_array(config('mail.default'), ['log', 'array'], true) ? 'Emails are only written to the log file.' : 'Sending with '.config('mail.default').'.'),
             $this->senderCheck(),
@@ -75,6 +74,26 @@ final class SystemHealth
     }
 
     /** @return array{label: string, ok: bool, detail: string} */
+    /**
+     * Uploads are either linked into public/storage, or saved straight into
+     * the web folder on hosts that do not serve linked files.
+     *
+     * @return array{label: string, ok: bool, detail: string}
+     */
+    private function uploadsCheck(): array
+    {
+        $writable = is_writable(Storage::disk('public')->path(''));
+        $direct = config('filesystems.disks.public.root') !== storage_path('app/public');
+        $reachable = $direct || is_link(public_path('storage'));
+
+        return $this->check('Uploads folder', $writable && $reachable, match (true) {
+            ! $writable => 'The uploads folder cannot be written to. Check its permissions.',
+            $direct => 'Writable, saved straight into the web folder.',
+            $reachable => 'Writable and linked.',
+            default => 'Run php artisan storage:link.',
+        });
+    }
+
     private function check(string $label, bool $ok, string $detail): array
     {
         return compact('label', 'ok', 'detail');

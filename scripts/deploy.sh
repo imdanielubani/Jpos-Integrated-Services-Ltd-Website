@@ -37,8 +37,14 @@ php artisan optimize
 # Some hosts make new files private; the web server must be able to read the
 # pictures, video and design files in public, and write to storage.
 chmod -R u=rwX,go=rX public
-chmod -R u=rwX,go=rX storage/app/public
 chmod -R 775 storage bootstrap/cache
+chmod -R u=rwX,go=rX storage/app/public
+
+# Hosts that will not serve linked files get a real copy in their web folder.
+WEB_ROOT="$(grep -E '^JPOS_WEB_ROOT=' .env | tail -n 1 | cut -d= -f2- | tr -d '"' || true)"
+if [ -n "$WEB_ROOT" ]; then
+    bash scripts/sync-public.sh "$WEB_ROOT"
+fi
 php artisan queue:restart
 php artisan up
 trap - EXIT

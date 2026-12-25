@@ -118,9 +118,9 @@ scp -P PORT -r public/build USERNAME@SSH-HOST:~/jpos/public/
 (`-P` is a capital P for `scp`.) Repeat this whenever the design or scripts
 change.
 
-Some hosts, HostBeak included, make uploaded and cloned files private, so the
-web server answers 403 for styles, pictures and the video. After uploading,
-make the public folder readable (the deploy script does this on every update):
+Some hosts make uploaded and cloned files private, so the web server answers
+403 for styles, pictures and the video. After uploading, make the public
+folder readable (the deploy script does this on every update):
 
 ```bash
 chmod -R u=rwX,go=rX ~/jpos/public
@@ -137,6 +137,35 @@ cd ~
 mv public_html public_html_backup
 ln -s ~/jpos/public public_html
 ```
+
+#### HostBeak: a real folder instead of a link
+
+HostBeak's web server refuses every file reached through a link (pages work,
+but styles, pictures and the video answer 403), and its document root cannot
+point elsewhere. There, keep `public_html` as a real folder and copy the
+public files into it:
+
+```bash
+cd ~
+[ -L public_html ] && rm public_html
+mkdir -p public_html
+rm -f ~/jpos/public/storage
+bash ~/jpos/scripts/sync-public.sh ~/public_html
+```
+
+Then add these two lines to `.env` (section 5), using your own home folder
+(`pwd` shows it):
+
+```dotenv
+JPOS_WEB_ROOT=/home/sites/.../public_html
+JPOS_UPLOADS_PATH=/home/sites/.../public_html/storage
+```
+
+The copy script writes a small `index.php` into `public_html` that loads the
+application from `~/jpos`, leaves uploaded photos in `public_html/storage`
+alone, and makes everything readable. `scripts/deploy.sh` runs it on every
+update while `JPOS_WEB_ROOT` is set, so skip `php artisan storage:link` in
+section 6.
 
 ## 5. Configure the environment
 

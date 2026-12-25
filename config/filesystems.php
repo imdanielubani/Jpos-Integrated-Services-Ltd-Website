@@ -38,9 +38,12 @@ return [
             'report' => false,
         ],
 
+        // Uploaded photos and videos. On hosts that will not serve files
+        // through a link, JPOS_UPLOADS_PATH puts them straight into the web
+        // folder instead (docs/deployment.md, section 4).
         'public' => [
             'driver' => 'local',
-            'root' => storage_path('app/public'),
+            'root' => env('JPOS_UPLOADS_PATH') ?: storage_path('app/public'),
             'url' => rtrim(env('APP_URL', 'http://localhost'), '/').'/storage',
             'visibility' => 'public',
             'throw' => false,
