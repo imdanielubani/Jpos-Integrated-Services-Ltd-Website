@@ -4,16 +4,23 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers\Admin;
 
+use App\Audit\Audit;
 use App\Http\Controllers\Controller;
+use Carbon\CarbonImmutable;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Notifications\DatabaseNotification;
 use Illuminate\Support\Facades\Route;
 use Illuminate\View\View;
+use Throwable;
 
 /** The signed in administrator's own notifications. Nobody can read another person's. */
 final class NotificationController extends Controller
 {
+    /** How many new alerts one check returns, so a busy morning never floods the screen. */
+    private const FEED_LIMIT = 5;
+
     public function index(Request $request): View
     {
         $filter = $request->query('show') === 'unread' ? 'unread' : 'all';
@@ -34,11 +41,58 @@ final class NotificationController extends Controller
         $route = $notification->data['route'] ?? null;
 
         // Only dashboard routes are followed, and only when the record still makes sense.
-        if (is_string($route) && str_starts_with($route, 'admin.') && Route::has($route) && isset($notification->data['id'])) {
-            return redirect()->route($route, $notification->data['id']);
+        if (is_string($route) && str_starts_with($route, 'admin.') && Route::has($route)) {
+            return isset($notification->data['id'])
+                ? redirect()->route($route, $notification->data['id'])
+                : redirect()->route($route);
         }
 
         return to_route('admin.notifications.index');
+    }
+
+    /**
+     * What the open dashboard asks for every half minute: the unread count and
+     * any alerts that arrived since the last check. Items from the same second
+     * as the last check come again, and the page skips the ones it has shown.
+     */
+    public function feed(Request $request): JsonResponse
+    {
+        $user = $request->user();
+        $now = CarbonImmutable::now();
+        $since = $this->since($request->query('since'), $now);
+
+        $items = $user->unreadNotifications()->where('created_at', '>=', $since)
+            ->reorder()->latest('created_at')->limit(self::FEED_LIMIT)->get()
+            ->reverse()->values()
+            ->map(fn (DatabaseNotification $n): array => [
+                'id' => $n->id,
+                'title' => (string) ($n->data['title'] ?? 'Notification'),
+                'body' => (string) ($n->data['body'] ?? ''),
+                'url' => route('admin.notifications.open', $n->id),
+            ]);
+
+        return response()->json([
+            'now' => $now->toIso8601String(),
+            'unread' => $user->unreadNotifications()->count(),
+            'sound' => (bool) $user->alert_sound,
+            'items' => $items,
+        ]);
+    }
+
+    /** Whether enquiries also reach this person's inbox, and whether alerts make a sound. */
+    public function preferences(Request $request): RedirectResponse
+    {
+        $request->validate([
+            'email_alerts' => ['nullable', 'boolean'],
+            'alert_sound' => ['nullable', 'boolean'],
+        ]);
+        $user = $request->user()->forceFill([
+            'email_alerts' => $request->boolean('email_alerts'),
+            'alert_sound' => $request->boolean('alert_sound'),
+        ]);
+        Audit::save('users', $user, 'Changed their alert settings');
+
+        return back()->with('success', 'Alert settings saved.');
     }
 
     public function readAll(Request $request): RedirectResponse
@@ -53,6 +107,18 @@ final class NotificationController extends Controller
         $request->user()->readNotifications()->where('read_at', '<', now()->subDays(30))->delete();
 
         return back()->with('success', 'Read notifications older than 30 days were cleared.');
+    }
+
+    /** A check never looks back more than a day, and a bad value means "from now". */
+    private function since(mixed $value, CarbonImmutable $now): CarbonImmutable
+    {
+        try {
+            $since = is_string($value) && $value !== '' ? CarbonImmutable::parse($value) : $now;
+        } catch (Throwable) {
+            $since = $now;
+        }
+
+        return $since->max($now->subDay())->min($now);
     }
 
     private function mine(Request $request, string $id): DatabaseNotification

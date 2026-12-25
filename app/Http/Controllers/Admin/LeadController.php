@@ -15,6 +15,7 @@ use App\Models\AuditLog;
 use App\Models\EmailTemplate;
 use App\Models\Lead;
 use App\Models\User;
+use App\Notifications\TeamAlert;
 use App\Support\CsvExport;
 use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Builder;
@@ -64,6 +65,8 @@ final class LeadController extends Controller
         abort_unless(LeadAccess::canSee($request->user(), $lead), 404);
         $data = $request->validated();
 
+        $previousAssignee = $lead->assigned_to ? (int) $lead->assigned_to : null;
+
         DB::transaction(function () use ($lead, $data, $request): void {
             $from = $lead->status;
             $lead->fill(['status' => $data['status'], 'assigned_to' => $data['assigned_to'] ?? null]);
@@ -83,6 +86,8 @@ final class LeadController extends Controller
             }
         });
 
+        $this->tellNewAssignee($request->user(), $lead, $previousAssignee);
+
         return back()->with('success', "{$lead->reference} updated.");
     }
 
@@ -94,6 +99,23 @@ final class LeadController extends Controller
         Audit::record('noted', 'leads', $lead, "Added a note to {$lead->reference}", new: ['kind' => $note->kind]);
 
         return back()->with('success', 'Note added.');
+    }
+
+    /** Lets someone know in the dashboard when a colleague hands them an enquiry. */
+    private function tellNewAssignee(User $by, Lead $lead, ?int $previous): void
+    {
+        $now = (int) $lead->assigned_to;
+        $assignee = $now && $now !== (int) $previous && $now !== $by->id
+            ? User::where('is_active', true)->find($now)
+            : null;
+
+        $assignee?->notify(new TeamAlert(
+            title: 'Assigned to you',
+            body: "{$lead->reference}: {$by->name} passed this enquiry to you.",
+            route: 'admin.leads.show',
+            recordId: $lead->id,
+            kind: 'lead_assigned',
+        ));
     }
 
     /** Takes an enquiry on, so the team can see who is handling it. */

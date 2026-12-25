@@ -26,8 +26,8 @@ class User extends Authenticatable implements MustVerifyEmail
     /** @use HasFactory<UserFactory> */
     use HasFactory, HasRoles, Notifiable, TwoFactorAuthenticatable;
 
-    /** New accounts are active until a Super Admin deactivates them. */
-    protected $attributes = ['is_active' => true];
+    /** New accounts are active, with enquiry emails and alert sounds on, until changed. */
+    protected $attributes = ['is_active' => true, 'email_alerts' => true, 'alert_sound' => true];
 
     protected function casts(): array
     {
@@ -37,6 +37,8 @@ class User extends Authenticatable implements MustVerifyEmail
             'last_login_at' => 'datetime',
             'password' => 'hashed',
             'is_active' => 'boolean',
+            'email_alerts' => 'boolean',
+            'alert_sound' => 'boolean',
         ];
     }
 

@@ -34,7 +34,15 @@
     @vite(['resources/css/admin.css', 'resources/js/admin.js'])
     @stack('head')
 </head>
-<body class="min-h-dvh bg-cream">
+@php
+    $alerts = Route::has('admin.notifications.feed') ? [
+        'feedUrl' => route('admin.notifications.feed'),
+        'since' => now()->toIso8601String(),
+        'unread' => $unread,
+        'sound' => (bool) $user->alert_sound,
+    ] : null;
+@endphp
+<body class="min-h-dvh bg-cream" @if ($alerts) x-data="liveAlerts(@js($alerts))" @endif>
 <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-cream">Skip to content</a>
 
 <div class="flex min-h-dvh flex-col">
@@ -57,10 +65,9 @@
                     @if (Route::has('admin.notifications.index'))
                         <a href="{{ route('admin.notifications.index') }}" class="relative grid size-10 place-items-center rounded-full bg-cream/12 backdrop-blur-md transition-colors hover:bg-cream/22" title="Notifications">
                             <x-ui.icon name="bell" :size="18" />
-                            @if ($unread > 0)
-                                <span class="absolute -top-0.5 -right-0.5 grid min-w-5 place-items-center rounded-full bg-brass px-1 text-[0.6875rem] font-semibold text-ink">{{ $unread > 99 ? '99+' : $unread }}</span>
-                            @endif
-                            <span class="sr-only">Notifications, {{ $unread }} unread</span>
+                            <span class="absolute -top-0.5 -right-0.5 grid min-w-5 place-items-center rounded-full bg-brass px-1 text-[0.6875rem] font-semibold text-ink"
+                                  x-show="unread > 0" x-text="badge" @if ($unread === 0) style="display: none" @endif>{{ $unread > 99 ? '99+' : $unread }}</span>
+                            <span class="sr-only" x-text="'Notifications, ' + unread + ' unread'">Notifications, {{ $unread }} unread</span>
                         </a>
                     @endif
 
@@ -142,6 +149,25 @@
 
     <p class="border-t border-mist px-2 py-4 text-center text-xs text-ink/55">&copy; {{ now()->year }} {{ config('jpos.name') }}</p>
 </div>
+
+@if ($alerts)
+    {{-- New activity while the page is open: shown in the corner, with a chime if sound is on. --}}
+    <div class="pointer-events-none fixed inset-x-3 bottom-3 z-[100] flex flex-col items-end gap-2 sm:inset-x-auto sm:bottom-5 sm:right-5 sm:w-96" aria-live="polite" x-cloak>
+        <template x-for="toast in toasts" x-bind:key="toast.id">
+            <div x-transition:enter="transition duration-200 ease-out" x-transition:enter-start="translate-y-2 opacity-0"
+                 class="pointer-events-auto flex w-full items-start gap-3 rounded-2xl bg-ink px-4 py-3 text-sm text-cream shadow-[0_18px_40px_-18px_rgb(18_23_28/0.6)]" role="status">
+                <span class="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-brass text-ink"><x-ui.icon name="bell" :size="13" /></span>
+                <a x-bind:href="toast.url" class="min-w-0 flex-1 hover:underline">
+                    <span class="block font-semibold" x-text="toast.title"></span>
+                    <span class="block text-cream/80" x-text="toast.body"></span>
+                </a>
+                <button type="button" class="-my-1 -mr-1 grid size-7 shrink-0 place-items-center rounded-full text-cream/70 hover:bg-cream/10 hover:text-cream" x-on:click="dismiss(toast.id)">
+                    <x-ui.icon name="close" :size="14" /><span class="sr-only">Dismiss</span>
+                </button>
+            </div>
+        </template>
+    </div>
+@endif
 
 @stack('scripts')
 </body>

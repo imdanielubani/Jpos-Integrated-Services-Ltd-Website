@@ -37,6 +37,7 @@ final class Mailer
         } catch (Throwable $e) {
             $log->update(['status' => 'failed', 'error' => mb_substr($e->getMessage(), 0, 500)]);
             Log::warning('Email could not be sent', ['template' => $key, 'log' => $log->id, 'error' => $e->getMessage()]);
+            FailureAlert::raise($log);
         }
 
         return $log->fresh();

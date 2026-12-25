@@ -83,6 +83,9 @@ final class TemplatedMail extends Mailable implements ShouldQueue
     {
         if ($this->logId) {
             EmailLog::whereKey($this->logId)->update(['status' => 'failed', 'error' => mb_substr($exception->getMessage(), 0, 500)]);
+            if ($log = EmailLog::find($this->logId)) {
+                FailureAlert::raise($log);
+            }
         }
     }
 }

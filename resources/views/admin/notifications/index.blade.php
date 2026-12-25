@@ -1,6 +1,6 @@
 @php $tz = config('jpos.admin.timezone'); @endphp
 
-<x-admin.layout title="Notifications" section="notifications" heading="Notifications" subheading="New enquiries for the divisions you look after. Contact details stay in the enquiry itself.">
+<x-admin.layout title="Notifications" section="notifications" heading="Notifications" subheading="New enquiries for the divisions you look after, enquiries passed to you and emails that could not be sent. Contact details stay in the record itself.">
     <x-admin.page-head title="{{ $unreadCount }} unread">
         <x-slot:actions>
             <a href="{{ route('admin.notifications.index') }}" class="subtab-link bg-white" @if ($filter === 'all') aria-current="page" @endif>All</a>
@@ -11,8 +11,31 @@
         </x-slot:actions>
     </x-admin.page-head>
 
+    @php $me = auth()->user(); @endphp
+    <form method="POST" action="{{ route('admin.notifications.preferences') }}" class="card mb-5">
+        @csrf
+        @method('PUT')
+        <h2 class="font-semibold">Alert settings</h2>
+        <p class="mt-1 text-sm text-ink/70">While any dashboard page is open, new alerts pop up in the corner within about half a minute.</p>
+        <div class="mt-4 space-y-3">
+            <label class="flex items-start gap-3">
+                <input type="hidden" name="email_alerts" value="0">
+                <input type="checkbox" name="email_alerts" value="1" class="mt-1" @checked($me->email_alerts)>
+                <span><span class="block text-sm font-medium">Email me new enquiries</span>
+                    <span class="block text-sm text-ink/65">A copy of each new enquiry for your divisions goes to {{ $me->email }}, as well as to the division inbox.</span></span>
+            </label>
+            <label class="flex items-start gap-3">
+                <input type="hidden" name="alert_sound" value="0">
+                <input type="checkbox" name="alert_sound" value="1" class="mt-1" @checked($me->alert_sound)>
+                <span><span class="block text-sm font-medium">Play a sound with new alerts</span>
+                    <span class="block text-sm text-ink/65">Browsers only allow the sound after you have clicked or typed on the page once.</span></span>
+            </label>
+        </div>
+        <button type="submit" class="btn-primary mt-4">Save alert settings</button>
+    </form>
+
     @if ($notifications->isEmpty())
-        <x-admin.empty title="Nothing here">{{ $filter === 'unread' ? 'You are up to date.' : 'Notifications appear when a new enquiry arrives for your division.' }}</x-admin.empty>
+        <x-admin.empty title="Nothing here">{{ $filter === 'unread' ? 'You are up to date.' : 'Notifications appear when a new enquiry arrives for your division, when a colleague passes you an enquiry, or when an email could not be sent.' }}</x-admin.empty>
     @else
         <ul class="card divide-y divide-mist p-2 sm:p-2">
             @foreach ($notifications as $notification)

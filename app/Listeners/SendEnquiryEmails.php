@@ -7,13 +7,15 @@ namespace App\Listeners;
 use App\Events\BookingEnquiryReceived;
 use App\Events\LeadReceived;
 use App\Events\TradeAccountDecided;
+use App\Leads\EnquiryRecipients;
 use App\Mail\Mailer;
 use App\Models\Lead;
 use Illuminate\Events\Dispatcher;
 
 /**
- * Emails the right team inbox about each new enquiry and sends the visitor
- * a confirmation that it arrived. Templates are edited in the dashboard.
+ * Emails the right team inbox about each new enquiry, copies it to every
+ * team member who handles that division and asked for enquiry emails, and
+ * sends the visitor a confirmation. Templates are edited in the dashboard.
  */
 final class SendEnquiryEmails
 {
@@ -38,7 +40,7 @@ final class SendEnquiryEmails
         }
         $values = $this->values($lead);
 
-        $this->mailer->send($team, self::teamInbox($lead->division), $values);
+        $this->toTeam($team, $lead->division, 'leads.view', $values);
         $this->mailer->send($customer, $lead->email, $values);
     }
 
@@ -46,7 +48,7 @@ final class SendEnquiryEmails
     {
         $enquiry = $event->enquiry;
 
-        $this->mailer->send('team_booking', self::teamInbox('apartments'), [
+        $this->toTeam('team_booking', 'apartments', 'apartments.bookings', [
             'reference' => $enquiry->reference,
             'apartment' => $enquiry->apartment_name,
             'dates' => $enquiry->checkin ? $enquiry->checkin->format('j M Y').' to '.$enquiry->checkout?->format('j M Y') : 'Not chosen',
@@ -69,6 +71,21 @@ final class SendEnquiryEmails
             'note' => $account->decision_note,
             'quote_link' => route('spirits.quote'),
         ]);
+    }
+
+    /**
+     * The division inbox first, then each team member's own address.
+     *
+     * @param  array<string, scalar|null>  $values
+     */
+    private function toTeam(string $template, string $division, string $required, array $values): void
+    {
+        $inbox = self::teamInbox($division);
+        $this->mailer->send($template, $inbox, $values);
+
+        foreach (EnquiryRecipients::emails($division, $required, $inbox) as $email) {
+            $this->mailer->send($template, $email, $values);
+        }
     }
 
     /** The division's own inbox, then the shared team inbox, then the main company email. */

@@ -15,12 +15,12 @@ use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\EmailLogController;
 use App\Http\Controllers\Admin\EmailTemplateController;
 use App\Http\Controllers\Admin\FaqController;
-use App\Http\Controllers\Admin\PageController;
 use App\Http\Controllers\Admin\LeadController;
 use App\Http\Controllers\Admin\LegalPageController;
 use App\Http\Controllers\Admin\MediaController;
 use App\Http\Controllers\Admin\NavigationController;
 use App\Http\Controllers\Admin\NotificationController;
+use App\Http\Controllers\Admin\PageController;
 use App\Http\Controllers\Admin\PostController;
 use App\Http\Controllers\Admin\PropertyController;
 use App\Http\Controllers\Admin\PropertySubmissionController;
@@ -265,6 +265,8 @@ Route::middleware('password.confirm')->prefix('account')->name('account.')->grou
 // Everyone reads only their own notifications, so no permission is needed.
 Route::prefix('notifications')->name('notifications.')->group(function (): void {
     Route::get('/', [NotificationController::class, 'index'])->name('index');
+    Route::get('feed', [NotificationController::class, 'feed'])->middleware('throttle:12,1')->name('feed');
+    Route::put('preferences', [NotificationController::class, 'preferences'])->name('preferences');
     Route::post('read', [NotificationController::class, 'readAll'])->name('read-all');
     Route::post('clear', [NotificationController::class, 'clearRead'])->name('clear');
     Route::get('{id}', [NotificationController::class, 'open'])->whereUuid('id')->name('open');
