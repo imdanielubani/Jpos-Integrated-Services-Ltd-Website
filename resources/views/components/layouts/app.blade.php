@@ -11,7 +11,23 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <script nonce="{{ \Illuminate\Support\Facades\Vite::cspNonce() }}">document.documentElement.classList.replace('no-js', 'js');</script>
+    {{-- Marks that scripts run, and shows the logo preloader on the first page of a visit only. --}}
+    <script nonce="{{ \Illuminate\Support\Facades\Vite::cspNonce() }}">
+        (function (d, w) {
+            var h = d.documentElement, seen = false;
+            h.classList.replace('no-js', 'js');
+            try { seen = w.sessionStorage.getItem('jpos.visited') === '1'; } catch (e) {}
+            if (seen) return;
+            h.classList.add('preloading');
+            var done = function () {
+                h.classList.add('preloaded');
+                try { w.sessionStorage.setItem('jpos.visited', '1'); } catch (e) {}
+            };
+            w.addEventListener('load', function () { w.setTimeout(done, 250); });
+            w.addEventListener('pageshow', function (event) { if (event.persisted) done(); });
+            w.setTimeout(done, 3000);
+        })(document, window);
+    </script>
 
     @php
         $seo = \App\Content\PageContent::applySeo($seo, request()->route()?->getName());
@@ -44,6 +60,12 @@
     @stack('head')
 </head>
 <body @class(['min-h-dvh flex flex-col']) @if ($motion) data-motion @endif data-page="{{ $page ?? $seo->title }}">
+    <div class="preloader" aria-hidden="true">
+        <div class="preloader__inner">
+            <x-brand.logo variant="mark" class="preloader__mark" />
+            <span class="preloader__bar"></span>
+        </div>
+    </div>
     <a href="#main" class="sr-only z-[100] rounded-xs bg-ink px-5 py-3 text-sm font-semibold text-cream focus:not-sr-only focus:fixed focus:top-4 focus:left-4">
         Skip to content
     </a>
