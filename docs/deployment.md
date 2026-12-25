@@ -278,6 +278,13 @@ Add one cron job in the control panel, running every minute:
 * * * * * cd ~/jpos && php artisan schedule:run >> /dev/null 2>&1
 ```
 
+On HostBeak, where the default `php` is older, give the full path of PHP 8.4
+instead:
+
+```
+* * * * * cd ~/jpos && /usr/bin/php84 artisan schedule:run >> /dev/null 2>&1
+```
+
 It sends queued emails, takes the nightly backup at 02:30 Lagos time and
 clears old failed jobs. The system page in the dashboard shows when it last
 ran.
@@ -342,7 +349,9 @@ cd ~/jpos
 bash scripts/deploy.sh
 ```
 
-The script puts the site into maintenance mode, pulls the latest code,
+The script finds PHP 8.4 or newer by itself (set `JPOS_PHP=/path/to/php` in
+front of the command to choose one), puts the site into maintenance mode,
+pulls the latest code,
 installs packages, runs any database changes, rebuilds the caches, restarts
 the email sender and brings the site back. If any step fails it stops there
 and the site is brought back up, so check the message it prints. It ends with
