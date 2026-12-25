@@ -44,7 +44,7 @@
 
                 {{-- Logo --}}
                 <tr><td style="padding:0 0 22px;">
-                    <a href="{{ url('/') }}" style="text-decoration:none;"><img src="{{ $theme->logo() }}" width="140" alt="{{ $company }}" style="display:block;width:140px;height:auto;border:0;"></a>
+                    <a href="{{ url('/') }}" style="text-decoration:none;"><img src="{{ $theme->logo() }}" width="{{ $theme->logoOnCard() ? 176 : 140 }}" alt="{{ $company }}" style="display:block;width:{{ $theme->logoOnCard() ? 176 : 140 }}px;height:auto;border:0;"></a>
                 </td></tr>
 
                 {{-- Banner and accent stripe --}}

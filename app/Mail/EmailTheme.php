@@ -45,11 +45,19 @@ final class EmailTheme
         return self::luminance($hex) > 0.45 ? '#5b6168' : '#d9dcdf';
     }
 
+    /**
+     * On a light page the dark logo sits on its own white card, so it stays
+     * readable when a phone shows the email in dark mode. A dark page keeps
+     * the light logo, which reads in both modes.
+     */
     public function logo(): string
     {
-        $file = self::luminance($this->background()) > 0.45 ? 'logo-on-light.png' : 'logo-on-dark.png';
+        return $this->picture('images/email/'.($this->logoOnCard() ? 'logo-badge.png' : 'logo-on-dark.png'));
+    }
 
-        return $this->picture("images/email/{$file}");
+    public function logoOnCard(): bool
+    {
+        return self::luminance($this->background()) > 0.45;
     }
 
     public function banner(EmailTemplate $template): ?string

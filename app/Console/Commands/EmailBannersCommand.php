@@ -84,7 +84,9 @@ final class EmailBannersCommand extends Command
             $this->smallLogo(public_path("images/branding/{$logo}.png"), "{$dir}/{$logo}.png");
         }
 
-        $this->info('Built '.count(self::BANNERS).' banners and 2 logos in public/images/email.');
+        $this->badge("{$dir}/logo-on-light.png", "{$dir}/logo-badge.png");
+
+        $this->info('Built '.count(self::BANNERS).' banners, 2 logos and the logo badge in public/images/email.');
 
         return self::SUCCESS;
     }
@@ -237,6 +239,42 @@ final class EmailBannersCommand extends Command
             }
         }
         imagepng($out, $target, 9);
+    }
+
+    /**
+     * The dark logo on its own white rounded card. Phone mail apps in dark
+     * mode darken the email's background but never the pictures, so a logo
+     * with a solid card behind it stays readable in light and dark mode.
+     */
+    private function badge(string $source, string $target): void
+    {
+        $logo = imagecreatefrompng($source);
+        [$padX, $padY, $radius, $scale] = [44, 30, 22, 4];
+        $width = imagesx($logo) + 2 * $padX;
+        $height = imagesy($logo) + 2 * $padY;
+
+        // Draw the card four times larger, then shrink it, for smooth corners.
+        $big = imagecreatetruecolor($width * $scale, $height * $scale);
+        imagealphablending($big, false);
+        imagesavealpha($big, true);
+        imagefill($big, 0, 0, imagecolorallocatealpha($big, 0, 0, 0, 127));
+        $white = imagecolorallocatealpha($big, 255, 255, 255, 0);
+        $r = $radius * $scale;
+        [$w, $h] = [$width * $scale, $height * $scale];
+        imagefilledrectangle($big, $r, 0, $w - $r - 1, $h - 1, $white);
+        imagefilledrectangle($big, 0, $r, $w - 1, $h - $r - 1, $white);
+        foreach ([[$r, $r], [$w - $r - 1, $r], [$r, $h - $r - 1], [$w - $r - 1, $h - $r - 1]] as [$cx, $cy]) {
+            imagefilledellipse($big, $cx, $cy, 2 * $r, 2 * $r, $white);
+        }
+
+        $card = imagecreatetruecolor($width, $height);
+        imagealphablending($card, false);
+        imagesavealpha($card, true);
+        imagecopyresampled($card, $big, 0, 0, 0, 0, $width, $height, $w, $h);
+
+        imagealphablending($card, true);
+        imagecopy($card, $logo, $padX, $padY, 0, 0, imagesx($logo), imagesy($logo));
+        imagepng($card, $target, 9);
     }
 
     /** @return array{int, int, int} */

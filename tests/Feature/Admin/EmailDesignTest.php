@@ -47,7 +47,7 @@ final class EmailDesignTest extends TestCase
         $this->actingAs($this->superAdmin())
             ->get(route('admin.emails.preview', $template))
             ->assertOk()
-            ->assertSee('images/email/logo-on-light.png', false)
+            ->assertSee('images/email/logo-badge.png', false)
             ->assertSee('images/email/banners/customer_contact.jpg', false)
             ->assertSee('background:#aa3366', false)
             ->assertSee('background:#0b3d2e', false);
