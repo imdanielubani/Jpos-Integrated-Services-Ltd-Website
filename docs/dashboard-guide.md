@@ -23,7 +23,22 @@ email with their reference.
 - Open a lead, contact the person, then move it out of **New**. The time this
   takes is what Analytics reports as the reply time.
 - Add notes for colleagues and assign the lead to whoever is handling it.
+  **Assign to me** in the list or on the lead takes it on in one click. The
+  person you pass a lead to gets an alert.
+- **Reply by email** on a lead sends your message in the company email design.
+  It comes from the no reply address, and the customer's answer goes to
+  support. The reply is saved in the lead's history.
 - Mark the outcome: converted, rejected or closed.
+
+## Alerts
+
+While a dashboard page is open, new activity pops up in the bottom corner
+with a short chime, and the bell count updates by itself. Alerts cover new
+enquiries and bookings for your divisions, enquiries passed to you, and emails
+that could not be sent (for people who look after Emails). Each new enquiry
+also reaches your own email inbox. Turn either off under
+**Notifications → Alert settings**. Browsers only play the sound after you
+have clicked once on the page.
 
 ## Apartment bookings
 
@@ -56,8 +71,11 @@ that a guest tapped the booking button, with the dates and guests they chose.
 
 ## Website content
 
-- **Homepage**: edit a section and save it as a draft, preview it, then
-  publish. Discard throws the draft away.
+- **Pages**: every page of the website, from the homepage to About us, Real
+  estate and Contact us. Change the wording, banner pictures, the homepage
+  video and what search engines show. Save a draft, preview it, then publish.
+  Discard throws the draft away, and **Use the standard content** puts a
+  section back as it was.
 - **Insights**, **FAQs** and **Testimonials**: add, edit and reorder. A
   testimonial can only be published once the person's permission is recorded.
 - **Legal pages** can only be changed by a Super Admin, and every published

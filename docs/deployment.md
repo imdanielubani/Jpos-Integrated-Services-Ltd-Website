@@ -198,6 +198,12 @@ left blank there keeps the value from `.env`. A mailbox can send up to
 DKIM for the domain in the HostBeak control panel as well, so emails are less
 likely to land in spam.
 
+Besides the division inbox, every active team member who handles that
+division gets their own copy of each new enquiry at the address they sign in
+with. Each person can turn this off under **Notifications → Alert settings**.
+Nobody gets the same enquiry twice when their address is also the division
+inbox, and someone who has not yet accepted their invitation gets nothing.
+
 The SMTP password lives only in `.env`. The dashboard never stores it; the
 sender name, reply address and the inbox for each division are set in
 **Settings → Email delivery** once you can sign in.
@@ -266,7 +272,13 @@ Then in a browser:
 - [ ] Spirits pages ask for age confirmation first.
 - [ ] A test message from the contact page appears in the dashboard inbox,
       the division inbox receives an email, and the sender gets a confirmation.
-- [ ] Emails → Delivery log shows both emails as sent.
+- [ ] Each team member who handles that division also received a copy at
+      their own address.
+- [ ] With the dashboard open in another tab, the test message pops up in the
+      bottom corner within about a minute, with a short chime, and the bell
+      count goes up without reloading. (The sound only plays after you have
+      clicked once on the dashboard page.)
+- [ ] Emails → Delivery log shows the emails as sent.
 - [ ] Settings → System shows every check as fine, and **Back up now** works.
 - [ ] Response headers include `Content-Security-Policy` and `X-Content-Type-Options`.
 
@@ -286,6 +298,47 @@ installs packages, runs any database changes, rebuilds the caches, restarts
 the email sender and brings the site back. If any step fails it stops there
 and the site is brought back up, so check the message it prints. It ends with
 `php artisan jpos:check`.
+
+### Releasing the live alerts and enquiry email update
+
+This release adds a database change (the alert settings for each person) and
+new dashboard scripts, so do both parts:
+
+1. On your computer, in the project folder:
+
+   ```bash
+   git pull
+   npm ci
+   npm run build
+   scp -P PORT -r public/build USERNAME@SSH-HOST:~/jpos/public/
+   ```
+
+2. On the server:
+
+   ```bash
+   cd ~/jpos
+   bash scripts/deploy.sh
+   ```
+
+   The script runs the database change, adds the new **Reply to an enquiry**
+   email template, rebuilds the caches and restarts the email sender.
+
+3. Sign in, open **Notifications** and check **Alert settings**. Everyone
+   starts with enquiry emails and the sound turned on.
+
+Nothing needs adding to `.env` for this release.
+
+How the live alerts behave, so nobody is surprised:
+
+- While any dashboard page is open, it checks for new activity about every
+  30 seconds. A new enquiry, a WhatsApp booking tap, a trade account request,
+  an enquiry passed to you by a colleague, or an email that could not be sent
+  pops up in the bottom corner. Clicking it opens the record.
+- Checking pauses while the tab is hidden and stops after 30 minutes with
+  nobody touching the page, so an unattended screen is not kept signed in.
+  Moving the mouse or pressing a key starts it again.
+- Emails go out through the scheduler, which runs every minute, so a team
+  email can take up to a minute to arrive.
 
 ## 11. Backups and restoring
 
