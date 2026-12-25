@@ -118,6 +118,14 @@ scp -P PORT -r public/build USERNAME@SSH-HOST:~/jpos/public/
 (`-P` is a capital P for `scp`.) Repeat this whenever the design or scripts
 change.
 
+Some hosts, HostBeak included, make uploaded and cloned files private, so the
+web server answers 403 for styles, pictures and the video. After uploading,
+make the public folder readable (the deploy script does this on every update):
+
+```bash
+chmod -R u=rwX,go=rX ~/jpos/public
+```
+
 ### Serve the `public` folder only
 
 The web server must serve `jpos/public`, never the project root. Either set

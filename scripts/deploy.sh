@@ -34,6 +34,11 @@ git pull --ff-only
 php artisan migrate --force
 php artisan db:seed --force
 php artisan optimize
+# Some hosts make new files private; the web server must be able to read the
+# pictures, video and design files in public, and write to storage.
+chmod -R u=rwX,go=rX public
+chmod -R u=rwX,go=rX storage/app/public
+chmod -R 775 storage bootstrap/cache
 php artisan queue:restart
 php artisan up
 trap - EXIT
